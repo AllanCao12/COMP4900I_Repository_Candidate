@@ -1,0 +1,16 @@
+{
+  "models": 20,
+  "unique_scene_freeze_pairs": 100,
+  "probability": 0.01,
+  "episodes": 2000,
+  "freeze_events": 7101,
+  "recovery_statuses": {
+    "recovered": 6354,
+    "new_freeze": 494,
+    "episode_end": 244,
+    "failure": 9
+  },
+  "freeze_start_agent_prefix_comparisons": 1900,
+  "run_plan_verified": true,
+  "protocol_sha256": "3e2d3445096539e05f0eaf184459aaf957a9b701ef97a37c3de3f75999405c5e"
+}

@@ -1,0 +1,371 @@
+analysis,panel,probability,contrast,cohort,seed_ids,mean_pp,positive,negative,ties,per_seed_pp
+unified,primary,0.0,B-A,initial_0_2,0/1/2,-26.666667,0,3,0,-38.00/-16.00/-26.00
+unified,primary,0.0,B-A,followup_3_4,3/4,-31.0,0,2,0,-24.00/-38.00
+unified,primary,0.0,B-A,reference_0_4,0/1/2/3/4,-28.4,0,5,0,-38.00/-16.00/-26.00/-24.00/-38.00
+unified,primary,0.0,D-C,initial_0_2,0/1/2,-15.0,0,3,0,-6.00/-14.00/-25.00
+unified,primary,0.0,D-C,followup_3_4,3/4,-31.0,0,2,0,-28.00/-34.00
+unified,primary,0.0,D-C,reference_0_4,0/1/2/3/4,-21.4,0,5,0,-6.00/-14.00/-25.00/-28.00/-34.00
+unified,primary,0.0,C-A,initial_0_2,0/1/2,-17.333333,0,3,0,-27.00/-5.00/-20.00
+unified,primary,0.0,C-A,followup_3_4,3/4,-7.5,0,2,0,-9.00/-6.00
+unified,primary,0.0,C-A,reference_0_4,0/1/2/3/4,-13.4,0,5,0,-27.00/-5.00/-20.00/-9.00/-6.00
+unified,primary,0.0,D-B,initial_0_2,0/1/2,-5.666667,1,2,0,+5.00/-3.00/-19.00
+unified,primary,0.0,D-B,followup_3_4,3/4,-7.5,0,2,0,-13.00/-2.00
+unified,primary,0.0,D-B,reference_0_4,0/1/2/3/4,-6.4,1,4,0,+5.00/-3.00/-19.00/-13.00/-2.00
+unified,primary,0.0,(D-C)-(B-A),initial_0_2,0/1/2,11.666667,3,0,0,+32.00/+2.00/+1.00
+unified,primary,0.0,(D-C)-(B-A),followup_3_4,3/4,0.0,1,1,0,-4.00/+4.00
+unified,primary,0.0,(D-C)-(B-A),reference_0_4,0/1/2/3/4,7.0,4,1,0,+32.00/+2.00/+1.00/-4.00/+4.00
+unified,primary,0.05,B-A,initial_0_2,0/1/2,-14.666667,0,3,0,-28.00/-10.00/-6.00
+unified,primary,0.05,B-A,followup_3_4,3/4,-19.5,0,2,0,-8.00/-31.00
+unified,primary,0.05,B-A,reference_0_4,0/1/2/3/4,-16.6,0,5,0,-28.00/-10.00/-6.00/-8.00/-31.00
+unified,primary,0.05,D-C,initial_0_2,0/1/2,-9.0,0,3,0,-5.00/-8.00/-14.00
+unified,primary,0.05,D-C,followup_3_4,3/4,-25.5,0,2,0,-28.00/-23.00
+unified,primary,0.05,D-C,reference_0_4,0/1/2/3/4,-15.6,0,5,0,-5.00/-8.00/-14.00/-28.00/-23.00
+unified,primary,0.05,C-A,initial_0_2,0/1/2,-10.0,0,3,0,-18.00/-3.00/-9.00
+unified,primary,0.05,C-A,followup_3_4,3/4,-0.5,1,1,0,+3.00/-4.00
+unified,primary,0.05,C-A,reference_0_4,0/1/2/3/4,-6.2,1,4,0,-18.00/-3.00/-9.00/+3.00/-4.00
+unified,primary,0.05,D-B,initial_0_2,0/1/2,-4.333333,1,2,0,+5.00/-1.00/-17.00
+unified,primary,0.05,D-B,followup_3_4,3/4,-6.5,1,1,0,-17.00/+4.00
+unified,primary,0.05,D-B,reference_0_4,0/1/2/3/4,-5.2,2,3,0,+5.00/-1.00/-17.00/-17.00/+4.00
+unified,primary,0.05,(D-C)-(B-A),initial_0_2,0/1/2,5.666667,2,1,0,+23.00/+2.00/-8.00
+unified,primary,0.05,(D-C)-(B-A),followup_3_4,3/4,-6.0,1,1,0,-20.00/+8.00
+unified,primary,0.05,(D-C)-(B-A),reference_0_4,0/1/2/3/4,1.0,3,2,0,+23.00/+2.00/-8.00/-20.00/+8.00
+unified,primary,0.1,B-A,initial_0_2,0/1/2,-2.666667,2,1,0,-12.00/+1.00/+3.00
+unified,primary,0.1,B-A,followup_3_4,3/4,-2.0,1,1,0,+5.00/-9.00
+unified,primary,0.1,B-A,reference_0_4,0/1/2/3/4,-2.4,3,2,0,-12.00/+1.00/+3.00/+5.00/-9.00
+unified,primary,0.1,D-C,initial_0_2,0/1/2,-0.666667,1,2,0,+11.00/-1.00/-12.00
+unified,primary,0.1,D-C,followup_3_4,3/4,-14.5,0,2,0,-17.00/-12.00
+unified,primary,0.1,D-C,reference_0_4,0/1/2/3/4,-6.2,1,4,0,+11.00/-1.00/-12.00/-17.00/-12.00
+unified,primary,0.1,C-A,initial_0_2,0/1/2,-9.333333,0,3,0,-21.00/-3.00/-4.00
+unified,primary,0.1,C-A,followup_3_4,3/4,7.0,2,0,0,+4.00/+10.00
+unified,primary,0.1,C-A,reference_0_4,0/1/2/3/4,-2.8,2,3,0,-21.00/-3.00/-4.00/+4.00/+10.00
+unified,primary,0.1,D-B,initial_0_2,0/1/2,-7.333333,1,2,0,+2.00/-5.00/-19.00
+unified,primary,0.1,D-B,followup_3_4,3/4,-5.5,1,1,0,-18.00/+7.00
+unified,primary,0.1,D-B,reference_0_4,0/1/2/3/4,-6.6,2,3,0,+2.00/-5.00/-19.00/-18.00/+7.00
+unified,primary,0.1,(D-C)-(B-A),initial_0_2,0/1/2,2.0,1,2,0,+23.00/-2.00/-15.00
+unified,primary,0.1,(D-C)-(B-A),followup_3_4,3/4,-12.5,0,2,0,-22.00/-3.00
+unified,primary,0.1,(D-C)-(B-A),reference_0_4,0/1/2/3/4,-3.8,1,4,0,+23.00/-2.00/-15.00/-22.00/-3.00
+unified,primary,0.2,B-A,initial_0_2,0/1/2,5.666667,2,0,1,+0.00/+6.00/+11.00
+unified,primary,0.2,B-A,followup_3_4,3/4,6.0,2,0,0,+10.00/+2.00
+unified,primary,0.2,B-A,reference_0_4,0/1/2/3/4,5.8,4,0,1,+0.00/+6.00/+11.00/+10.00/+2.00
+unified,primary,0.2,D-C,initial_0_2,0/1/2,6.333333,2,1,0,+15.00/+10.00/-6.00
+unified,primary,0.2,D-C,followup_3_4,3/4,-5.0,0,2,0,-6.00/-4.00
+unified,primary,0.2,D-C,reference_0_4,0/1/2/3/4,1.8,2,3,0,+15.00/+10.00/-6.00/-6.00/-4.00
+unified,primary,0.2,C-A,initial_0_2,0/1/2,-6.333333,1,2,0,-16.00/-10.00/+7.00
+unified,primary,0.2,C-A,followup_3_4,3/4,6.5,2,0,0,+4.00/+9.00
+unified,primary,0.2,C-A,reference_0_4,0/1/2/3/4,-1.2,3,2,0,-16.00/-10.00/+7.00/+4.00/+9.00
+unified,primary,0.2,D-B,initial_0_2,0/1/2,-5.666667,0,3,0,-1.00/-6.00/-10.00
+unified,primary,0.2,D-B,followup_3_4,3/4,-4.5,1,1,0,-12.00/+3.00
+unified,primary,0.2,D-B,reference_0_4,0/1/2/3/4,-5.2,1,4,0,-1.00/-6.00/-10.00/-12.00/+3.00
+unified,primary,0.2,(D-C)-(B-A),initial_0_2,0/1/2,0.666667,2,1,0,+15.00/+4.00/-17.00
+unified,primary,0.2,(D-C)-(B-A),followup_3_4,3/4,-11.0,0,2,0,-16.00/-6.00
+unified,primary,0.2,(D-C)-(B-A),reference_0_4,0/1/2/3/4,-4.0,2,3,0,+15.00/+4.00/-17.00/-16.00/-6.00
+unified,primary,0.01,B-A,initial_0_2,0/1/2,-26.666667,0,3,0,-39.00/-17.00/-24.00
+unified,primary,0.01,B-A,followup_3_4,3/4,-31.5,0,2,0,-23.00/-40.00
+unified,primary,0.01,B-A,reference_0_4,0/1/2/3/4,-28.6,0,5,0,-39.00/-17.00/-24.00/-23.00/-40.00
+unified,primary,0.01,D-C,initial_0_2,0/1/2,-13.666667,0,3,0,-5.00/-14.00/-22.00
+unified,primary,0.01,D-C,followup_3_4,3/4,-32.0,0,2,0,-28.00/-36.00
+unified,primary,0.01,D-C,reference_0_4,0/1/2/3/4,-21.0,0,5,0,-5.00/-14.00/-22.00/-28.00/-36.00
+unified,primary,0.01,C-A,initial_0_2,0/1/2,-15.666667,0,3,0,-26.00/-3.00/-18.00
+unified,primary,0.01,C-A,followup_3_4,3/4,-7.0,0,2,0,-6.00/-8.00
+unified,primary,0.01,C-A,reference_0_4,0/1/2/3/4,-12.2,0,5,0,-26.00/-3.00/-18.00/-6.00/-8.00
+unified,primary,0.01,D-B,initial_0_2,0/1/2,-2.666667,1,1,1,+8.00/+0.00/-16.00
+unified,primary,0.01,D-B,followup_3_4,3/4,-7.5,0,2,0,-11.00/-4.00
+unified,primary,0.01,D-B,reference_0_4,0/1/2/3/4,-4.6,1,3,1,+8.00/+0.00/-16.00/-11.00/-4.00
+unified,primary,0.01,(D-C)-(B-A),initial_0_2,0/1/2,13.0,3,0,0,+34.00/+3.00/+2.00
+unified,primary,0.01,(D-C)-(B-A),followup_3_4,3/4,-0.5,1,1,0,-5.00/+4.00
+unified,primary,0.01,(D-C)-(B-A),reference_0_4,0/1/2/3/4,7.6,4,1,0,+34.00/+3.00/+2.00/-5.00/+4.00
+unified,second,0.0,B-A,initial_0_2,0/1/2,-26.666667,0,3,0,-28.00/-12.00/-40.00
+unified,second,0.0,B-A,followup_3_4,3/4,-20.0,0,2,0,-6.00/-34.00
+unified,second,0.0,B-A,reference_0_4,0/1/2/3/4,-24.0,0,5,0,-28.00/-12.00/-40.00/-6.00/-34.00
+unified,second,0.0,D-C,initial_0_2,0/1/2,-20.0,0,3,0,-16.00/-20.00/-24.00
+unified,second,0.0,D-C,followup_3_4,3/4,-36.0,0,2,0,-36.00/-36.00
+unified,second,0.0,D-C,reference_0_4,0/1/2/3/4,-26.4,0,5,0,-16.00/-20.00/-24.00/-36.00/-36.00
+unified,second,0.0,C-A,initial_0_2,0/1/2,-9.333333,1,2,0,-18.00/+4.00/-14.00
+unified,second,0.0,C-A,followup_3_4,3/4,3.0,1,1,0,+12.00/-6.00
+unified,second,0.0,C-A,reference_0_4,0/1/2/3/4,-4.4,2,3,0,-18.00/+4.00/-14.00/+12.00/-6.00
+unified,second,0.0,D-B,initial_0_2,0/1/2,-2.666667,1,2,0,-6.00/-4.00/+2.00
+unified,second,0.0,D-B,followup_3_4,3/4,-13.0,0,2,0,-18.00/-8.00
+unified,second,0.0,D-B,reference_0_4,0/1/2/3/4,-6.8,1,4,0,-6.00/-4.00/+2.00/-18.00/-8.00
+unified,second,0.0,(D-C)-(B-A),initial_0_2,0/1/2,6.666667,2,1,0,+12.00/-8.00/+16.00
+unified,second,0.0,(D-C)-(B-A),followup_3_4,3/4,-16.0,0,2,0,-30.00/-2.00
+unified,second,0.0,(D-C)-(B-A),reference_0_4,0/1/2/3/4,-2.4,2,3,0,+12.00/-8.00/+16.00/-30.00/-2.00
+unified,second,0.2,B-A,initial_0_2,0/1/2,7.333333,3,0,0,+2.00/+8.00/+12.00
+unified,second,0.2,B-A,followup_3_4,3/4,8.0,1,0,1,+16.00/+0.00
+unified,second,0.2,B-A,reference_0_4,0/1/2/3/4,7.6,4,0,1,+2.00/+8.00/+12.00/+16.00/+0.00
+unified,second,0.2,D-C,initial_0_2,0/1/2,10.666667,3,0,0,+4.00/+22.00/+6.00
+unified,second,0.2,D-C,followup_3_4,3/4,10.0,2,0,0,+8.00/+12.00
+unified,second,0.2,D-C,reference_0_4,0/1/2/3/4,10.4,5,0,0,+4.00/+22.00/+6.00/+8.00/+12.00
+unified,second,0.2,C-A,initial_0_2,0/1/2,-6.666667,0,3,0,-2.00/-16.00/-2.00
+unified,second,0.2,C-A,followup_3_4,3/4,2.0,1,1,0,+6.00/-2.00
+unified,second,0.2,C-A,reference_0_4,0/1/2/3/4,-3.2,1,4,0,-2.00/-16.00/-2.00/+6.00/-2.00
+unified,second,0.2,D-B,initial_0_2,0/1/2,-3.333333,0,2,1,+0.00/-2.00/-8.00
+unified,second,0.2,D-B,followup_3_4,3/4,4.0,1,1,0,-2.00/+10.00
+unified,second,0.2,D-B,reference_0_4,0/1/2/3/4,-0.4,1,3,1,+0.00/-2.00/-8.00/-2.00/+10.00
+unified,second,0.2,(D-C)-(B-A),initial_0_2,0/1/2,3.333333,2,1,0,+2.00/+14.00/-6.00
+unified,second,0.2,(D-C)-(B-A),followup_3_4,3/4,2.0,1,1,0,-8.00/+12.00
+unified,second,0.2,(D-C)-(B-A),reference_0_4,0/1/2/3/4,2.8,3,2,0,+2.00/+14.00/-6.00/-8.00/+12.00
+duration,fresh,reference_5,B-A,initial_0_2,0/1/2,7.333333,2,0,1,+0.00/+8.00/+14.00
+duration,fresh,reference_5,B-A,followup_3_4,3/4,2.0,2,0,0,+2.00/+2.00
+duration,fresh,reference_5,B-A,reference_0_4,0/1/2/3/4,5.2,4,0,1,+0.00/+8.00/+14.00/+2.00/+2.00
+duration,fresh,reference_5,D-C,initial_0_2,0/1/2,-0.666667,1,2,0,+16.00/-12.00/-6.00
+duration,fresh,reference_5,D-C,followup_3_4,3/4,-12.0,0,2,0,-4.00/-20.00
+duration,fresh,reference_5,D-C,reference_0_4,0/1/2/3/4,-5.2,1,4,0,+16.00/-12.00/-6.00/-4.00/-20.00
+duration,fresh,shifted_10,B-A,initial_0_2,0/1/2,6.666667,2,0,1,+0.00/+6.00/+14.00
+duration,fresh,shifted_10,B-A,followup_3_4,3/4,0.0,1,1,0,+4.00/-4.00
+duration,fresh,shifted_10,B-A,reference_0_4,0/1/2/3/4,4.0,3,1,1,+0.00/+6.00/+14.00/+4.00/-4.00
+duration,fresh,shifted_10,D-C,initial_0_2,0/1/2,-2.0,1,2,0,+10.00/-6.00/-10.00
+duration,fresh,shifted_10,D-C,followup_3_4,3/4,-13.0,0,2,0,-4.00/-22.00
+duration,fresh,shifted_10,D-C,reference_0_4,0/1/2/3/4,-6.4,1,4,0,+10.00/-6.00/-10.00/-4.00/-22.00
+duration,fresh,shift-reference,B-A,initial_0_2,0/1/2,-0.666667,0,1,2,+0.00/-2.00/+0.00
+duration,fresh,shift-reference,B-A,followup_3_4,3/4,-2.0,1,1,0,+2.00/-6.00
+duration,fresh,shift-reference,B-A,reference_0_4,0/1/2/3/4,-1.2,1,2,2,+0.00/-2.00/+0.00/+2.00/-6.00
+duration,fresh,shift-reference,D-C,initial_0_2,0/1/2,-1.333333,1,2,0,-6.00/+6.00/-4.00
+duration,fresh,shift-reference,D-C,followup_3_4,3/4,-1.0,0,1,1,+0.00/-2.00
+duration,fresh,shift-reference,D-C,reference_0_4,0/1/2/3/4,-1.2,1,3,1,-6.00/+6.00/-4.00/+0.00/-2.00
+unified,pooled_three_panels,0.2,B-A,initial_0_2,0/1/2,6.5,3,0,0,+0.50/+7.00/+12.00
+unified,pooled_three_panels,0.2,B-A,followup_3_4,3/4,5.5,2,0,0,+9.50/+1.50
+unified,pooled_three_panels,0.2,B-A,reference_0_4,0/1/2/3/4,6.1,5,0,0,+0.50/+7.00/+12.00/+9.50/+1.50
+unified,pooled_three_panels,0.2,D-C,initial_0_2,0/1/2,5.666667,2,1,0,+12.50/+7.50/-3.00
+unified,pooled_three_panels,0.2,D-C,followup_3_4,3/4,-3.0,0,2,0,-2.00/-4.00
+unified,pooled_three_panels,0.2,D-C,reference_0_4,0/1/2/3/4,2.2,2,3,0,+12.50/+7.50/-3.00/-2.00/-4.00
+targeted_unified,primary,0.0,B-A,initial_0_2,0/1/2,-26.666667,0,3,0,-38.00/-16.00/-26.00
+targeted_unified,primary,0.0,B-A,followup_3_4,3/4,-31.0,0,2,0,-24.00/-38.00
+targeted_unified,primary,0.0,B-A,reference_0_4,0/1/2/3/4,-28.4,0,5,0,-38.00/-16.00/-26.00/-24.00/-38.00
+targeted_unified,primary,0.0,B-A,held_out_5_6,5/6,-11.5,0,2,0,-8.00/-15.00
+targeted_unified,primary,0.2,B-A,initial_0_2,0/1/2,5.666667,2,0,1,+0.00/+6.00/+11.00
+targeted_unified,primary,0.2,B-A,followup_3_4,3/4,6.0,2,0,0,+10.00/+2.00
+targeted_unified,primary,0.2,B-A,reference_0_4,0/1/2/3/4,5.8,4,0,1,+0.00/+6.00/+11.00/+10.00/+2.00
+targeted_unified,primary,0.2,B-A,held_out_5_6,5/6,9.5,2,0,0,+15.00/+4.00
+targeted_unified,primary,20%-0%,B-A change,initial_0_2,0/1/2,32.333333,3,0,0,+38.00/+22.00/+37.00
+targeted_unified,primary,20%-0%,B-A change,followup_3_4,3/4,37.0,2,0,0,+34.00/+40.00
+targeted_unified,primary,20%-0%,B-A change,reference_0_4,0/1/2/3/4,34.2,5,0,0,+38.00/+22.00/+37.00/+34.00/+40.00
+targeted_unified,primary,20%-0%,B-A change,held_out_5_6,5/6,21.0,2,0,0,+23.00/+19.00
+targeted_unified,second,0.0,B-A,initial_0_2,0/1/2,-26.666667,0,3,0,-28.00/-12.00/-40.00
+targeted_unified,second,0.0,B-A,followup_3_4,3/4,-20.0,0,2,0,-6.00/-34.00
+targeted_unified,second,0.0,B-A,reference_0_4,0/1/2/3/4,-24.0,0,5,0,-28.00/-12.00/-40.00/-6.00/-34.00
+targeted_unified,second,0.0,B-A,held_out_5_6,5/6,-12.0,0,2,0,-4.00/-20.00
+targeted_unified,second,0.2,B-A,initial_0_2,0/1/2,7.333333,3,0,0,+2.00/+8.00/+12.00
+targeted_unified,second,0.2,B-A,followup_3_4,3/4,8.0,1,0,1,+16.00/+0.00
+targeted_unified,second,0.2,B-A,reference_0_4,0/1/2/3/4,7.6,4,0,1,+2.00/+8.00/+12.00/+16.00/+0.00
+targeted_unified,second,0.2,B-A,held_out_5_6,5/6,12.0,2,0,0,+16.00/+8.00
+targeted_unified,second,20%-0%,B-A change,initial_0_2,0/1/2,34.0,3,0,0,+30.00/+20.00/+52.00
+targeted_unified,second,20%-0%,B-A change,followup_3_4,3/4,28.0,2,0,0,+22.00/+34.00
+targeted_unified,second,20%-0%,B-A change,reference_0_4,0/1/2/3/4,31.6,5,0,0,+30.00/+20.00/+52.00/+22.00/+34.00
+targeted_unified,second,20%-0%,B-A change,held_out_5_6,5/6,24.0,2,0,0,+20.00/+28.00
+capacity,primary_first50,0.0,C real-native,initial_0_2,0/1/2,3.333333,1,1,1,-2.00/+12.00/+0.00
+capacity,primary_first50,0.0,C real-native,followup_3_4,3/4,-5.0,1,1,0,-16.00/+6.00
+capacity,primary_first50,0.0,C real-native,reference_0_4,0/1/2/3/4,0.0,2,2,1,-2.00/+12.00/+0.00/-16.00/+6.00
+capacity,primary_first50,0.0,D real-native,initial_0_2,0/1/2,8.0,2,0,1,+0.00/+12.00/+12.00
+capacity,primary_first50,0.0,D real-native,followup_3_4,3/4,3.0,1,1,0,+14.00/-8.00
+capacity,primary_first50,0.0,D real-native,reference_0_4,0/1/2/3/4,6.0,3,1,1,+0.00/+12.00/+12.00/+14.00/-8.00
+capacity,primary_first50,0.0,D-C input interaction,initial_0_2,0/1/2,4.666667,2,0,1,+2.00/+0.00/+12.00
+capacity,primary_first50,0.0,D-C input interaction,followup_3_4,3/4,8.0,1,1,0,+30.00/-14.00
+capacity,primary_first50,0.0,D-C input interaction,reference_0_4,0/1/2/3/4,6.0,3,1,1,+2.00/+0.00/+12.00/+30.00/-14.00
+capacity,primary_first50,0.2,C real-native,initial_0_2,0/1/2,-7.333333,1,2,0,-16.00/-12.00/+6.00
+capacity,primary_first50,0.2,C real-native,followup_3_4,3/4,4.0,1,1,0,-4.00/+12.00
+capacity,primary_first50,0.2,C real-native,reference_0_4,0/1/2/3/4,-2.8,2,3,0,-16.00/-12.00/+6.00/-4.00/+12.00
+capacity,primary_first50,0.2,D real-native,initial_0_2,0/1/2,9.333333,3,0,0,+4.00/+16.00/+8.00
+capacity,primary_first50,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+capacity,primary_first50,0.2,D real-native,reference_0_4,0/1/2/3/4,6.8,4,0,1,+4.00/+16.00/+8.00/+0.00/+6.00
+capacity,primary_first50,0.2,D-C input interaction,initial_0_2,0/1/2,16.666667,3,0,0,+20.00/+28.00/+2.00
+capacity,primary_first50,0.2,D-C input interaction,followup_3_4,3/4,-1.0,1,1,0,+4.00/-6.00
+capacity,primary_first50,0.2,D-C input interaction,reference_0_4,0/1/2/3/4,9.6,4,1,0,+20.00/+28.00/+2.00/+4.00/-6.00
+capacity,primary_first50,20%-0%,C real-native change,initial_0_2,0/1/2,-10.666667,1,2,0,-14.00/-24.00/+6.00
+capacity,primary_first50,20%-0%,C real-native change,followup_3_4,3/4,9.0,2,0,0,+12.00/+6.00
+capacity,primary_first50,20%-0%,C real-native change,reference_0_4,0/1/2/3/4,-2.8,3,2,0,-14.00/-24.00/+6.00/+12.00/+6.00
+capacity,primary_first50,20%-0%,D real-native change,initial_0_2,0/1/2,1.333333,2,1,0,+4.00/+4.00/-4.00
+capacity,primary_first50,20%-0%,D real-native change,followup_3_4,3/4,0.0,1,1,0,-14.00/+14.00
+capacity,primary_first50,20%-0%,D real-native change,reference_0_4,0/1/2/3/4,0.8,3,2,0,+4.00/+4.00/-4.00/-14.00/+14.00
+capacity,second,0.0,C real-native,initial_0_2,0/1/2,0.666667,2,1,0,+4.00/+14.00/-16.00
+capacity,second,0.0,C real-native,followup_3_4,3/4,-6.0,0,1,1,-12.00/+0.00
+capacity,second,0.0,C real-native,reference_0_4,0/1/2/3/4,-2.0,2,2,1,+4.00/+14.00/-16.00/-12.00/+0.00
+capacity,second,0.0,D real-native,initial_0_2,0/1/2,11.333333,3,0,0,+2.00/+6.00/+26.00
+capacity,second,0.0,D real-native,followup_3_4,3/4,0.0,1,1,0,+8.00/-8.00
+capacity,second,0.0,D real-native,reference_0_4,0/1/2/3/4,6.8,4,1,0,+2.00/+6.00/+26.00/+8.00/-8.00
+capacity,second,0.0,D-C input interaction,initial_0_2,0/1/2,10.666667,1,2,0,-2.00/-8.00/+42.00
+capacity,second,0.0,D-C input interaction,followup_3_4,3/4,6.0,1,1,0,+20.00/-8.00
+capacity,second,0.0,D-C input interaction,reference_0_4,0/1/2/3/4,8.8,2,3,0,-2.00/-8.00/+42.00/+20.00/-8.00
+capacity,second,0.2,C real-native,initial_0_2,0/1/2,-6.666667,1,2,0,+2.00/-18.00/-4.00
+capacity,second,0.2,C real-native,followup_3_4,3/4,2.0,1,1,0,-12.00/+16.00
+capacity,second,0.2,C real-native,reference_0_4,0/1/2/3/4,-3.2,2,3,0,+2.00/-18.00/-4.00/-12.00/+16.00
+capacity,second,0.2,D real-native,initial_0_2,0/1/2,6.0,3,0,0,+4.00/+10.00/+4.00
+capacity,second,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+capacity,second,0.2,D real-native,reference_0_4,0/1/2/3/4,4.8,4,0,1,+4.00/+10.00/+4.00/+0.00/+6.00
+capacity,second,0.2,D-C input interaction,initial_0_2,0/1/2,12.666667,3,0,0,+2.00/+28.00/+8.00
+capacity,second,0.2,D-C input interaction,followup_3_4,3/4,1.0,1,1,0,+12.00/-10.00
+capacity,second,0.2,D-C input interaction,reference_0_4,0/1/2/3/4,8.0,4,1,0,+2.00/+28.00/+8.00/+12.00/-10.00
+capacity,second,20%-0%,C real-native change,initial_0_2,0/1/2,-7.333333,1,2,0,-2.00/-32.00/+12.00
+capacity,second,20%-0%,C real-native change,followup_3_4,3/4,8.0,1,0,1,+0.00/+16.00
+capacity,second,20%-0%,C real-native change,reference_0_4,0/1/2/3/4,-1.2,2,2,1,-2.00/-32.00/+12.00/+0.00/+16.00
+capacity,second,20%-0%,D real-native change,initial_0_2,0/1/2,-5.333333,2,1,0,+2.00/+4.00/-22.00
+capacity,second,20%-0%,D real-native change,followup_3_4,3/4,3.0,1,1,0,-8.00/+14.00
+capacity,second,20%-0%,D real-native change,reference_0_4,0/1/2/3/4,-2.0,3,2,0,+2.00/+4.00/-22.00/-8.00/+14.00
+capacity,pooled_two_panels,0.2,C real-native,initial_0_2,0/1/2,-7.0,1,2,0,-7.00/-15.00/+1.00
+capacity,pooled_two_panels,0.2,C real-native,followup_3_4,3/4,3.0,1,1,0,-8.00/+14.00
+capacity,pooled_two_panels,0.2,C real-native,reference_0_4,0/1/2/3/4,-3.0,2,3,0,-7.00/-15.00/+1.00/-8.00/+14.00
+capacity,pooled_two_panels,0.2,D real-native,initial_0_2,0/1/2,7.666667,3,0,0,+4.00/+13.00/+6.00
+capacity,pooled_two_panels,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+capacity,pooled_two_panels,0.2,D real-native,reference_0_4,0/1/2/3/4,5.8,4,0,1,+4.00/+13.00/+6.00/+0.00/+6.00
+capacity,pooled_two_panels,0.2,D-C input interaction,initial_0_2,0/1/2,14.666667,3,0,0,+11.00/+28.00/+5.00
+capacity,pooled_two_panels,0.2,D-C input interaction,followup_3_4,3/4,0.0,1,1,0,+8.00/-8.00
+capacity,pooled_two_panels,0.2,D-C input interaction,reference_0_4,0/1/2/3/4,8.8,4,1,0,+11.00/+28.00/+5.00/+8.00/-8.00
+targeted_capacity,primary_first50,0.0,D real-native,initial_0_2,0/1/2,8.0,2,0,1,+0.00/+12.00/+12.00
+targeted_capacity,primary_first50,0.0,D real-native,followup_3_4,3/4,3.0,1,1,0,+14.00/-8.00
+targeted_capacity,primary_first50,0.0,D real-native,reference_0_4,0/1/2/3/4,6.0,3,1,1,+0.00/+12.00/+12.00/+14.00/-8.00
+targeted_capacity,primary_first50,0.0,D real-native,held_out_5_6,5/6,-10.0,1,1,0,-22.00/+2.00
+targeted_capacity,primary_first50,0.2,D real-native,initial_0_2,0/1/2,9.333333,3,0,0,+4.00/+16.00/+8.00
+targeted_capacity,primary_first50,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+targeted_capacity,primary_first50,0.2,D real-native,reference_0_4,0/1/2/3/4,6.8,4,0,1,+4.00/+16.00/+8.00/+0.00/+6.00
+targeted_capacity,primary_first50,0.2,D real-native,held_out_5_6,5/6,6.0,1,1,0,+14.00/-2.00
+targeted_capacity,primary_first50,20%-0%,D real-native change,initial_0_2,0/1/2,1.333333,2,1,0,+4.00/+4.00/-4.00
+targeted_capacity,primary_first50,20%-0%,D real-native change,followup_3_4,3/4,0.0,1,1,0,-14.00/+14.00
+targeted_capacity,primary_first50,20%-0%,D real-native change,reference_0_4,0/1/2/3/4,0.8,3,2,0,+4.00/+4.00/-4.00/-14.00/+14.00
+targeted_capacity,primary_first50,20%-0%,D real-native change,held_out_5_6,5/6,16.0,1,1,0,+36.00/-4.00
+targeted_capacity,second,0.0,D real-native,initial_0_2,0/1/2,11.333333,3,0,0,+2.00/+6.00/+26.00
+targeted_capacity,second,0.0,D real-native,followup_3_4,3/4,0.0,1,1,0,+8.00/-8.00
+targeted_capacity,second,0.0,D real-native,reference_0_4,0/1/2/3/4,6.8,4,1,0,+2.00/+6.00/+26.00/+8.00/-8.00
+targeted_capacity,second,0.0,D real-native,held_out_5_6,5/6,-14.0,0,2,0,-20.00/-8.00
+targeted_capacity,second,0.2,D real-native,initial_0_2,0/1/2,6.0,3,0,0,+4.00/+10.00/+4.00
+targeted_capacity,second,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+targeted_capacity,second,0.2,D real-native,reference_0_4,0/1/2/3/4,4.8,4,0,1,+4.00/+10.00/+4.00/+0.00/+6.00
+targeted_capacity,second,0.2,D real-native,held_out_5_6,5/6,10.0,1,1,0,+22.00/-2.00
+targeted_capacity,second,20%-0%,D real-native change,initial_0_2,0/1/2,-5.333333,2,1,0,+2.00/+4.00/-22.00
+targeted_capacity,second,20%-0%,D real-native change,followup_3_4,3/4,3.0,1,1,0,-8.00/+14.00
+targeted_capacity,second,20%-0%,D real-native change,reference_0_4,0/1/2/3/4,-2.0,3,2,0,+2.00/+4.00/-22.00/-8.00/+14.00
+targeted_capacity,second,20%-0%,D real-native change,held_out_5_6,5/6,24.0,2,0,0,+42.00/+6.00
+targeted_capacity,pooled_two_panels,0.2,D real-native,initial_0_2,0/1/2,7.666667,3,0,0,+4.00/+13.00/+6.00
+targeted_capacity,pooled_two_panels,0.2,D real-native,followup_3_4,3/4,3.0,1,0,1,+0.00/+6.00
+targeted_capacity,pooled_two_panels,0.2,D real-native,reference_0_4,0/1/2/3/4,5.8,4,0,1,+4.00/+13.00/+6.00/+0.00/+6.00
+targeted_capacity,pooled_two_panels,0.2,D real-native,held_out_5_6,5/6,8.0,1,1,0,+18.00/-2.00
+crossed_sources,PP,0.2,B-A,initial_0_2,0/1/2,4.666667,2,1,0,-6.00/+8.00/+12.00
+crossed_sources,PP,0.2,B-A,followup_3_4,3/4,6.0,2,0,0,+8.00/+4.00
+crossed_sources,PP,0.2,B-A,reference_0_4,0/1/2/3/4,5.2,4,1,0,-6.00/+8.00/+12.00/+8.00/+4.00
+crossed_sources,PS,0.2,B-A,initial_0_2,0/1/2,3.333333,2,1,0,-6.00/+2.00/+14.00
+crossed_sources,PS,0.2,B-A,followup_3_4,3/4,6.0,2,0,0,+4.00/+8.00
+crossed_sources,PS,0.2,B-A,reference_0_4,0/1/2/3/4,4.4,4,1,0,-6.00/+2.00/+14.00/+4.00/+8.00
+crossed_sources,SP,0.2,B-A,initial_0_2,0/1/2,7.333333,3,0,0,+8.00/+8.00/+6.00
+crossed_sources,SP,0.2,B-A,followup_3_4,3/4,12.0,2,0,0,+18.00/+6.00
+crossed_sources,SP,0.2,B-A,reference_0_4,0/1/2/3/4,9.2,5,0,0,+8.00/+8.00/+6.00/+18.00/+6.00
+crossed_sources,SS,0.2,B-A,initial_0_2,0/1/2,7.333333,3,0,0,+2.00/+8.00/+12.00
+crossed_sources,SS,0.2,B-A,followup_3_4,3/4,8.0,1,0,1,+16.00/+0.00
+crossed_sources,SS,0.2,B-A,reference_0_4,0/1/2/3/4,7.6,4,0,1,+2.00/+8.00/+12.00/+16.00/+0.00
+crossed_sources,scene source shift,0.2,B-A,initial_0_2,0/1/2,3.333333,2,1,0,+11.00/+3.00/-4.00
+crossed_sources,scene source shift,0.2,B-A,followup_3_4,3/4,4.0,1,1,0,+11.00/-3.00
+crossed_sources,scene source shift,0.2,B-A,reference_0_4,0/1/2/3/4,3.6,3,2,0,+11.00/+3.00/-4.00/+11.00/-3.00
+crossed_sources,freeze source shift,0.2,B-A,initial_0_2,0/1/2,-0.666667,1,2,0,-3.00/-3.00/+4.00
+crossed_sources,freeze source shift,0.2,B-A,followup_3_4,3/4,-2.0,0,2,0,-3.00/-1.00
+crossed_sources,freeze source shift,0.2,B-A,reference_0_4,0/1/2/3/4,-1.2,1,4,0,-3.00/-3.00/+4.00/-3.00/-1.00
+crossed_sources,scene by freeze source,0.2,B-A,initial_0_2,0/1/2,1.333333,2,1,0,-6.00/+6.00/+4.00
+crossed_sources,scene by freeze source,0.2,B-A,followup_3_4,3/4,-4.0,1,1,0,+2.00/-10.00
+crossed_sources,scene by freeze source,0.2,B-A,reference_0_4,0/1/2/3/4,-0.8,3,2,0,-6.00/+6.00/+4.00/+2.00/-10.00
+crossed_sources,PP,0.2,D-C,initial_0_2,0/1/2,8.0,2,1,0,+18.00/+14.00/-8.00
+crossed_sources,PP,0.2,D-C,followup_3_4,3/4,-9.0,0,2,0,-14.00/-4.00
+crossed_sources,PP,0.2,D-C,reference_0_4,0/1/2/3/4,1.2,2,3,0,+18.00/+14.00/-8.00/-14.00/-4.00
+crossed_sources,PS,0.2,D-C,initial_0_2,0/1/2,3.333333,2,1,0,+14.00/+12.00/-16.00
+crossed_sources,PS,0.2,D-C,followup_3_4,3/4,-9.0,0,2,0,-10.00/-8.00
+crossed_sources,PS,0.2,D-C,reference_0_4,0/1/2/3/4,-1.6,2,3,0,+14.00/+12.00/-16.00/-10.00/-8.00
+crossed_sources,SP,0.2,D-C,initial_0_2,0/1/2,6.0,2,0,1,+10.00/+8.00/+0.00
+crossed_sources,SP,0.2,D-C,followup_3_4,3/4,8.0,2,0,0,+2.00/+14.00
+crossed_sources,SP,0.2,D-C,reference_0_4,0/1/2/3/4,6.8,4,0,1,+10.00/+8.00/+0.00/+2.00/+14.00
+crossed_sources,SS,0.2,D-C,initial_0_2,0/1/2,10.666667,3,0,0,+4.00/+22.00/+6.00
+crossed_sources,SS,0.2,D-C,followup_3_4,3/4,10.0,2,0,0,+8.00/+12.00
+crossed_sources,SS,0.2,D-C,reference_0_4,0/1/2/3/4,10.4,5,0,0,+4.00/+22.00/+6.00/+8.00/+12.00
+crossed_sources,scene source shift,0.2,D-C,initial_0_2,0/1/2,2.666667,2,1,0,-9.00/+2.00/+15.00
+crossed_sources,scene source shift,0.2,D-C,followup_3_4,3/4,18.0,2,0,0,+17.00/+19.00
+crossed_sources,scene source shift,0.2,D-C,reference_0_4,0/1/2/3/4,8.8,4,1,0,-9.00/+2.00/+15.00/+17.00/+19.00
+crossed_sources,freeze source shift,0.2,D-C,initial_0_2,0/1/2,0.0,1,2,0,-5.00/+6.00/-1.00
+crossed_sources,freeze source shift,0.2,D-C,followup_3_4,3/4,1.0,1,1,0,+5.00/-3.00
+crossed_sources,freeze source shift,0.2,D-C,reference_0_4,0/1/2/3/4,0.4,2,3,0,-5.00/+6.00/-1.00/+5.00/-3.00
+crossed_sources,scene by freeze source,0.2,D-C,initial_0_2,0/1/2,9.333333,2,1,0,-2.00/+16.00/+14.00
+crossed_sources,scene by freeze source,0.2,D-C,followup_3_4,3/4,2.0,2,0,0,+2.00/+2.00
+crossed_sources,scene by freeze source,0.2,D-C,reference_0_4,0/1/2/3/4,6.4,4,1,0,-2.00/+16.00/+14.00/+2.00/+2.00
+deadline_change,primary,0.2,B-A 450,initial_0_2,0/1/2,5.333333,2,1,0,-4.00/+8.00/+12.00
+deadline_change,primary,0.2,B-A 450,followup_3_4,3/4,4.0,1,0,1,+8.00/+0.00
+deadline_change,primary,0.2,B-A 450,reference_0_4,0/1/2/3/4,4.8,3,1,1,-4.00/+8.00/+12.00/+8.00/+0.00
+deadline_change,primary,0.2,B-A 500,initial_0_2,0/1/2,20.0,3,0,0,+8.00/+20.00/+32.00
+deadline_change,primary,0.2,B-A 500,followup_3_4,3/4,12.0,2,0,0,+12.00/+12.00
+deadline_change,primary,0.2,B-A 500,reference_0_4,0/1/2/3/4,16.8,5,0,0,+8.00/+20.00/+32.00/+12.00/+12.00
+deadline_change,primary,0.2,B-A change,initial_0_2,0/1/2,14.666667,3,0,0,+12.00/+12.00/+20.00
+deadline_change,primary,0.2,B-A change,followup_3_4,3/4,8.0,2,0,0,+4.00/+12.00
+deadline_change,primary,0.2,B-A change,reference_0_4,0/1/2/3/4,12.0,5,0,0,+12.00/+12.00/+20.00/+4.00/+12.00
+deadline_change,primary,0.2,D-C 450,initial_0_2,0/1/2,4.0,2,0,1,+4.00/+8.00/+0.00
+deadline_change,primary,0.2,D-C 450,followup_3_4,3/4,-4.0,0,1,1,-8.00/+0.00
+deadline_change,primary,0.2,D-C 450,reference_0_4,0/1/2/3/4,0.8,2,1,2,+4.00/+8.00/+0.00/-8.00/+0.00
+deadline_change,primary,0.2,D-C 500,initial_0_2,0/1/2,9.333333,2,0,1,+12.00/+16.00/+0.00
+deadline_change,primary,0.2,D-C 500,followup_3_4,3/4,-8.0,1,1,0,-20.00/+4.00
+deadline_change,primary,0.2,D-C 500,reference_0_4,0/1/2/3/4,2.4,3,1,1,+12.00/+16.00/+0.00/-20.00/+4.00
+deadline_change,primary,0.2,D-C change,initial_0_2,0/1/2,5.333333,2,0,1,+8.00/+8.00/+0.00
+deadline_change,primary,0.2,D-C change,followup_3_4,3/4,-4.0,1,1,0,-12.00/+4.00
+deadline_change,primary,0.2,D-C change,reference_0_4,0/1/2/3/4,1.6,3,1,1,+8.00/+8.00/+0.00/-12.00/+4.00
+deadline_change,primary,0.2,D-B 450,initial_0_2,0/1/2,-8.0,0,3,0,-4.00/-12.00/-8.00
+deadline_change,primary,0.2,D-B 450,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+deadline_change,primary,0.2,D-B 450,reference_0_4,0/1/2/3/4,-4.8,0,3,2,-4.00/-12.00/-8.00/+0.00/+0.00
+deadline_change,primary,0.2,D-B 500,initial_0_2,0/1/2,-14.666667,0,2,1,+0.00/-20.00/-24.00
+deadline_change,primary,0.2,D-B 500,followup_3_4,3/4,-8.0,0,2,0,-8.00/-8.00
+deadline_change,primary,0.2,D-B 500,reference_0_4,0/1/2/3/4,-12.0,0,4,1,+0.00/-20.00/-24.00/-8.00/-8.00
+deadline_change,primary,0.2,D-B change,initial_0_2,0/1/2,-6.666667,1,2,0,+4.00/-8.00/-16.00
+deadline_change,primary,0.2,D-B change,followup_3_4,3/4,-8.0,0,2,0,-8.00/-8.00
+deadline_change,primary,0.2,D-B change,reference_0_4,0/1/2/3/4,-7.2,1,4,0,+4.00/-8.00/-16.00/-8.00/-8.00
+deadline_change,second,0.2,B-A 450,initial_0_2,0/1/2,6.666667,2,1,0,-8.00/+8.00/+20.00
+deadline_change,second,0.2,B-A 450,followup_3_4,3/4,0.0,1,1,0,+8.00/-8.00
+deadline_change,second,0.2,B-A 450,reference_0_4,0/1/2/3/4,4.0,3,2,0,-8.00/+8.00/+20.00/+8.00/-8.00
+deadline_change,second,0.2,B-A 500,initial_0_2,0/1/2,6.666667,2,1,0,-20.00/+8.00/+32.00
+deadline_change,second,0.2,B-A 500,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+deadline_change,second,0.2,B-A 500,reference_0_4,0/1/2/3/4,4.0,2,1,2,-20.00/+8.00/+32.00/+0.00/+0.00
+deadline_change,second,0.2,B-A change,initial_0_2,0/1/2,0.0,1,1,1,-12.00/+0.00/+12.00
+deadline_change,second,0.2,B-A change,followup_3_4,3/4,0.0,1,1,0,-8.00/+8.00
+deadline_change,second,0.2,B-A change,reference_0_4,0/1/2/3/4,0.0,2,2,1,-12.00/+0.00/+12.00/-8.00/+8.00
+deadline_change,second,0.2,D-C 450,initial_0_2,0/1/2,8.0,1,1,1,-4.00/+28.00/+0.00
+deadline_change,second,0.2,D-C 450,followup_3_4,3/4,14.0,2,0,0,+8.00/+20.00
+deadline_change,second,0.2,D-C 450,reference_0_4,0/1/2/3/4,10.4,3,1,1,-4.00/+28.00/+0.00/+8.00/+20.00
+deadline_change,second,0.2,D-C 500,initial_0_2,0/1/2,4.0,2,1,0,+4.00/+16.00/-8.00
+deadline_change,second,0.2,D-C 500,followup_3_4,3/4,20.0,2,0,0,+4.00/+36.00
+deadline_change,second,0.2,D-C 500,reference_0_4,0/1/2/3/4,10.4,4,1,0,+4.00/+16.00/-8.00/+4.00/+36.00
+deadline_change,second,0.2,D-C change,initial_0_2,0/1/2,-4.0,1,2,0,+8.00/-12.00/-8.00
+deadline_change,second,0.2,D-C change,followup_3_4,3/4,6.0,1,1,0,-4.00/+16.00
+deadline_change,second,0.2,D-C change,reference_0_4,0/1/2/3/4,0.0,2,3,0,+8.00/-12.00/-8.00/-4.00/+16.00
+deadline_change,second,0.2,D-B 450,initial_0_2,0/1/2,-5.333333,1,1,1,+4.00/+0.00/-20.00
+deadline_change,second,0.2,D-B 450,followup_3_4,3/4,12.0,2,0,0,+12.00/+12.00
+deadline_change,second,0.2,D-B 450,reference_0_4,0/1/2/3/4,1.6,3,1,1,+4.00/+0.00/-20.00/+12.00/+12.00
+deadline_change,second,0.2,D-B 500,initial_0_2,0/1/2,-12.0,1,2,0,+12.00/-12.00/-36.00
+deadline_change,second,0.2,D-B 500,followup_3_4,3/4,12.0,2,0,0,+8.00/+16.00
+deadline_change,second,0.2,D-B 500,reference_0_4,0/1/2/3/4,-2.4,3,2,0,+12.00/-12.00/-36.00/+8.00/+16.00
+deadline_change,second,0.2,D-B change,initial_0_2,0/1/2,-6.666667,1,2,0,+8.00/-12.00/-16.00
+deadline_change,second,0.2,D-B change,followup_3_4,3/4,0.0,1,1,0,-4.00/+4.00
+deadline_change,second,0.2,D-B change,reference_0_4,0/1/2/3/4,-4.0,2,3,0,+8.00/-12.00/-16.00/-4.00/+4.00
+isolated_support,10 steps,isolated,C real fault-sham,initial_0_2,0/1/2,0.0,0,0,3,+0.00/+0.00/+0.00
+isolated_support,10 steps,isolated,C real fault-sham,followup_3_4,3/4,-11.22449,0,1,1,-22.45/+0.00
+isolated_support,10 steps,isolated,C real fault-sham,reference_0_4,0/1/2/3/4,-4.489796,0,1,4,+0.00/+0.00/+0.00/-22.45/+0.00
+isolated_support,10 steps,isolated,C native_derived fault-sham,initial_0_2,0/1/2,-11.764706,0,3,0,-1.96/-7.84/-25.49
+isolated_support,10 steps,isolated,C native_derived fault-sham,followup_3_4,3/4,-20.163265,0,2,0,-16.33/-24.00
+isolated_support,10 steps,isolated,C native_derived fault-sham,reference_0_4,0/1/2/3/4,-15.12413,0,5,0,-1.96/-7.84/-25.49/-16.33/-24.00
+isolated_support,10 steps,isolated,C input interaction,initial_0_2,0/1/2,11.764706,3,0,0,+1.96/+7.84/+25.49
+isolated_support,10 steps,isolated,C input interaction,followup_3_4,3/4,8.938776,1,1,0,-6.12/+24.00
+isolated_support,10 steps,isolated,C input interaction,reference_0_4,0/1/2/3/4,10.634334,4,1,0,+1.96/+7.84/+25.49/-6.12/+24.00
+isolated_support,25 steps,isolated,C real fault-sham,initial_0_2,0/1/2,0.0,0,0,3,+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,C real fault-sham,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+isolated_support,25 steps,isolated,C real fault-sham,reference_0_4,0/1/2/3/4,0.0,0,0,5,+0.00/+0.00/+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,C native_derived fault-sham,initial_0_2,0/1/2,-0.653595,0,1,2,+0.00/+0.00/-1.96
+isolated_support,25 steps,isolated,C native_derived fault-sham,followup_3_4,3/4,-7.020408,0,2,0,-2.04/-12.00
+isolated_support,25 steps,isolated,C native_derived fault-sham,reference_0_4,0/1/2/3/4,-3.20032,0,3,2,+0.00/+0.00/-1.96/-2.04/-12.00
+isolated_support,25 steps,isolated,C input interaction,initial_0_2,0/1/2,0.653595,1,0,2,+0.00/+0.00/+1.96
+isolated_support,25 steps,isolated,C input interaction,followup_3_4,3/4,7.020408,2,0,0,+2.04/+12.00
+isolated_support,25 steps,isolated,C input interaction,reference_0_4,0/1/2/3/4,3.20032,3,0,2,+0.00/+0.00/+1.96/+2.04/+12.00
+isolated_support,10 steps,isolated,D real fault-sham,initial_0_2,0/1/2,-7.189542,0,1,2,+0.00/-21.57/+0.00
+isolated_support,10 steps,isolated,D real fault-sham,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+isolated_support,10 steps,isolated,D real fault-sham,reference_0_4,0/1/2/3/4,-4.313725,0,1,4,+0.00/-21.57/+0.00/+0.00/+0.00
+isolated_support,10 steps,isolated,D native_derived fault-sham,initial_0_2,0/1/2,-19.607843,0,3,0,-25.49/-9.80/-23.53
+isolated_support,10 steps,isolated,D native_derived fault-sham,followup_3_4,3/4,-4.901961,0,1,1,+0.00/-9.80
+isolated_support,10 steps,isolated,D native_derived fault-sham,reference_0_4,0/1/2/3/4,-13.72549,0,4,1,-25.49/-9.80/-23.53/+0.00/-9.80
+isolated_support,10 steps,isolated,D input interaction,initial_0_2,0/1/2,12.418301,2,1,0,+25.49/-11.76/+23.53
+isolated_support,10 steps,isolated,D input interaction,followup_3_4,3/4,4.901961,1,0,1,+0.00/+9.80
+isolated_support,10 steps,isolated,D input interaction,reference_0_4,0/1/2/3/4,9.411765,3,1,1,+25.49/-11.76/+23.53/+0.00/+9.80
+isolated_support,25 steps,isolated,D real fault-sham,initial_0_2,0/1/2,0.0,0,0,3,+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,D real fault-sham,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+isolated_support,25 steps,isolated,D real fault-sham,reference_0_4,0/1/2/3/4,0.0,0,0,5,+0.00/+0.00/+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,D native_derived fault-sham,initial_0_2,0/1/2,0.0,0,0,3,+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,D native_derived fault-sham,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+isolated_support,25 steps,isolated,D native_derived fault-sham,reference_0_4,0/1/2/3/4,0.0,0,0,5,+0.00/+0.00/+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,D input interaction,initial_0_2,0/1/2,0.0,0,0,3,+0.00/+0.00/+0.00
+isolated_support,25 steps,isolated,D input interaction,followup_3_4,3/4,0.0,0,0,2,+0.00/+0.00
+isolated_support,25 steps,isolated,D input interaction,reference_0_4,0/1/2/3/4,0.0,0,0,5,+0.00/+0.00/+0.00/+0.00/+0.00

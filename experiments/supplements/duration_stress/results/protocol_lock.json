@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "a298951a9fdbb40ad0edab4e08e30fe3bb5f26d86120a832982dab08915e7c74",
+  "runner_sha256": "105b534ee70aab042245b1f7639c03562554a5fcf2bda1d66a64cee78dd46438",
+  "checkpoint_index_sha256": "2cebc337bff38740ad20505fc63988d061ecf238842874bc1de9c3049a7b298d",
+  "archived_evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "archived_scheduler_sha256": "f1dfe7d3adbf7d237870e7721f5f2357cdb374ca8dcef113e9d3f493c6ccfcd4",
+  "prior_case_tables_checked": 545
+}

@@ -1,0 +1,27 @@
+{
+  "control": "A_thin",
+  "source": "B",
+  "training_seed": 1,
+  "training_frames": 4096000,
+  "training_cpu_threads": 4,
+  "independent_mask_seed": 17757767640582169501,
+  "batches_verified": 1000,
+  "epochs_with_exact_mask_verified": 15000,
+  "excluded_actor_agent_steps": 974938,
+  "retained_actor_agent_steps": 11313062,
+  "elapsed_seconds": 1964.6444071000005,
+  "reference": {
+    "model": "B1",
+    "training_curve": "reference_logs/B1_learning_curve.csv",
+    "curve_sha256": "0c6ee8fd74900f061fc7cccc86d9d9a1545e41910c731715be73ef1173558ebd",
+    "checkpoint_sha256": "1141f0562f6131efab5ebc5aff3488345858617aa64b90f40306a9701c5bf2fa",
+    "config_sha256": "e05cd8640e4b7eb13f2b7236157ad2b2f9c87458175cf557769309b2bf38fc05",
+    "expected_excluded_actor_steps": 974938
+  },
+  "checkpoint_sha256": "41be4ddb5b4d578702de4654ac63debfb6a613122906a7c1f94d578826f329f4",
+  "config_sha256": "91c93d7aa74a7e82d6e7b3261f15053e79471767c427a9414a333f0200ba3f75",
+  "protocol_sha256": "7782fade4d68775b190ed8f0c29e01daaf77b42d752d277551a4c2decd7939bc",
+  "runner_sha256": "8a399cbf44f6ce848930c32f4503bd619c5c0c6eeac3225883a33938097348a4",
+  "mask_source_sha256": "fc7db30cd60ee1bbf9ec9027df40c3a5108024bc688fea5b237c4c5016d8d943",
+  "counts_sha256": "df770ec431bbeb64abfa916ddacb917c9b94d96d5a662e81b893176fca26744d"
+}

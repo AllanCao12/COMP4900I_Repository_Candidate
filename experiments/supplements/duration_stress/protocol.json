@@ -1,0 +1,24 @@
+{
+  "question": "Do the paired mixed-training success contrasts persist for a longer action-freeze regime at the same nominal stationary frozen-step occupancy?",
+  "checkpoint_group": "unified",
+  "methods": ["A", "B", "C", "D"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "frames": 4096000,
+  "horizon": 450,
+  "split": "test",
+  "episodes_per_checkpoint_and_arm": 50,
+  "episode_seed_offset": 64427,
+  "freeze_seed_offset": 70593,
+  "scene_seed_range": [3064427, 3064476],
+  "freeze_seed_range": [3570593, 3570642],
+  "arms": {
+    "reference_5": {"duration": 5, "probability": "1/5"},
+    "shifted_10": {"duration": 10, "probability": "1/9"}
+  },
+  "nominal_stationary_frozen_fraction": "5/9",
+  "paired_cases": "All policies and both arms share the same 50 scene and freeze RNG seed pairs at each training seed. The RNG candidates are time-aligned across arms, while realized events can differ.",
+  "primary_contrasts": ["B-A", "D-C"],
+  "primary_metric": "Success within 450 steps. Compute paired method contrasts by training seed and report the equal-weight seed mean in each arm and the difference between arms.",
+  "other_metrics": ["success", "floor_failure", "timeout", "native_return", "mean_episode_frozen_fraction", "pooled_frozen_fraction", "freeze_events"],
+  "scope": "Fixed deterministic policies, one new schedule, same simulator and scene distribution. The trigger probability changes along with duration to match theoretical stationary occupancy. Realized exposure and schedule remain empirical, and the duration/frequency effects cannot be separately attributed."
+}

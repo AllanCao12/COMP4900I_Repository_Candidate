@@ -1,0 +1,339 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 25,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3093671,
+      "freeze_seed": 3567201
+    },
+    {
+      "episode_seed": 3093672,
+      "freeze_seed": 3567202
+    },
+    {
+      "episode_seed": 3093673,
+      "freeze_seed": 3567203
+    },
+    {
+      "episode_seed": 3093674,
+      "freeze_seed": 3567204
+    },
+    {
+      "episode_seed": 3093675,
+      "freeze_seed": 3567205
+    },
+    {
+      "episode_seed": 3093676,
+      "freeze_seed": 3567206
+    },
+    {
+      "episode_seed": 3093677,
+      "freeze_seed": 3567207
+    },
+    {
+      "episode_seed": 3093678,
+      "freeze_seed": 3567208
+    },
+    {
+      "episode_seed": 3093679,
+      "freeze_seed": 3567209
+    },
+    {
+      "episode_seed": 3093680,
+      "freeze_seed": 3567210
+    },
+    {
+      "episode_seed": 3093681,
+      "freeze_seed": 3567211
+    },
+    {
+      "episode_seed": 3093682,
+      "freeze_seed": 3567212
+    },
+    {
+      "episode_seed": 3093683,
+      "freeze_seed": 3567213
+    },
+    {
+      "episode_seed": 3093684,
+      "freeze_seed": 3567214
+    },
+    {
+      "episode_seed": 3093685,
+      "freeze_seed": 3567215
+    },
+    {
+      "episode_seed": 3093686,
+      "freeze_seed": 3567216
+    },
+    {
+      "episode_seed": 3093687,
+      "freeze_seed": 3567217
+    },
+    {
+      "episode_seed": 3093688,
+      "freeze_seed": 3567218
+    },
+    {
+      "episode_seed": 3093689,
+      "freeze_seed": 3567219
+    },
+    {
+      "episode_seed": 3093690,
+      "freeze_seed": 3567220
+    },
+    {
+      "episode_seed": 3093691,
+      "freeze_seed": 3567221
+    },
+    {
+      "episode_seed": 3093692,
+      "freeze_seed": 3567222
+    },
+    {
+      "episode_seed": 3093693,
+      "freeze_seed": 3567223
+    },
+    {
+      "episode_seed": 3093694,
+      "freeze_seed": 3567224
+    },
+    {
+      "episode_seed": 3093695,
+      "freeze_seed": 3567225
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Native-Clean-s3\\checkpoints\\Unified-Native-Clean-s3.pt",
+      "training_seed": 3,
+      "method": "A",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Native-Mixed-s3\\checkpoints\\Unified-Native-Mixed-s3.pt",
+      "training_seed": 3,
+      "method": "B",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Team-Clean-s3\\checkpoints\\Unified-Team-Clean-s3.pt",
+      "training_seed": 3,
+      "method": "C",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Team-Mixed-s3\\checkpoints\\Unified-Team-Mixed-s3.pt",
+      "training_seed": 3,
+      "method": "D",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "A",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "B",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "C",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "D",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 100,
+  "protocol_sha256": "b361a984e183336f8b851dcc6fd62a402ac2347c3a61bc6c3f23930f93700bfa",
+  "runner_sha256": "cf190cd86011686fb65ccda6b316607d5bfc5217be8ed3ebcd8d711f93fac6de",
+  "model_index_sha256": "2cebc337bff38740ad20505fc63988d061ecf238842874bc1de9c3049a7b298d",
+  "evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "environment_sha256": "97c29c10e679c4d233f08634c2e89d5c41df67a34ad18f108c869dd3347cb29a",
+  "scheduler_sha256": "f1dfe7d3adbf7d237870e7721f5f2357cdb374ca8dcef113e9d3f493c6ccfcd4",
+  "evaluation_horizon": 500,
+  "training_horizon": 450,
+  "cpu_threads": 1,
+  "checkpoints": {
+    "A": {
+      "checkpoint_sha256": "bf3ef29c7ff3351754f2881b013504828077a998215e699ce768e5d0db6da463",
+      "config_sha256": "08a614217fcd7641aad0e794431c233b152b2aec07b296f7415b42c3da98ac09"
+    },
+    "B": {
+      "checkpoint_sha256": "1eee79750ac5d754c9b85047242865d2f1d3bd3b433a45917a89023ebf21bf70",
+      "config_sha256": "bbd8f9cfd2b6d92c78913163f142b8bb680796e277b828a53fbfc72946bd0c6d"
+    },
+    "C": {
+      "checkpoint_sha256": "5c1762562ea3e276709e0da5a59c73685911e556fcd29076ac1c8bb854db1a92",
+      "config_sha256": "60fccb2a879124ab341ae12cb0e14e9972812d0d2ce40dbd898f4baa2ec49fbc"
+    },
+    "D": {
+      "checkpoint_sha256": "d1d61fc2f0f6c4da2020e7079fd2d2dbbca292932eac4818f305784c9b7d3db3",
+      "config_sha256": "540ebca8a66f79a01567cf873d6b971a10e6d3045a4ea5cd61c5164041e4b4ad"
+    }
+  }
+}

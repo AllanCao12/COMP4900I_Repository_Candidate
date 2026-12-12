@@ -1,0 +1,13 @@
+{
+  "input": "parameter_matched_native_derived_ball_beam",
+  "method": "C",
+  "seed": 6,
+  "frames": 4096000,
+  "threads": 4,
+  "elapsed_seconds": 1596.154607000004,
+  "actor_parameters": 7284,
+  "settings_sha256": "b1cc7f1221f8a38b3728b36f539c44013489eb34931e5d3f54eacbe1d6baa8f0",
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207",
+  "checkpoint_sha256": "17fba19b65493635e3fc2bbdb9819532cea27d6bc295d4aa8bc1b356161e0848",
+  "config_sha256": "5a589daea542cf9d7c94214036aeaa8fcacb792f8056c216a863abaf327967ae"
+}

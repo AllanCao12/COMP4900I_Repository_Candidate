@@ -1,0 +1,8 @@
+# CPU PyTorch is installed separately from its CPU wheel index.
+benchmarl==1.5.2
+vmas==1.5.2
+torchrl==0.10.1
+tensordict==0.10.0
+numpy==1.25.2
+matplotlib==3.7.2
+pyglet==1.5.27

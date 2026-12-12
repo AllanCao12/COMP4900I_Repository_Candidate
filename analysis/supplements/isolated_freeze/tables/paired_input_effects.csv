@@ -1,0 +1,11 @@
+method,seed,shared_active_at_onset,real_fault_confirmation,real_sham_confirmation,native_fault_confirmation,native_sham_confirmation,real_fault_minus_sham_confirmation_pp,native_fault_minus_sham_confirmation_pp,real_minus_native_perturbation_pp
+C,0,51,50,50,49,49,0.0,0.0,0.0
+C,1,51,49,49,50,50,0.0,0.0,0.0
+C,2,51,49,49,47,48,0.0,-1.9607843137254901,1.9607843137254901
+C,3,49,49,49,45,46,0.0,-2.0408163265306123,2.0408163265306123
+C,4,50,48,48,43,49,0.0,-12.0,12.0
+D,0,51,50,50,49,49,0.0,0.0,0.0
+D,1,51,50,50,50,50,0.0,0.0,0.0
+D,2,51,49,49,50,50,0.0,0.0,0.0
+D,3,51,50,50,51,51,0.0,0.0,0.0
+D,4,51,50,50,50,50,0.0,0.0,0.0

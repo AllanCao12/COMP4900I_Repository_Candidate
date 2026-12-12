@@ -1,0 +1,20 @@
+{
+  "question": "How does one matched five-step freeze change support confirmation relative to a sham rollout of the same fixed policy, and does that change differ between real and equally sized native-derived motion inputs?",
+  "registration_scope": "Existing unified and early control checkpoints and the earlier evaluation results were known before this diagnostic. None of its outcomes were used in selecting the new layouts, intervention time, target agents or endpoint. Smoke uses separate layout seeds.",
+  "checkpoint_group": "unified",
+  "methods": ["C", "D"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "training_frames": 4096000,
+  "base_scene_seed": 3094500,
+  "base_freeze_seed": 3594500,
+  "scenes_per_checkpoint": 51,
+  "scene_selection": "51 consecutive VMAS layout seeds inclusive of base_scene_seed, with no rejection or substitution. The zero-based layout offset modulo three selects the interrupted agent, giving 17 assignments per agent.",
+  "start_step": 41,
+  "freeze_steps": 5,
+  "followup_steps_after_release": 25,
+  "support_persistence": 3,
+  "execution": "Deterministic archived actor, CPU, torch single thread per worker. Disable the stochastic scheduler in both branches. The fault branch publishes the standard own-freeze flag and uses the existing zero-action override for the assigned agent on steps 41 to 45 only. The sham branch never freezes. Branches begin from the same independently replayed VMAS layout and no learning occurs.",
+  "primary_metric": "Geometric support confirmation, defined as three consecutive supporting post-action states of the assigned agent on steps 46-70. Floor contact before confirmation is a competing event. Terminal success without confirmation and the end of the fixed window are retained as separate endpoints. The within-policy paired denominator contains all layouts whose event-free prefix is active at step 41. The between-input contrast uses layouts active at step 41 for both inputs within each method and training seed, with individual seed contrasts retained.",
+  "secondary_metrics": ["Floor and goal outcomes by step 70", "Undiscounted native team return through step 70 or termination", "Preservation of geometric support during the five-step interval among agents with three consecutive supporting states immediately before step 41", "Support confirmation after observed loss during the isolated freeze among agents supportive immediately before step 41, reported as conditional description only"],
+  "validation": "Verify exact paired prefix digest and prefix condition through step 40, exact scheduled frozen-agent execution, unchanged requested actions for every non-frozen actor, both arm records for every layout, matrix completeness, and checkpoint/config SHA-256. Retain all assigned layouts in raw records and report pre-event terminations. Do not interpret support geometry as load-bearing force."
+}

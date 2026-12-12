@@ -1,0 +1,67 @@
+{
+  "model": "N6",
+  "seed": 6,
+  "method": "D",
+  "actor_parameters": 7284,
+  "checkpoint_sha256": "3a7c7e981a2af629bb5766a5f6ab441052bcb27d3529a72b5096b0330f5d86b9",
+  "config_sha256": "c0989479b3c226b5c7b796d83d52609ff49c498c045d3872d0d5adf17ccd2021",
+  "reference_checkpoint_sha256": "d99b0a0090ef5bb02c3ef201833281faa5383edc965e3e37855dc4f0a071ae53",
+  "training_signature": {
+    "frames": 4096000,
+    "algorithm": {
+      "share_param_critic": true,
+      "clip_epsilon": 0.2,
+      "entropy_coef": 0.005,
+      "critic_coef": 1.0,
+      "loss_critic_type": "l2",
+      "lmbda": 0.95,
+      "scale_mapping": "biased_softplus_1.0",
+      "use_tanh_normal": true,
+      "minibatch_advantage": false
+    },
+    "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+    "training_settings": {
+      "gamma": 0.99,
+      "lr": 0.0003,
+      "adam_eps": 1e-06,
+      "adam_extra_kwargs": {},
+      "clip_grad_norm": true,
+      "clip_grad_val": 5,
+      "on_policy_collected_frames_per_batch": 4096,
+      "on_policy_n_envs_per_worker": 64,
+      "on_policy_n_minibatch_iters": 15,
+      "on_policy_minibatch_size": 1024
+    },
+    "freeze_duration": 5,
+    "package_mass": 5.0,
+    "n_agents": 3,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3,
+    "actor_common": {
+      "hidden_dim": 64,
+      "embedding_dim": 16
+    }
+  },
+  "native_training_source_sha256": {
+    "optimizer_loop": "25677210f4d088bd100159a1488aa97565a329e5967e0b475e6840a03786c8e2",
+    "collection_loop": "bdd376a6c1de0a1e05fdd1978b5c967bf0eb48b7b678a45a812ddec33b808137",
+    "mappo_process_batch": "3d88fb7879a30eecefde5160946ce94bc126635f69a19cb8c0f21ed69e9e1e0a"
+  },
+  "updates": {
+    "completed_batches": 1000,
+    "initial_gae_calls": 1000,
+    "refresh_calls": 0,
+    "epoch_records": 15000,
+    "actor_steps": 60000,
+    "critic_steps": 60000
+  },
+  "protocol_sha256": "a54c645c86bf47ccd911df31c0b2069d034915687fd0857aee78e04fae018453",
+  "threads": 1,
+  "driver_sha256": "3fb9732a7ed2c02d992f6580678b4396d1a0a2bd44de1ccb892322f751aae819",
+  "raw_sha256": {
+    "second/test/episodes.csv": "6d74514ab2215a2bb375d524f9981eb31f41bf96fa0825a1e8453812390eea68",
+    "second/test/recoveries.csv": "f88e1123ed7f1ffe52f763535aef854848a0ec5b6d39d63aaf82c1f7e72e2fb4",
+    "second/test/manifest.json": "92099d06a64a444ffeda5eaba9d63fe51d3c01c1c0c65da20e015d99c92a0ea2"
+  }
+}

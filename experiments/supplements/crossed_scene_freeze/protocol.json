@@ -1,0 +1,28 @@
+{
+  "training_seeds": [0, 1, 2, 3, 4],
+  "methods": ["A", "B", "C", "D"],
+  "split": "test",
+  "probability": 0.2,
+  "episodes_per_checkpoint_and_cell": 50,
+  "horizon": 450,
+  "freeze_duration": 5,
+  "training_frames": 4096000,
+  "scene_seed_offsets": {"primary": 81743, "second": 93671},
+  "freeze_seed_offsets": {"primary": 81743, "second": 67201},
+  "cells": {
+    "PP": {"scene": "primary", "freeze": "primary", "source": "primary_panel_first_50"},
+    "PS": {"scene": "primary", "freeze": "second", "source": "new_evaluation"},
+    "SP": {"scene": "second", "freeze": "primary", "source": "new_evaluation"},
+    "SS": {"scene": "second", "freeze": "second", "source": "second_panel_all_50"}
+  },
+  "checkpoints": "All 20 unified policies indexed in the complete paper archive. No training or checkpoint selection.",
+  "pairing": "Cross the two scene sources and two freeze-stream sources at the same index i, starting with i=0 and ending with i=49. Each index contributes four source combinations per fixed policy. The full Cartesian product of individual scene and stream seeds is outside this design.",
+  "primary_contrasts": ["B-A", "D-C"],
+  "secondary_contrasts": ["C-A", "D-B"],
+  "primary_metric": "Success in 450 steps. Report percentage-point contrasts for every training seed and their equal-weight means.",
+  "secondary_metrics": ["Undiscounted native team return", "floor failures", "timeouts"],
+  "scene_source_shift": "((SP - PP) + (SS - PS)) / 2",
+  "freeze_source_shift": "((PS - PP) + (SS - SP)) / 2",
+  "source_interaction": "SS - SP - PS + PP",
+  "scope": "A descriptive sensitivity check for the two observed scene and freeze-stream sources at one rate. Scene and freeze observations are reused across source cells. The same five training seeds are reused in every cell."
+}

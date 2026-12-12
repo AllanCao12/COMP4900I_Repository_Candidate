@@ -1,0 +1,43 @@
+{
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_probabilities": [
+    0.0,
+    0.2
+  ],
+  "total": {
+    "matched_episodes": 2000,
+    "matched_positive_rate_episodes": 1000,
+    "real_events": 45170,
+    "control_events": 46431,
+    "common_prefix_events": 43825,
+    "real_frozen_steps": 224654,
+    "control_frozen_steps": 230945
+  },
+  "by_panel": {
+    "primary_first50": {
+      "matched_episodes": 1000,
+      "matched_positive_rate_episodes": 500,
+      "real_events": 22749,
+      "control_events": 23354,
+      "common_prefix_events": 22113,
+      "real_frozen_steps": 113134,
+      "control_frozen_steps": 116130
+    },
+    "second": {
+      "matched_episodes": 1000,
+      "matched_positive_rate_episodes": 500,
+      "real_events": 22421,
+      "control_events": 23077,
+      "common_prefix_events": 21712,
+      "real_frozen_steps": 111520,
+      "control_frozen_steps": 114815
+    }
+  },
+  "check": "Matched event starts and robot IDs through the earlier stopping time; reconstructed frozen-step counts for each arm through its own stopping time."
+}

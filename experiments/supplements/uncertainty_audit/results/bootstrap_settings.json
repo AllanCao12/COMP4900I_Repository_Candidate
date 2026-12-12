@@ -1,0 +1,11 @@
+{
+  "draws": 40000,
+  "random_seed": 4900,
+  "range": "2.5% and 97.5% percentiles",
+  "scope": "Exploratory uncertainty for these fitted seeds and simulator case distributions",
+  "resampling": "Paired train-seed rows and within-panel case columns, separately or jointly",
+  "pooling": "Disjoint panels weighted by case count, with the same resampled train-seed rows",
+  "intervals_are_descriptive": true,
+  "contrasts": 119,
+  "numpy": "1.25.2"
+}

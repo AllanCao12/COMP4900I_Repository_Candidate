@@ -1,0 +1,2 @@
+method,training_seed,probability,episode,episode_seed,freeze_seed,outcome,steps,team_return,frozen_steps,frozen_fraction,mean_abs_beam_tilt,mean_spacing_imbalance,mean_support_package_offset
+A,0,0.0,0,3081743,3581743,success,259,136.3338623046875,0,0.0,0.45262601614918946,0.008307265441390078,0.03249305854893099

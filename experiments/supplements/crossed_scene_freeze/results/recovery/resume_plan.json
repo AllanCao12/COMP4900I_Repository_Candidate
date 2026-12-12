@@ -1,0 +1,55 @@
+{
+  "cell": "SP",
+  "preserved_episodes": 714,
+  "new_episodes": 286,
+  "jobs": [
+    {
+      "training_seed": 0,
+      "method": "D",
+      "first_index": 0,
+      "last_index": 49
+    },
+    {
+      "training_seed": 1,
+      "method": "C",
+      "first_index": 39,
+      "last_index": 49
+    },
+    {
+      "training_seed": 1,
+      "method": "D",
+      "first_index": 0,
+      "last_index": 49
+    },
+    {
+      "training_seed": 2,
+      "method": "C",
+      "first_index": 44,
+      "last_index": 49
+    },
+    {
+      "training_seed": 2,
+      "method": "D",
+      "first_index": 0,
+      "last_index": 49
+    },
+    {
+      "training_seed": 3,
+      "method": "D",
+      "first_index": 1,
+      "last_index": 49
+    },
+    {
+      "training_seed": 4,
+      "method": "C",
+      "first_index": 30,
+      "last_index": 49
+    },
+    {
+      "training_seed": 4,
+      "method": "D",
+      "first_index": 0,
+      "last_index": 49
+    }
+  ]
+}

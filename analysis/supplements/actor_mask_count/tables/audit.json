@@ -1,0 +1,6 @@
+{
+  "control_episodes": 600,
+  "matched_freeze_prefix_comparisons": 1200,
+  "control_freeze_events": 13394,
+  "protocol_sha256": "7782fade4d68775b190ed8f0c29e01daaf77b42d752d277551a4c2decd7939bc"
+}

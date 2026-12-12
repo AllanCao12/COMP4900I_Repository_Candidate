@@ -1,0 +1,22 @@
+{
+  "question": "At matched actor parameter count, does real teammate motion improve success relative to encoding motion already available in native observations?",
+  "status_at_design": "The original C and D checkpoints and both earlier evaluation panels were already known. This protocol fixes the new control runs, scenario subsets, and comparisons before those runs.",
+  "methods": ["C", "D"],
+  "training_seeds": [0, 1, 2],
+  "training_frames": 4096000,
+  "training_cpu_threads": 4,
+  "evaluation_cpu_threads": 1,
+  "runtime_revision": "The initially launched two-thread fits were stopped before full-budget checkpoints or control evaluation. A separate 16,384-frame run of the original D0 with identical settings showed a maximum loss-state tensor difference of 6.11e-6 between two and four threads. Every reported control fit starts again from fresh weights with the original four CPU threads.",
+  "checkpoint_selection": "Use the single final-budget checkpoint for every planned fit",
+  "training_recipe": "Archived unified settings on CPU, with the same PPO, GAE, critic, task, software versions and freeze schedule",
+  "control_input": "Replace the two teammate relative position and velocity slots by ball and beam relative position and velocity reconstructed solely from the native actor observation. Preserve the two-input shared encoder, mean pooling and actor head.",
+  "contrast": "Original real teammate motion minus native-derived input, separately for C and D",
+  "test_probabilities": [0.0, 0.2],
+  "episodes_per_checkpoint_panel_rate": 50,
+  "panels": {
+    "primary_first50": {"episode_seed_offset": 81743, "freeze_seed_offset": 81743},
+    "second": {"episode_seed_offset": 93671, "freeze_seed_offset": 67201}
+  },
+  "primary_metric": "Success in 450 steps; mean of paired differences across three training seeds",
+  "secondary_metrics": ["Undiscounted native team return", "Floor failures", "Timeouts"]
+}

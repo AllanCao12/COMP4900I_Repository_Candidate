@@ -1,0 +1,274 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 50,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3041407,
+      "freeze_seed": 3541407
+    },
+    {
+      "episode_seed": 3041408,
+      "freeze_seed": 3541408
+    },
+    {
+      "episode_seed": 3041409,
+      "freeze_seed": 3541409
+    },
+    {
+      "episode_seed": 3041410,
+      "freeze_seed": 3541410
+    },
+    {
+      "episode_seed": 3041411,
+      "freeze_seed": 3541411
+    },
+    {
+      "episode_seed": 3041412,
+      "freeze_seed": 3541412
+    },
+    {
+      "episode_seed": 3041413,
+      "freeze_seed": 3541413
+    },
+    {
+      "episode_seed": 3041414,
+      "freeze_seed": 3541414
+    },
+    {
+      "episode_seed": 3041415,
+      "freeze_seed": 3541415
+    },
+    {
+      "episode_seed": 3041416,
+      "freeze_seed": 3541416
+    },
+    {
+      "episode_seed": 3041417,
+      "freeze_seed": 3541417
+    },
+    {
+      "episode_seed": 3041418,
+      "freeze_seed": 3541418
+    },
+    {
+      "episode_seed": 3041419,
+      "freeze_seed": 3541419
+    },
+    {
+      "episode_seed": 3041420,
+      "freeze_seed": 3541420
+    },
+    {
+      "episode_seed": 3041421,
+      "freeze_seed": 3541421
+    },
+    {
+      "episode_seed": 3041422,
+      "freeze_seed": 3541422
+    },
+    {
+      "episode_seed": 3041423,
+      "freeze_seed": 3541423
+    },
+    {
+      "episode_seed": 3041424,
+      "freeze_seed": 3541424
+    },
+    {
+      "episode_seed": 3041425,
+      "freeze_seed": 3541425
+    },
+    {
+      "episode_seed": 3041426,
+      "freeze_seed": 3541426
+    },
+    {
+      "episode_seed": 3041427,
+      "freeze_seed": 3541427
+    },
+    {
+      "episode_seed": 3041428,
+      "freeze_seed": 3541428
+    },
+    {
+      "episode_seed": 3041429,
+      "freeze_seed": 3541429
+    },
+    {
+      "episode_seed": 3041430,
+      "freeze_seed": 3541430
+    },
+    {
+      "episode_seed": 3041431,
+      "freeze_seed": 3541431
+    },
+    {
+      "episode_seed": 3041432,
+      "freeze_seed": 3541432
+    },
+    {
+      "episode_seed": 3041433,
+      "freeze_seed": 3541433
+    },
+    {
+      "episode_seed": 3041434,
+      "freeze_seed": 3541434
+    },
+    {
+      "episode_seed": 3041435,
+      "freeze_seed": 3541435
+    },
+    {
+      "episode_seed": 3041436,
+      "freeze_seed": 3541436
+    },
+    {
+      "episode_seed": 3041437,
+      "freeze_seed": 3541437
+    },
+    {
+      "episode_seed": 3041438,
+      "freeze_seed": 3541438
+    },
+    {
+      "episode_seed": 3041439,
+      "freeze_seed": 3541439
+    },
+    {
+      "episode_seed": 3041440,
+      "freeze_seed": 3541440
+    },
+    {
+      "episode_seed": 3041441,
+      "freeze_seed": 3541441
+    },
+    {
+      "episode_seed": 3041442,
+      "freeze_seed": 3541442
+    },
+    {
+      "episode_seed": 3041443,
+      "freeze_seed": 3541443
+    },
+    {
+      "episode_seed": 3041444,
+      "freeze_seed": 3541444
+    },
+    {
+      "episode_seed": 3041445,
+      "freeze_seed": 3541445
+    },
+    {
+      "episode_seed": 3041446,
+      "freeze_seed": 3541446
+    },
+    {
+      "episode_seed": 3041447,
+      "freeze_seed": 3541447
+    },
+    {
+      "episode_seed": 3041448,
+      "freeze_seed": 3541448
+    },
+    {
+      "episode_seed": 3041449,
+      "freeze_seed": 3541449
+    },
+    {
+      "episode_seed": 3041450,
+      "freeze_seed": 3541450
+    },
+    {
+      "episode_seed": 3041451,
+      "freeze_seed": 3541451
+    },
+    {
+      "episode_seed": 3041452,
+      "freeze_seed": 3541452
+    },
+    {
+      "episode_seed": 3041453,
+      "freeze_seed": 3541453
+    },
+    {
+      "episode_seed": 3041454,
+      "freeze_seed": 3541454
+    },
+    {
+      "episode_seed": 3041455,
+      "freeze_seed": 3541455
+    },
+    {
+      "episode_seed": 3041456,
+      "freeze_seed": 3541456
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\output\\models\\ABCD_critic64_multiseed_final_20261203\\B\\seed2\\maskedmappo_balance_anonymousactormodel__7888c294_26_12_03-00_57_24\\checkpoints\\checkpoint_4096000.pt",
+      "training_seed": 2,
+      "method": "B",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "render_first": false,
+  "render_all": false,
+  "render_fps": null,
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "B",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 200
+}

@@ -1,0 +1,43 @@
+{
+  "trial_directory": ".",
+  "variants": {
+    "narrow_success_bonus5": {
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "fixed",
+      "final_lr": 0.0003,
+      "success_bonus": 5.0,
+      "why": "From the archived B64 advnorm_on, add +5 to successful training transitions only to test whether a clearer completion signal reduces timeouts."
+    },
+    "narrow_decay_start025": {
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "decay_start_fraction": 0.25,
+      "why": "From archived B64 advnorm_on, change only the LR schedule from fixed .0003 to .0003 until 25% then linear to .0001. Test whether smaller late updates reduce timeout regressions."
+    },
+    "narrow_lambda0925": {
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "decay_start_fraction": 0.25,
+      "why": "From narrow_decay_start025, change only GAE lambda from .95 to .925 to shorten credit assignment under intermittent freezes.",
+      "algorithm": {
+        "lmbda": 0.925
+      }
+    },
+    "narrow_clip015": {
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "decay_start_fraction": 0.25,
+      "why": "From narrow_decay_start025, change only PPO clip epsilon from .20 to .15 to test whether smaller policy updates improve success and reduce timeouts.",
+      "algorithm": {
+        "clip_epsilon": 0.15
+      }
+    }
+  }
+}

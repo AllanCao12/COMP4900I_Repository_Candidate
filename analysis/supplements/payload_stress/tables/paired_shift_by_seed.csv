@@ -1,0 +1,8 @@
+training_seed,heavy_minus_reference_real_minus_native_success_pp,heavy_minus_reference_real_minus_native_failure_pp,heavy_minus_reference_real_minus_native_timeout_pp,heavy_minus_reference_real_minus_native_return
+0,5.0,0,-5.0,0.5823020935058594
+1,-5.0,10.0,-5.0,0.36185417175292955
+2,15.0,0,-15.0,0.527434158325196
+3,0,0.0,0.0,0.942815399169922
+4,-15.0,0,15.0,-4.3291015625
+5,-15.0,0,15.0,0.948283386230468
+6,-5.0,0.0,5.0,-1.0476696014404299

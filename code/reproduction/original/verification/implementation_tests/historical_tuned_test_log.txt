@@ -1,0 +1,4 @@
+...........................................s.........                    [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] ..\..\COMP4900_report_20261203\verification\test_environment_actual.py:128: CUDA hardware unavailable
+52 passed, 1 skipped in 1.90s

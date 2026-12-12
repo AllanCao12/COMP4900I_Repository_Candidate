@@ -1,0 +1,3 @@
+panel,evaluations,success_by_450,floor_by_450,timeout_at_450,timeout_to_success,timeout_to_floor,still_timeout_at_500
+primary,500,117,31,352,69,0,283
+second,500,142,20,338,74,4,260

@@ -1,0 +1,269 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 50,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.0,
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3093671,
+      "freeze_seed": 3567201
+    },
+    {
+      "episode_seed": 3093672,
+      "freeze_seed": 3567202
+    },
+    {
+      "episode_seed": 3093673,
+      "freeze_seed": 3567203
+    },
+    {
+      "episode_seed": 3093674,
+      "freeze_seed": 3567204
+    },
+    {
+      "episode_seed": 3093675,
+      "freeze_seed": 3567205
+    },
+    {
+      "episode_seed": 3093676,
+      "freeze_seed": 3567206
+    },
+    {
+      "episode_seed": 3093677,
+      "freeze_seed": 3567207
+    },
+    {
+      "episode_seed": 3093678,
+      "freeze_seed": 3567208
+    },
+    {
+      "episode_seed": 3093679,
+      "freeze_seed": 3567209
+    },
+    {
+      "episode_seed": 3093680,
+      "freeze_seed": 3567210
+    },
+    {
+      "episode_seed": 3093681,
+      "freeze_seed": 3567211
+    },
+    {
+      "episode_seed": 3093682,
+      "freeze_seed": 3567212
+    },
+    {
+      "episode_seed": 3093683,
+      "freeze_seed": 3567213
+    },
+    {
+      "episode_seed": 3093684,
+      "freeze_seed": 3567214
+    },
+    {
+      "episode_seed": 3093685,
+      "freeze_seed": 3567215
+    },
+    {
+      "episode_seed": 3093686,
+      "freeze_seed": 3567216
+    },
+    {
+      "episode_seed": 3093687,
+      "freeze_seed": 3567217
+    },
+    {
+      "episode_seed": 3093688,
+      "freeze_seed": 3567218
+    },
+    {
+      "episode_seed": 3093689,
+      "freeze_seed": 3567219
+    },
+    {
+      "episode_seed": 3093690,
+      "freeze_seed": 3567220
+    },
+    {
+      "episode_seed": 3093691,
+      "freeze_seed": 3567221
+    },
+    {
+      "episode_seed": 3093692,
+      "freeze_seed": 3567222
+    },
+    {
+      "episode_seed": 3093693,
+      "freeze_seed": 3567223
+    },
+    {
+      "episode_seed": 3093694,
+      "freeze_seed": 3567224
+    },
+    {
+      "episode_seed": 3093695,
+      "freeze_seed": 3567225
+    },
+    {
+      "episode_seed": 3093696,
+      "freeze_seed": 3567226
+    },
+    {
+      "episode_seed": 3093697,
+      "freeze_seed": 3567227
+    },
+    {
+      "episode_seed": 3093698,
+      "freeze_seed": 3567228
+    },
+    {
+      "episode_seed": 3093699,
+      "freeze_seed": 3567229
+    },
+    {
+      "episode_seed": 3093700,
+      "freeze_seed": 3567230
+    },
+    {
+      "episode_seed": 3093701,
+      "freeze_seed": 3567231
+    },
+    {
+      "episode_seed": 3093702,
+      "freeze_seed": 3567232
+    },
+    {
+      "episode_seed": 3093703,
+      "freeze_seed": 3567233
+    },
+    {
+      "episode_seed": 3093704,
+      "freeze_seed": 3567234
+    },
+    {
+      "episode_seed": 3093705,
+      "freeze_seed": 3567235
+    },
+    {
+      "episode_seed": 3093706,
+      "freeze_seed": 3567236
+    },
+    {
+      "episode_seed": 3093707,
+      "freeze_seed": 3567237
+    },
+    {
+      "episode_seed": 3093708,
+      "freeze_seed": 3567238
+    },
+    {
+      "episode_seed": 3093709,
+      "freeze_seed": 3567239
+    },
+    {
+      "episode_seed": 3093710,
+      "freeze_seed": 3567240
+    },
+    {
+      "episode_seed": 3093711,
+      "freeze_seed": 3567241
+    },
+    {
+      "episode_seed": 3093712,
+      "freeze_seed": 3567242
+    },
+    {
+      "episode_seed": 3093713,
+      "freeze_seed": 3567243
+    },
+    {
+      "episode_seed": 3093714,
+      "freeze_seed": 3567244
+    },
+    {
+      "episode_seed": 3093715,
+      "freeze_seed": 3567245
+    },
+    {
+      "episode_seed": 3093716,
+      "freeze_seed": 3567246
+    },
+    {
+      "episode_seed": 3093717,
+      "freeze_seed": 3567247
+    },
+    {
+      "episode_seed": 3093718,
+      "freeze_seed": 3567248
+    },
+    {
+      "episode_seed": 3093719,
+      "freeze_seed": 3567249
+    },
+    {
+      "episode_seed": 3093720,
+      "freeze_seed": 3567250
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\COMP4900_capacity_full_7344a5b9d40144cbb017c05f67d07966\\D2\\maskedmappo_balance_anonymousactormodel__9627e119_26_12_04-21_45_50\\checkpoints\\checkpoint_4096000.pt",
+      "training_seed": 2,
+      "method": "D",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "D",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 100
+}

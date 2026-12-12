@@ -1,0 +1,23 @@
+{
+  "question": "Do the A/B training contrast and D real-teammate versus native-derived contrast persist over two fresh training seeds?",
+  "status_at_design": "Five-seed results and earlier diagnostics are known; seeds, checkpoints, evaluation cases and contrasts below were fixed before the fresh fits.",
+  "training_seeds": [5, 6],
+  "methods": ["D"],
+  "real_methods": ["A", "B", "D"],
+  "training_frames": 4096000,
+  "training_cpu_threads": 4,
+  "evaluation_cpu_threads": 1,
+  "checkpoint_selection": "Final full-budget checkpoint of each fresh run, with no retuning or selection.",
+  "training_recipe": "Unchanged archived unified CPU recipe, original observation input or the existing D native-derived equal-parameter control.",
+  "control_input": "Encode ball and beam motion derived from native state with the same architecture and parameter count as D.",
+  "contrast": "B minus A and D real teammate minus D native-derived, paired per seed and case. Report initial five and additional two separately and combine only identical estimands.",
+  "test_probabilities": [0.0, 0.2],
+  "episodes_per_checkpoint_panel_rate": 50,
+  "panels": {
+    "primary_first50": {"episode_seed_offset": 81743, "freeze_seed_offset": 81743},
+    "second": {"episode_seed_offset": 93671, "freeze_seed_offset": 67201}
+  },
+  "AB_primary_episodes": 100,
+  "primary_metric": "Success by step 450 at 20% trigger probability.",
+  "secondary_metrics": ["Success at 0%", "Undiscounted team return", "Floor failures", "Timeouts"]
+}

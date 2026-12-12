@@ -1,0 +1,1121 @@
+design,panel,probability,contrast,metric,unit,training_seed,difference,cohort,sign
+factorial,primary,0.0,B-A,success,percentage points,0,-38.0,original0-4,negative
+factorial,primary,0.0,B-A,success,percentage points,1,-16.0,original0-4,negative
+factorial,primary,0.0,B-A,success,percentage points,2,-26.0,original0-4,negative
+factorial,primary,0.0,B-A,success,percentage points,3,-24.0,original0-4,negative
+factorial,primary,0.0,B-A,success,percentage points,4,-38.0,original0-4,negative
+factorial,primary,0.0,B-A,success,percentage points,5,-8.0,added5-6,negative
+factorial,primary,0.0,B-A,success,percentage points,6,-15.0,added5-6,negative
+factorial,primary,0.0,D-C,success,percentage points,0,-6.0,original0-4,negative
+factorial,primary,0.0,D-C,success,percentage points,1,-14.0,original0-4,negative
+factorial,primary,0.0,D-C,success,percentage points,2,-25.0,original0-4,negative
+factorial,primary,0.0,D-C,success,percentage points,3,-28.0,original0-4,negative
+factorial,primary,0.0,D-C,success,percentage points,4,-34.0,original0-4,negative
+factorial,primary,0.0,D-C,success,percentage points,5,-36.0,added5-6,negative
+factorial,primary,0.0,D-C,success,percentage points,6,-12.0,added5-6,negative
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,0,32.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,1,2.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,2,1.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,3,-4.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,4,4.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,5,-28.0,added5-6,negative
+factorial,primary,0.0,(D-C)-(B-A),success,percentage points,6,3.0,added5-6,positive
+factorial,primary,0.0,C-A,success,percentage points,0,-27.0,original0-4,negative
+factorial,primary,0.0,C-A,success,percentage points,1,-5.0,original0-4,negative
+factorial,primary,0.0,C-A,success,percentage points,2,-20.0,original0-4,negative
+factorial,primary,0.0,C-A,success,percentage points,3,-9.0,original0-4,negative
+factorial,primary,0.0,C-A,success,percentage points,4,-6.0,original0-4,negative
+factorial,primary,0.0,C-A,success,percentage points,5,20.0,added5-6,positive
+factorial,primary,0.0,C-A,success,percentage points,6,-10.0,added5-6,negative
+factorial,primary,0.0,D-B,success,percentage points,0,5.0,original0-4,positive
+factorial,primary,0.0,D-B,success,percentage points,1,-3.0,original0-4,negative
+factorial,primary,0.0,D-B,success,percentage points,2,-19.0,original0-4,negative
+factorial,primary,0.0,D-B,success,percentage points,3,-13.0,original0-4,negative
+factorial,primary,0.0,D-B,success,percentage points,4,-2.0,original0-4,negative
+factorial,primary,0.0,D-B,success,percentage points,5,-8.0,added5-6,negative
+factorial,primary,0.0,D-B,success,percentage points,6,-7.0,added5-6,negative
+factorial,primary,0.0,B-A,floor,percentage points,0,-1.0,original0-4,negative
+factorial,primary,0.0,B-A,floor,percentage points,1,-1.0,original0-4,negative
+factorial,primary,0.0,B-A,floor,percentage points,2,-1.0,original0-4,negative
+factorial,primary,0.0,B-A,floor,percentage points,3,-5.0,original0-4,negative
+factorial,primary,0.0,B-A,floor,percentage points,4,0.0,original0-4,tie
+factorial,primary,0.0,B-A,floor,percentage points,5,-1.0,added5-6,negative
+factorial,primary,0.0,B-A,floor,percentage points,6,-3.0,added5-6,negative
+factorial,primary,0.0,D-C,floor,percentage points,0,-2.0,original0-4,negative
+factorial,primary,0.0,D-C,floor,percentage points,1,0.0,original0-4,tie
+factorial,primary,0.0,D-C,floor,percentage points,2,0.0,original0-4,tie
+factorial,primary,0.0,D-C,floor,percentage points,3,-2.0,original0-4,negative
+factorial,primary,0.0,D-C,floor,percentage points,4,-4.0,original0-4,negative
+factorial,primary,0.0,D-C,floor,percentage points,5,-2.0,added5-6,negative
+factorial,primary,0.0,D-C,floor,percentage points,6,0.0,added5-6,tie
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,0,-1.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,1,1.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,2,1.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,3,3.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,4,-4.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,5,-1.0,added5-6,negative
+factorial,primary,0.0,(D-C)-(B-A),floor,percentage points,6,3.0,added5-6,positive
+factorial,primary,0.0,C-A,floor,percentage points,0,2.0,original0-4,positive
+factorial,primary,0.0,C-A,floor,percentage points,1,-1.0,original0-4,negative
+factorial,primary,0.0,C-A,floor,percentage points,2,5.0,original0-4,positive
+factorial,primary,0.0,C-A,floor,percentage points,3,-5.0,original0-4,negative
+factorial,primary,0.0,C-A,floor,percentage points,4,3.0,original0-4,positive
+factorial,primary,0.0,C-A,floor,percentage points,5,0.0,added5-6,tie
+factorial,primary,0.0,C-A,floor,percentage points,6,-1.0,added5-6,negative
+factorial,primary,0.0,D-B,floor,percentage points,0,1.0,original0-4,positive
+factorial,primary,0.0,D-B,floor,percentage points,1,0.0,original0-4,tie
+factorial,primary,0.0,D-B,floor,percentage points,2,6.0,original0-4,positive
+factorial,primary,0.0,D-B,floor,percentage points,3,-2.0,original0-4,negative
+factorial,primary,0.0,D-B,floor,percentage points,4,-1.0,original0-4,negative
+factorial,primary,0.0,D-B,floor,percentage points,5,-1.0,added5-6,negative
+factorial,primary,0.0,D-B,floor,percentage points,6,2.0,added5-6,positive
+factorial,primary,0.0,B-A,timeout,percentage points,0,39.0,original0-4,positive
+factorial,primary,0.0,B-A,timeout,percentage points,1,17.0,original0-4,positive
+factorial,primary,0.0,B-A,timeout,percentage points,2,27.0,original0-4,positive
+factorial,primary,0.0,B-A,timeout,percentage points,3,29.0,original0-4,positive
+factorial,primary,0.0,B-A,timeout,percentage points,4,38.0,original0-4,positive
+factorial,primary,0.0,B-A,timeout,percentage points,5,9.0,added5-6,positive
+factorial,primary,0.0,B-A,timeout,percentage points,6,18.0,added5-6,positive
+factorial,primary,0.0,D-C,timeout,percentage points,0,8.0,original0-4,positive
+factorial,primary,0.0,D-C,timeout,percentage points,1,14.0,original0-4,positive
+factorial,primary,0.0,D-C,timeout,percentage points,2,25.0,original0-4,positive
+factorial,primary,0.0,D-C,timeout,percentage points,3,30.0,original0-4,positive
+factorial,primary,0.0,D-C,timeout,percentage points,4,38.0,original0-4,positive
+factorial,primary,0.0,D-C,timeout,percentage points,5,38.0,added5-6,positive
+factorial,primary,0.0,D-C,timeout,percentage points,6,12.0,added5-6,positive
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,0,-31.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,1,-3.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,2,-2.0,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,3,1.0,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,4,0.0,original0-4,tie
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,5,29.0,added5-6,positive
+factorial,primary,0.0,(D-C)-(B-A),timeout,percentage points,6,-6.0,added5-6,negative
+factorial,primary,0.0,C-A,timeout,percentage points,0,25.0,original0-4,positive
+factorial,primary,0.0,C-A,timeout,percentage points,1,6.0,original0-4,positive
+factorial,primary,0.0,C-A,timeout,percentage points,2,15.0,original0-4,positive
+factorial,primary,0.0,C-A,timeout,percentage points,3,14.0,original0-4,positive
+factorial,primary,0.0,C-A,timeout,percentage points,4,3.0,original0-4,positive
+factorial,primary,0.0,C-A,timeout,percentage points,5,-20.0,added5-6,negative
+factorial,primary,0.0,C-A,timeout,percentage points,6,11.0,added5-6,positive
+factorial,primary,0.0,D-B,timeout,percentage points,0,-6.0,original0-4,negative
+factorial,primary,0.0,D-B,timeout,percentage points,1,3.0,original0-4,positive
+factorial,primary,0.0,D-B,timeout,percentage points,2,13.0,original0-4,positive
+factorial,primary,0.0,D-B,timeout,percentage points,3,15.0,original0-4,positive
+factorial,primary,0.0,D-B,timeout,percentage points,4,3.0,original0-4,positive
+factorial,primary,0.0,D-B,timeout,percentage points,5,9.0,added5-6,positive
+factorial,primary,0.0,D-B,timeout,percentage points,6,5.0,added5-6,positive
+factorial,primary,0.0,B-A,native_return,native reward units,0,-3.040392,original0-4,negative
+factorial,primary,0.0,B-A,native_return,native reward units,1,0.83661,original0-4,positive
+factorial,primary,0.0,B-A,native_return,native reward units,2,-0.924226,original0-4,negative
+factorial,primary,0.0,B-A,native_return,native reward units,3,6.106345,original0-4,positive
+factorial,primary,0.0,B-A,native_return,native reward units,4,-6.911384,original0-4,negative
+factorial,primary,0.0,B-A,native_return,native reward units,5,1.77095,added5-6,positive
+factorial,primary,0.0,B-A,native_return,native reward units,6,0.63977,added5-6,positive
+factorial,primary,0.0,D-C,native_return,native reward units,0,-0.278094,original0-4,negative
+factorial,primary,0.0,D-C,native_return,native reward units,1,-7.333736,original0-4,negative
+factorial,primary,0.0,D-C,native_return,native reward units,2,0.191443,original0-4,positive
+factorial,primary,0.0,D-C,native_return,native reward units,3,-2.674347,original0-4,negative
+factorial,primary,0.0,D-C,native_return,native reward units,4,-0.129578,original0-4,negative
+factorial,primary,0.0,D-C,native_return,native reward units,5,-4.148682,added5-6,negative
+factorial,primary,0.0,D-C,native_return,native reward units,6,-4.505809,added5-6,negative
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,0,2.762299,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,1,-8.170347,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,2,1.115668,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,3,-8.780693,original0-4,negative
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,4,6.781806,original0-4,positive
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,5,-5.919633,added5-6,negative
+factorial,primary,0.0,(D-C)-(B-A),native_return,native reward units,6,-5.145579,added5-6,negative
+factorial,primary,0.0,C-A,native_return,native reward units,0,-4.049813,original0-4,negative
+factorial,primary,0.0,C-A,native_return,native reward units,1,2.433803,original0-4,positive
+factorial,primary,0.0,C-A,native_return,native reward units,2,-13.173986,original0-4,negative
+factorial,primary,0.0,C-A,native_return,native reward units,3,5.880426,original0-4,positive
+factorial,primary,0.0,C-A,native_return,native reward units,4,-7.166976,original0-4,negative
+factorial,primary,0.0,C-A,native_return,native reward units,5,3.840404,added5-6,positive
+factorial,primary,0.0,C-A,native_return,native reward units,6,-1.637432,added5-6,negative
+factorial,primary,0.0,D-B,native_return,native reward units,0,-1.287515,original0-4,negative
+factorial,primary,0.0,D-B,native_return,native reward units,1,-5.736544,original0-4,negative
+factorial,primary,0.0,D-B,native_return,native reward units,2,-12.058318,original0-4,negative
+factorial,primary,0.0,D-B,native_return,native reward units,3,-2.900267,original0-4,negative
+factorial,primary,0.0,D-B,native_return,native reward units,4,-0.38517,original0-4,negative
+factorial,primary,0.0,D-B,native_return,native reward units,5,-2.079229,added5-6,negative
+factorial,primary,0.0,D-B,native_return,native reward units,6,-6.783011,added5-6,negative
+factorial,primary,0.2,B-A,success,percentage points,0,0.0,original0-4,tie
+factorial,primary,0.2,B-A,success,percentage points,1,6.0,original0-4,positive
+factorial,primary,0.2,B-A,success,percentage points,2,11.0,original0-4,positive
+factorial,primary,0.2,B-A,success,percentage points,3,10.0,original0-4,positive
+factorial,primary,0.2,B-A,success,percentage points,4,2.0,original0-4,positive
+factorial,primary,0.2,B-A,success,percentage points,5,15.0,added5-6,positive
+factorial,primary,0.2,B-A,success,percentage points,6,4.0,added5-6,positive
+factorial,primary,0.2,D-C,success,percentage points,0,15.0,original0-4,positive
+factorial,primary,0.2,D-C,success,percentage points,1,10.0,original0-4,positive
+factorial,primary,0.2,D-C,success,percentage points,2,-6.0,original0-4,negative
+factorial,primary,0.2,D-C,success,percentage points,3,-6.0,original0-4,negative
+factorial,primary,0.2,D-C,success,percentage points,4,-4.0,original0-4,negative
+factorial,primary,0.2,D-C,success,percentage points,5,10.0,added5-6,positive
+factorial,primary,0.2,D-C,success,percentage points,6,12.0,added5-6,positive
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,0,15.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,1,4.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,2,-17.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,3,-16.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,4,-6.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,5,-5.0,added5-6,negative
+factorial,primary,0.2,(D-C)-(B-A),success,percentage points,6,8.0,added5-6,positive
+factorial,primary,0.2,C-A,success,percentage points,0,-16.0,original0-4,negative
+factorial,primary,0.2,C-A,success,percentage points,1,-10.0,original0-4,negative
+factorial,primary,0.2,C-A,success,percentage points,2,7.0,original0-4,positive
+factorial,primary,0.2,C-A,success,percentage points,3,4.0,original0-4,positive
+factorial,primary,0.2,C-A,success,percentage points,4,9.0,original0-4,positive
+factorial,primary,0.2,C-A,success,percentage points,5,-8.0,added5-6,negative
+factorial,primary,0.2,C-A,success,percentage points,6,-6.0,added5-6,negative
+factorial,primary,0.2,D-B,success,percentage points,0,-1.0,original0-4,negative
+factorial,primary,0.2,D-B,success,percentage points,1,-6.0,original0-4,negative
+factorial,primary,0.2,D-B,success,percentage points,2,-10.0,original0-4,negative
+factorial,primary,0.2,D-B,success,percentage points,3,-12.0,original0-4,negative
+factorial,primary,0.2,D-B,success,percentage points,4,3.0,original0-4,positive
+factorial,primary,0.2,D-B,success,percentage points,5,-13.0,added5-6,negative
+factorial,primary,0.2,D-B,success,percentage points,6,2.0,added5-6,positive
+factorial,primary,0.2,B-A,floor,percentage points,0,-7.0,original0-4,negative
+factorial,primary,0.2,B-A,floor,percentage points,1,-2.0,original0-4,negative
+factorial,primary,0.2,B-A,floor,percentage points,2,1.0,original0-4,positive
+factorial,primary,0.2,B-A,floor,percentage points,3,-5.0,original0-4,negative
+factorial,primary,0.2,B-A,floor,percentage points,4,0.0,original0-4,tie
+factorial,primary,0.2,B-A,floor,percentage points,5,-8.0,added5-6,negative
+factorial,primary,0.2,B-A,floor,percentage points,6,-7.0,added5-6,negative
+factorial,primary,0.2,D-C,floor,percentage points,0,-12.0,original0-4,negative
+factorial,primary,0.2,D-C,floor,percentage points,1,5.0,original0-4,positive
+factorial,primary,0.2,D-C,floor,percentage points,2,-4.0,original0-4,negative
+factorial,primary,0.2,D-C,floor,percentage points,3,-14.0,original0-4,negative
+factorial,primary,0.2,D-C,floor,percentage points,4,-9.0,original0-4,negative
+factorial,primary,0.2,D-C,floor,percentage points,5,-9.0,added5-6,negative
+factorial,primary,0.2,D-C,floor,percentage points,6,-14.0,added5-6,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,0,-5.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,1,7.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,2,-5.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,3,-9.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,4,-9.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,5,-1.0,added5-6,negative
+factorial,primary,0.2,(D-C)-(B-A),floor,percentage points,6,-7.0,added5-6,negative
+factorial,primary,0.2,C-A,floor,percentage points,0,7.0,original0-4,positive
+factorial,primary,0.2,C-A,floor,percentage points,1,-4.0,original0-4,negative
+factorial,primary,0.2,C-A,floor,percentage points,2,13.0,original0-4,positive
+factorial,primary,0.2,C-A,floor,percentage points,3,2.0,original0-4,positive
+factorial,primary,0.2,C-A,floor,percentage points,4,9.0,original0-4,positive
+factorial,primary,0.2,C-A,floor,percentage points,5,2.0,added5-6,positive
+factorial,primary,0.2,C-A,floor,percentage points,6,8.0,added5-6,positive
+factorial,primary,0.2,D-B,floor,percentage points,0,2.0,original0-4,positive
+factorial,primary,0.2,D-B,floor,percentage points,1,3.0,original0-4,positive
+factorial,primary,0.2,D-B,floor,percentage points,2,8.0,original0-4,positive
+factorial,primary,0.2,D-B,floor,percentage points,3,-7.0,original0-4,negative
+factorial,primary,0.2,D-B,floor,percentage points,4,0.0,original0-4,tie
+factorial,primary,0.2,D-B,floor,percentage points,5,1.0,added5-6,positive
+factorial,primary,0.2,D-B,floor,percentage points,6,1.0,added5-6,positive
+factorial,primary,0.2,B-A,timeout,percentage points,0,7.0,original0-4,positive
+factorial,primary,0.2,B-A,timeout,percentage points,1,-4.0,original0-4,negative
+factorial,primary,0.2,B-A,timeout,percentage points,2,-12.0,original0-4,negative
+factorial,primary,0.2,B-A,timeout,percentage points,3,-5.0,original0-4,negative
+factorial,primary,0.2,B-A,timeout,percentage points,4,-2.0,original0-4,negative
+factorial,primary,0.2,B-A,timeout,percentage points,5,-7.0,added5-6,negative
+factorial,primary,0.2,B-A,timeout,percentage points,6,3.0,added5-6,positive
+factorial,primary,0.2,D-C,timeout,percentage points,0,-3.0,original0-4,negative
+factorial,primary,0.2,D-C,timeout,percentage points,1,-15.0,original0-4,negative
+factorial,primary,0.2,D-C,timeout,percentage points,2,10.0,original0-4,positive
+factorial,primary,0.2,D-C,timeout,percentage points,3,20.0,original0-4,positive
+factorial,primary,0.2,D-C,timeout,percentage points,4,13.0,original0-4,positive
+factorial,primary,0.2,D-C,timeout,percentage points,5,-1.0,added5-6,negative
+factorial,primary,0.2,D-C,timeout,percentage points,6,2.0,added5-6,positive
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,0,-10.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,1,-11.0,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,2,22.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,3,25.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,4,15.0,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,5,6.0,added5-6,positive
+factorial,primary,0.2,(D-C)-(B-A),timeout,percentage points,6,-1.0,added5-6,negative
+factorial,primary,0.2,C-A,timeout,percentage points,0,9.0,original0-4,positive
+factorial,primary,0.2,C-A,timeout,percentage points,1,14.0,original0-4,positive
+factorial,primary,0.2,C-A,timeout,percentage points,2,-20.0,original0-4,negative
+factorial,primary,0.2,C-A,timeout,percentage points,3,-6.0,original0-4,negative
+factorial,primary,0.2,C-A,timeout,percentage points,4,-18.0,original0-4,negative
+factorial,primary,0.2,C-A,timeout,percentage points,5,6.0,added5-6,positive
+factorial,primary,0.2,C-A,timeout,percentage points,6,-2.0,added5-6,negative
+factorial,primary,0.2,D-B,timeout,percentage points,0,-1.0,original0-4,negative
+factorial,primary,0.2,D-B,timeout,percentage points,1,3.0,original0-4,positive
+factorial,primary,0.2,D-B,timeout,percentage points,2,2.0,original0-4,positive
+factorial,primary,0.2,D-B,timeout,percentage points,3,19.0,original0-4,positive
+factorial,primary,0.2,D-B,timeout,percentage points,4,-3.0,original0-4,negative
+factorial,primary,0.2,D-B,timeout,percentage points,5,12.0,added5-6,positive
+factorial,primary,0.2,D-B,timeout,percentage points,6,-3.0,added5-6,negative
+factorial,primary,0.2,B-A,native_return,native reward units,0,8.741962,original0-4,positive
+factorial,primary,0.2,B-A,native_return,native reward units,1,2.558335,original0-4,positive
+factorial,primary,0.2,B-A,native_return,native reward units,2,3.00868,original0-4,positive
+factorial,primary,0.2,B-A,native_return,native reward units,3,12.484841,original0-4,positive
+factorial,primary,0.2,B-A,native_return,native reward units,4,2.012858,original0-4,positive
+factorial,primary,0.2,B-A,native_return,native reward units,5,17.796193,added5-6,positive
+factorial,primary,0.2,B-A,native_return,native reward units,6,9.063998,added5-6,positive
+factorial,primary,0.2,D-C,native_return,native reward units,0,12.928424,original0-4,positive
+factorial,primary,0.2,D-C,native_return,native reward units,1,-6.240595,original0-4,negative
+factorial,primary,0.2,D-C,native_return,native reward units,2,5.777492,original0-4,positive
+factorial,primary,0.2,D-C,native_return,native reward units,3,15.051104,original0-4,positive
+factorial,primary,0.2,D-C,native_return,native reward units,4,13.208396,original0-4,positive
+factorial,primary,0.2,D-C,native_return,native reward units,5,15.782476,added5-6,positive
+factorial,primary,0.2,D-C,native_return,native reward units,6,15.365286,added5-6,positive
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,0,4.186463,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,1,-8.79893,original0-4,negative
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,2,2.768812,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,3,2.566263,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,4,11.195537,original0-4,positive
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,5,-2.013717,added5-6,negative
+factorial,primary,0.2,(D-C)-(B-A),native_return,native reward units,6,6.301288,added5-6,positive
+factorial,primary,0.2,C-A,native_return,native reward units,0,-5.231913,original0-4,negative
+factorial,primary,0.2,C-A,native_return,native reward units,1,5.057804,original0-4,positive
+factorial,primary,0.2,C-A,native_return,native reward units,2,-15.938443,original0-4,negative
+factorial,primary,0.2,C-A,native_return,native reward units,3,1.272516,original0-4,positive
+factorial,primary,0.2,C-A,native_return,native reward units,4,-11.710581,original0-4,negative
+factorial,primary,0.2,C-A,native_return,native reward units,5,1.31082,added5-6,positive
+factorial,primary,0.2,C-A,native_return,native reward units,6,-9.850349,added5-6,negative
+factorial,primary,0.2,D-B,native_return,native reward units,0,-1.04545,original0-4,negative
+factorial,primary,0.2,D-B,native_return,native reward units,1,-3.741126,original0-4,negative
+factorial,primary,0.2,D-B,native_return,native reward units,2,-13.169631,original0-4,negative
+factorial,primary,0.2,D-B,native_return,native reward units,3,3.838779,original0-4,positive
+factorial,primary,0.2,D-B,native_return,native reward units,4,-0.515043,original0-4,negative
+factorial,primary,0.2,D-B,native_return,native reward units,5,-0.702896,added5-6,negative
+factorial,primary,0.2,D-B,native_return,native reward units,6,-3.549061,added5-6,negative
+factorial,second,0.0,B-A,success,percentage points,0,-28.0,original0-4,negative
+factorial,second,0.0,B-A,success,percentage points,1,-12.0,original0-4,negative
+factorial,second,0.0,B-A,success,percentage points,2,-40.0,original0-4,negative
+factorial,second,0.0,B-A,success,percentage points,3,-6.0,original0-4,negative
+factorial,second,0.0,B-A,success,percentage points,4,-34.0,original0-4,negative
+factorial,second,0.0,B-A,success,percentage points,5,-4.0,added5-6,negative
+factorial,second,0.0,B-A,success,percentage points,6,-20.0,added5-6,negative
+factorial,second,0.0,D-C,success,percentage points,0,-16.0,original0-4,negative
+factorial,second,0.0,D-C,success,percentage points,1,-20.0,original0-4,negative
+factorial,second,0.0,D-C,success,percentage points,2,-24.0,original0-4,negative
+factorial,second,0.0,D-C,success,percentage points,3,-36.0,original0-4,negative
+factorial,second,0.0,D-C,success,percentage points,4,-36.0,original0-4,negative
+factorial,second,0.0,D-C,success,percentage points,5,-44.0,added5-6,negative
+factorial,second,0.0,D-C,success,percentage points,6,-22.0,added5-6,negative
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,0,12.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,1,-8.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,2,16.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,3,-30.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,4,-2.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,5,-40.0,added5-6,negative
+factorial,second,0.0,(D-C)-(B-A),success,percentage points,6,-2.0,added5-6,negative
+factorial,second,0.0,C-A,success,percentage points,0,-18.0,original0-4,negative
+factorial,second,0.0,C-A,success,percentage points,1,4.0,original0-4,positive
+factorial,second,0.0,C-A,success,percentage points,2,-14.0,original0-4,negative
+factorial,second,0.0,C-A,success,percentage points,3,12.0,original0-4,positive
+factorial,second,0.0,C-A,success,percentage points,4,-6.0,original0-4,negative
+factorial,second,0.0,C-A,success,percentage points,5,16.0,added5-6,positive
+factorial,second,0.0,C-A,success,percentage points,6,-4.0,added5-6,negative
+factorial,second,0.0,D-B,success,percentage points,0,-6.0,original0-4,negative
+factorial,second,0.0,D-B,success,percentage points,1,-4.0,original0-4,negative
+factorial,second,0.0,D-B,success,percentage points,2,2.0,original0-4,positive
+factorial,second,0.0,D-B,success,percentage points,3,-18.0,original0-4,negative
+factorial,second,0.0,D-B,success,percentage points,4,-8.0,original0-4,negative
+factorial,second,0.0,D-B,success,percentage points,5,-24.0,added5-6,negative
+factorial,second,0.0,D-B,success,percentage points,6,-6.0,added5-6,negative
+factorial,second,0.0,B-A,floor,percentage points,0,-4.0,original0-4,negative
+factorial,second,0.0,B-A,floor,percentage points,1,0.0,original0-4,tie
+factorial,second,0.0,B-A,floor,percentage points,2,2.0,original0-4,positive
+factorial,second,0.0,B-A,floor,percentage points,3,-10.0,original0-4,negative
+factorial,second,0.0,B-A,floor,percentage points,4,0.0,original0-4,tie
+factorial,second,0.0,B-A,floor,percentage points,5,0.0,added5-6,tie
+factorial,second,0.0,B-A,floor,percentage points,6,0.0,added5-6,tie
+factorial,second,0.0,D-C,floor,percentage points,0,-4.0,original0-4,negative
+factorial,second,0.0,D-C,floor,percentage points,1,0.0,original0-4,tie
+factorial,second,0.0,D-C,floor,percentage points,2,-8.0,original0-4,negative
+factorial,second,0.0,D-C,floor,percentage points,3,-6.0,original0-4,negative
+factorial,second,0.0,D-C,floor,percentage points,4,-4.0,original0-4,negative
+factorial,second,0.0,D-C,floor,percentage points,5,-4.0,added5-6,negative
+factorial,second,0.0,D-C,floor,percentage points,6,2.0,added5-6,positive
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,0,0.0,original0-4,tie
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,1,0.0,original0-4,tie
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,2,-10.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,3,4.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,4,-4.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,5,-4.0,added5-6,negative
+factorial,second,0.0,(D-C)-(B-A),floor,percentage points,6,2.0,added5-6,positive
+factorial,second,0.0,C-A,floor,percentage points,0,-2.0,original0-4,negative
+factorial,second,0.0,C-A,floor,percentage points,1,2.0,original0-4,positive
+factorial,second,0.0,C-A,floor,percentage points,2,12.0,original0-4,positive
+factorial,second,0.0,C-A,floor,percentage points,3,-4.0,original0-4,negative
+factorial,second,0.0,C-A,floor,percentage points,4,4.0,original0-4,positive
+factorial,second,0.0,C-A,floor,percentage points,5,2.0,added5-6,positive
+factorial,second,0.0,C-A,floor,percentage points,6,0.0,added5-6,tie
+factorial,second,0.0,D-B,floor,percentage points,0,-2.0,original0-4,negative
+factorial,second,0.0,D-B,floor,percentage points,1,2.0,original0-4,positive
+factorial,second,0.0,D-B,floor,percentage points,2,2.0,original0-4,positive
+factorial,second,0.0,D-B,floor,percentage points,3,0.0,original0-4,tie
+factorial,second,0.0,D-B,floor,percentage points,4,0.0,original0-4,tie
+factorial,second,0.0,D-B,floor,percentage points,5,-2.0,added5-6,negative
+factorial,second,0.0,D-B,floor,percentage points,6,2.0,added5-6,positive
+factorial,second,0.0,B-A,timeout,percentage points,0,32.0,original0-4,positive
+factorial,second,0.0,B-A,timeout,percentage points,1,12.0,original0-4,positive
+factorial,second,0.0,B-A,timeout,percentage points,2,38.0,original0-4,positive
+factorial,second,0.0,B-A,timeout,percentage points,3,16.0,original0-4,positive
+factorial,second,0.0,B-A,timeout,percentage points,4,34.0,original0-4,positive
+factorial,second,0.0,B-A,timeout,percentage points,5,4.0,added5-6,positive
+factorial,second,0.0,B-A,timeout,percentage points,6,20.0,added5-6,positive
+factorial,second,0.0,D-C,timeout,percentage points,0,20.0,original0-4,positive
+factorial,second,0.0,D-C,timeout,percentage points,1,20.0,original0-4,positive
+factorial,second,0.0,D-C,timeout,percentage points,2,32.0,original0-4,positive
+factorial,second,0.0,D-C,timeout,percentage points,3,42.0,original0-4,positive
+factorial,second,0.0,D-C,timeout,percentage points,4,40.0,original0-4,positive
+factorial,second,0.0,D-C,timeout,percentage points,5,48.0,added5-6,positive
+factorial,second,0.0,D-C,timeout,percentage points,6,20.0,added5-6,positive
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,0,-12.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,1,8.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,2,-6.0,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,3,26.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,4,6.0,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,5,44.0,added5-6,positive
+factorial,second,0.0,(D-C)-(B-A),timeout,percentage points,6,0.0,added5-6,tie
+factorial,second,0.0,C-A,timeout,percentage points,0,20.0,original0-4,positive
+factorial,second,0.0,C-A,timeout,percentage points,1,-6.0,original0-4,negative
+factorial,second,0.0,C-A,timeout,percentage points,2,2.0,original0-4,positive
+factorial,second,0.0,C-A,timeout,percentage points,3,-8.0,original0-4,negative
+factorial,second,0.0,C-A,timeout,percentage points,4,2.0,original0-4,positive
+factorial,second,0.0,C-A,timeout,percentage points,5,-18.0,added5-6,negative
+factorial,second,0.0,C-A,timeout,percentage points,6,4.0,added5-6,positive
+factorial,second,0.0,D-B,timeout,percentage points,0,8.0,original0-4,positive
+factorial,second,0.0,D-B,timeout,percentage points,1,2.0,original0-4,positive
+factorial,second,0.0,D-B,timeout,percentage points,2,-4.0,original0-4,negative
+factorial,second,0.0,D-B,timeout,percentage points,3,18.0,original0-4,positive
+factorial,second,0.0,D-B,timeout,percentage points,4,8.0,original0-4,positive
+factorial,second,0.0,D-B,timeout,percentage points,5,26.0,added5-6,positive
+factorial,second,0.0,D-B,timeout,percentage points,6,4.0,added5-6,positive
+factorial,second,0.0,B-A,native_return,native reward units,0,4.64064,original0-4,positive
+factorial,second,0.0,B-A,native_return,native reward units,1,-2.446924,original0-4,negative
+factorial,second,0.0,B-A,native_return,native reward units,2,-4.763869,original0-4,negative
+factorial,second,0.0,B-A,native_return,native reward units,3,16.235402,original0-4,positive
+factorial,second,0.0,B-A,native_return,native reward units,4,-5.532697,original0-4,negative
+factorial,second,0.0,B-A,native_return,native reward units,5,1.127502,added5-6,positive
+factorial,second,0.0,B-A,native_return,native reward units,6,-3.384479,added5-6,negative
+factorial,second,0.0,D-C,native_return,native reward units,0,5.12173,original0-4,positive
+factorial,second,0.0,D-C,native_return,native reward units,1,-4.995883,original0-4,negative
+factorial,second,0.0,D-C,native_return,native reward units,2,3.201569,original0-4,positive
+factorial,second,0.0,D-C,native_return,native reward units,3,2.091966,original0-4,positive
+factorial,second,0.0,D-C,native_return,native reward units,4,0.667389,original0-4,positive
+factorial,second,0.0,D-C,native_return,native reward units,5,4.745257,added5-6,positive
+factorial,second,0.0,D-C,native_return,native reward units,6,2.904341,added5-6,positive
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,0,0.48109,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,1,-2.548959,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,2,7.965438,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,3,-14.143436,original0-4,negative
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,4,6.200087,original0-4,positive
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,5,3.617755,added5-6,positive
+factorial,second,0.0,(D-C)-(B-A),native_return,native reward units,6,6.28882,added5-6,positive
+factorial,second,0.0,C-A,native_return,native reward units,0,1.029967,original0-4,positive
+factorial,second,0.0,C-A,native_return,native reward units,1,-4.863661,original0-4,negative
+factorial,second,0.0,C-A,native_return,native reward units,2,-13.233399,original0-4,negative
+factorial,second,0.0,C-A,native_return,native reward units,3,9.089561,original0-4,positive
+factorial,second,0.0,C-A,native_return,native reward units,4,-7.228248,original0-4,negative
+factorial,second,0.0,C-A,native_return,native reward units,5,-2.743779,added5-6,negative
+factorial,second,0.0,C-A,native_return,native reward units,6,-7.605183,added5-6,negative
+factorial,second,0.0,D-B,native_return,native reward units,0,1.511057,original0-4,positive
+factorial,second,0.0,D-B,native_return,native reward units,1,-7.41262,original0-4,negative
+factorial,second,0.0,D-B,native_return,native reward units,2,-5.267961,original0-4,negative
+factorial,second,0.0,D-B,native_return,native reward units,3,-5.053875,original0-4,negative
+factorial,second,0.0,D-B,native_return,native reward units,4,-1.028162,original0-4,negative
+factorial,second,0.0,D-B,native_return,native reward units,5,0.873976,added5-6,positive
+factorial,second,0.0,D-B,native_return,native reward units,6,-1.316363,added5-6,negative
+factorial,second,0.2,B-A,success,percentage points,0,2.0,original0-4,positive
+factorial,second,0.2,B-A,success,percentage points,1,8.0,original0-4,positive
+factorial,second,0.2,B-A,success,percentage points,2,12.0,original0-4,positive
+factorial,second,0.2,B-A,success,percentage points,3,16.0,original0-4,positive
+factorial,second,0.2,B-A,success,percentage points,4,0.0,original0-4,tie
+factorial,second,0.2,B-A,success,percentage points,5,16.0,added5-6,positive
+factorial,second,0.2,B-A,success,percentage points,6,8.0,added5-6,positive
+factorial,second,0.2,D-C,success,percentage points,0,4.0,original0-4,positive
+factorial,second,0.2,D-C,success,percentage points,1,22.0,original0-4,positive
+factorial,second,0.2,D-C,success,percentage points,2,6.0,original0-4,positive
+factorial,second,0.2,D-C,success,percentage points,3,8.0,original0-4,positive
+factorial,second,0.2,D-C,success,percentage points,4,12.0,original0-4,positive
+factorial,second,0.2,D-C,success,percentage points,5,8.0,added5-6,positive
+factorial,second,0.2,D-C,success,percentage points,6,16.0,added5-6,positive
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,0,2.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,1,14.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,2,-6.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,3,-8.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,4,12.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,5,-8.0,added5-6,negative
+factorial,second,0.2,(D-C)-(B-A),success,percentage points,6,8.0,added5-6,positive
+factorial,second,0.2,C-A,success,percentage points,0,-2.0,original0-4,negative
+factorial,second,0.2,C-A,success,percentage points,1,-16.0,original0-4,negative
+factorial,second,0.2,C-A,success,percentage points,2,-2.0,original0-4,negative
+factorial,second,0.2,C-A,success,percentage points,3,6.0,original0-4,positive
+factorial,second,0.2,C-A,success,percentage points,4,-2.0,original0-4,negative
+factorial,second,0.2,C-A,success,percentage points,5,2.0,added5-6,positive
+factorial,second,0.2,C-A,success,percentage points,6,-6.0,added5-6,negative
+factorial,second,0.2,D-B,success,percentage points,0,0.0,original0-4,tie
+factorial,second,0.2,D-B,success,percentage points,1,-2.0,original0-4,negative
+factorial,second,0.2,D-B,success,percentage points,2,-8.0,original0-4,negative
+factorial,second,0.2,D-B,success,percentage points,3,-2.0,original0-4,negative
+factorial,second,0.2,D-B,success,percentage points,4,10.0,original0-4,positive
+factorial,second,0.2,D-B,success,percentage points,5,-6.0,added5-6,negative
+factorial,second,0.2,D-B,success,percentage points,6,2.0,added5-6,positive
+factorial,second,0.2,B-A,floor,percentage points,0,-10.0,original0-4,negative
+factorial,second,0.2,B-A,floor,percentage points,1,0.0,original0-4,tie
+factorial,second,0.2,B-A,floor,percentage points,2,8.0,original0-4,positive
+factorial,second,0.2,B-A,floor,percentage points,3,-6.0,original0-4,negative
+factorial,second,0.2,B-A,floor,percentage points,4,0.0,original0-4,tie
+factorial,second,0.2,B-A,floor,percentage points,5,-4.0,added5-6,negative
+factorial,second,0.2,B-A,floor,percentage points,6,-4.0,added5-6,negative
+factorial,second,0.2,D-C,floor,percentage points,0,-12.0,original0-4,negative
+factorial,second,0.2,D-C,floor,percentage points,1,6.0,original0-4,positive
+factorial,second,0.2,D-C,floor,percentage points,2,-12.0,original0-4,negative
+factorial,second,0.2,D-C,floor,percentage points,3,-22.0,original0-4,negative
+factorial,second,0.2,D-C,floor,percentage points,4,-6.0,original0-4,negative
+factorial,second,0.2,D-C,floor,percentage points,5,-6.0,added5-6,negative
+factorial,second,0.2,D-C,floor,percentage points,6,-8.0,added5-6,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,0,-2.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,1,6.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,2,-20.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,3,-16.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,4,-6.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,5,-2.0,added5-6,negative
+factorial,second,0.2,(D-C)-(B-A),floor,percentage points,6,-4.0,added5-6,negative
+factorial,second,0.2,C-A,floor,percentage points,0,6.0,original0-4,positive
+factorial,second,0.2,C-A,floor,percentage points,1,0.0,original0-4,tie
+factorial,second,0.2,C-A,floor,percentage points,2,20.0,original0-4,positive
+factorial,second,0.2,C-A,floor,percentage points,3,4.0,original0-4,positive
+factorial,second,0.2,C-A,floor,percentage points,4,6.0,original0-4,positive
+factorial,second,0.2,C-A,floor,percentage points,5,0.0,added5-6,tie
+factorial,second,0.2,C-A,floor,percentage points,6,4.0,added5-6,positive
+factorial,second,0.2,D-B,floor,percentage points,0,4.0,original0-4,positive
+factorial,second,0.2,D-B,floor,percentage points,1,6.0,original0-4,positive
+factorial,second,0.2,D-B,floor,percentage points,2,0.0,original0-4,tie
+factorial,second,0.2,D-B,floor,percentage points,3,-12.0,original0-4,negative
+factorial,second,0.2,D-B,floor,percentage points,4,0.0,original0-4,tie
+factorial,second,0.2,D-B,floor,percentage points,5,-2.0,added5-6,negative
+factorial,second,0.2,D-B,floor,percentage points,6,0.0,added5-6,tie
+factorial,second,0.2,B-A,timeout,percentage points,0,8.0,original0-4,positive
+factorial,second,0.2,B-A,timeout,percentage points,1,-8.0,original0-4,negative
+factorial,second,0.2,B-A,timeout,percentage points,2,-20.0,original0-4,negative
+factorial,second,0.2,B-A,timeout,percentage points,3,-10.0,original0-4,negative
+factorial,second,0.2,B-A,timeout,percentage points,4,0.0,original0-4,tie
+factorial,second,0.2,B-A,timeout,percentage points,5,-12.0,added5-6,negative
+factorial,second,0.2,B-A,timeout,percentage points,6,-4.0,added5-6,negative
+factorial,second,0.2,D-C,timeout,percentage points,0,8.0,original0-4,positive
+factorial,second,0.2,D-C,timeout,percentage points,1,-28.0,original0-4,negative
+factorial,second,0.2,D-C,timeout,percentage points,2,6.0,original0-4,positive
+factorial,second,0.2,D-C,timeout,percentage points,3,14.0,original0-4,positive
+factorial,second,0.2,D-C,timeout,percentage points,4,-6.0,original0-4,negative
+factorial,second,0.2,D-C,timeout,percentage points,5,-2.0,added5-6,negative
+factorial,second,0.2,D-C,timeout,percentage points,6,-8.0,added5-6,negative
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,0,0.0,original0-4,tie
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,1,-20.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,2,26.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,3,24.0,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,4,-6.0,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,5,10.0,added5-6,positive
+factorial,second,0.2,(D-C)-(B-A),timeout,percentage points,6,-4.0,added5-6,negative
+factorial,second,0.2,C-A,timeout,percentage points,0,-4.0,original0-4,negative
+factorial,second,0.2,C-A,timeout,percentage points,1,16.0,original0-4,positive
+factorial,second,0.2,C-A,timeout,percentage points,2,-18.0,original0-4,negative
+factorial,second,0.2,C-A,timeout,percentage points,3,-10.0,original0-4,negative
+factorial,second,0.2,C-A,timeout,percentage points,4,-4.0,original0-4,negative
+factorial,second,0.2,C-A,timeout,percentage points,5,-2.0,added5-6,negative
+factorial,second,0.2,C-A,timeout,percentage points,6,2.0,added5-6,positive
+factorial,second,0.2,D-B,timeout,percentage points,0,-4.0,original0-4,negative
+factorial,second,0.2,D-B,timeout,percentage points,1,-4.0,original0-4,negative
+factorial,second,0.2,D-B,timeout,percentage points,2,8.0,original0-4,positive
+factorial,second,0.2,D-B,timeout,percentage points,3,14.0,original0-4,positive
+factorial,second,0.2,D-B,timeout,percentage points,4,-10.0,original0-4,negative
+factorial,second,0.2,D-B,timeout,percentage points,5,8.0,added5-6,positive
+factorial,second,0.2,D-B,timeout,percentage points,6,-2.0,added5-6,negative
+factorial,second,0.2,B-A,native_return,native reward units,0,9.246736,original0-4,positive
+factorial,second,0.2,B-A,native_return,native reward units,1,-0.819642,original0-4,negative
+factorial,second,0.2,B-A,native_return,native reward units,2,-2.734841,original0-4,negative
+factorial,second,0.2,B-A,native_return,native reward units,3,16.335858,original0-4,positive
+factorial,second,0.2,B-A,native_return,native reward units,4,-0.570883,original0-4,negative
+factorial,second,0.2,B-A,native_return,native reward units,5,14.622529,added5-6,positive
+factorial,second,0.2,B-A,native_return,native reward units,6,4.345097,added5-6,positive
+factorial,second,0.2,D-C,native_return,native reward units,0,16.216374,original0-4,positive
+factorial,second,0.2,D-C,native_return,native reward units,1,-6.492104,original0-4,negative
+factorial,second,0.2,D-C,native_return,native reward units,2,9.716531,original0-4,positive
+factorial,second,0.2,D-C,native_return,native reward units,3,24.639724,original0-4,positive
+factorial,second,0.2,D-C,native_return,native reward units,4,14.027357,original0-4,positive
+factorial,second,0.2,D-C,native_return,native reward units,5,11.909019,added5-6,positive
+factorial,second,0.2,D-C,native_return,native reward units,6,15.351351,added5-6,positive
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,0,6.969638,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,1,-5.672462,original0-4,negative
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,2,12.451371,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,3,8.303867,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,4,14.598241,original0-4,positive
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,5,-2.71351,added5-6,negative
+factorial,second,0.2,(D-C)-(B-A),native_return,native reward units,6,11.006255,added5-6,positive
+factorial,second,0.2,C-A,native_return,native reward units,0,-6.916177,original0-4,negative
+factorial,second,0.2,C-A,native_return,native reward units,1,-2.538477,original0-4,negative
+factorial,second,0.2,C-A,native_return,native reward units,2,-21.517569,original0-4,negative
+factorial,second,0.2,C-A,native_return,native reward units,3,0.124777,original0-4,positive
+factorial,second,0.2,C-A,native_return,native reward units,4,-12.921022,original0-4,negative
+factorial,second,0.2,C-A,native_return,native reward units,5,2.47055,added5-6,positive
+factorial,second,0.2,C-A,native_return,native reward units,6,-9.956608,added5-6,negative
+factorial,second,0.2,D-B,native_return,native reward units,0,0.053461,original0-4,positive
+factorial,second,0.2,D-B,native_return,native reward units,1,-8.210939,original0-4,negative
+factorial,second,0.2,D-B,native_return,native reward units,2,-9.066198,original0-4,negative
+factorial,second,0.2,D-B,native_return,native reward units,3,8.428643,original0-4,positive
+factorial,second,0.2,D-B,native_return,native reward units,4,1.677218,original0-4,positive
+factorial,second,0.2,D-B,native_return,native reward units,5,-0.24296,added5-6,negative
+factorial,second,0.2,D-B,native_return,native reward units,6,1.049647,added5-6,positive
+factorial,fresh,0.2,B-A,success,percentage points,0,-6.666667,original0-4,negative
+factorial,fresh,0.2,B-A,success,percentage points,1,10.0,original0-4,positive
+factorial,fresh,0.2,B-A,success,percentage points,2,3.333333,original0-4,positive
+factorial,fresh,0.2,B-A,success,percentage points,3,16.666667,original0-4,positive
+factorial,fresh,0.2,B-A,success,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,B-A,success,percentage points,5,13.333333,added5-6,positive
+factorial,fresh,0.2,B-A,success,percentage points,6,-3.333333,added5-6,negative
+factorial,fresh,0.2,D-C,success,percentage points,0,3.333333,original0-4,positive
+factorial,fresh,0.2,D-C,success,percentage points,1,0.0,original0-4,tie
+factorial,fresh,0.2,D-C,success,percentage points,2,-3.333333,original0-4,negative
+factorial,fresh,0.2,D-C,success,percentage points,3,-6.666667,original0-4,negative
+factorial,fresh,0.2,D-C,success,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,D-C,success,percentage points,5,-6.666667,added5-6,negative
+factorial,fresh,0.2,D-C,success,percentage points,6,10.0,added5-6,positive
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,0,10.0,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,1,-10.0,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,2,-6.666667,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,3,-23.333333,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,4,0.0,original0-4,tie
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,5,-20.0,added5-6,negative
+factorial,fresh,0.2,(D-C)-(B-A),success,percentage points,6,13.333333,added5-6,positive
+factorial,fresh,0.2,C-A,success,percentage points,0,-13.333333,original0-4,negative
+factorial,fresh,0.2,C-A,success,percentage points,1,-10.0,original0-4,negative
+factorial,fresh,0.2,C-A,success,percentage points,2,3.333333,original0-4,positive
+factorial,fresh,0.2,C-A,success,percentage points,3,6.666667,original0-4,positive
+factorial,fresh,0.2,C-A,success,percentage points,4,-3.333333,original0-4,negative
+factorial,fresh,0.2,C-A,success,percentage points,5,0.0,added5-6,tie
+factorial,fresh,0.2,C-A,success,percentage points,6,-13.333333,added5-6,negative
+factorial,fresh,0.2,D-B,success,percentage points,0,-3.333333,original0-4,negative
+factorial,fresh,0.2,D-B,success,percentage points,1,-20.0,original0-4,negative
+factorial,fresh,0.2,D-B,success,percentage points,2,-3.333333,original0-4,negative
+factorial,fresh,0.2,D-B,success,percentage points,3,-16.666667,original0-4,negative
+factorial,fresh,0.2,D-B,success,percentage points,4,-3.333333,original0-4,negative
+factorial,fresh,0.2,D-B,success,percentage points,5,-20.0,added5-6,negative
+factorial,fresh,0.2,D-B,success,percentage points,6,0.0,added5-6,tie
+factorial,fresh,0.2,B-A,floor,percentage points,0,0.0,original0-4,tie
+factorial,fresh,0.2,B-A,floor,percentage points,1,0.0,original0-4,tie
+factorial,fresh,0.2,B-A,floor,percentage points,2,3.333333,original0-4,positive
+factorial,fresh,0.2,B-A,floor,percentage points,3,-6.666667,original0-4,negative
+factorial,fresh,0.2,B-A,floor,percentage points,4,-3.333333,original0-4,negative
+factorial,fresh,0.2,B-A,floor,percentage points,5,-6.666667,added5-6,negative
+factorial,fresh,0.2,B-A,floor,percentage points,6,0.0,added5-6,tie
+factorial,fresh,0.2,D-C,floor,percentage points,0,-10.0,original0-4,negative
+factorial,fresh,0.2,D-C,floor,percentage points,1,13.333333,original0-4,positive
+factorial,fresh,0.2,D-C,floor,percentage points,2,-6.666667,original0-4,negative
+factorial,fresh,0.2,D-C,floor,percentage points,3,-20.0,original0-4,negative
+factorial,fresh,0.2,D-C,floor,percentage points,4,-6.666667,original0-4,negative
+factorial,fresh,0.2,D-C,floor,percentage points,5,-3.333333,added5-6,negative
+factorial,fresh,0.2,D-C,floor,percentage points,6,-13.333333,added5-6,negative
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,0,-10.0,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,1,13.333333,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,2,-10.0,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,3,-13.333333,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,4,-3.333333,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,5,3.333333,added5-6,positive
+factorial,fresh,0.2,(D-C)-(B-A),floor,percentage points,6,-13.333333,added5-6,negative
+factorial,fresh,0.2,C-A,floor,percentage points,0,3.333333,original0-4,positive
+factorial,fresh,0.2,C-A,floor,percentage points,1,-3.333333,original0-4,negative
+factorial,fresh,0.2,C-A,floor,percentage points,2,10.0,original0-4,positive
+factorial,fresh,0.2,C-A,floor,percentage points,3,6.666667,original0-4,positive
+factorial,fresh,0.2,C-A,floor,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,C-A,floor,percentage points,5,0.0,added5-6,tie
+factorial,fresh,0.2,C-A,floor,percentage points,6,10.0,added5-6,positive
+factorial,fresh,0.2,D-B,floor,percentage points,0,-6.666667,original0-4,negative
+factorial,fresh,0.2,D-B,floor,percentage points,1,10.0,original0-4,positive
+factorial,fresh,0.2,D-B,floor,percentage points,2,0.0,original0-4,tie
+factorial,fresh,0.2,D-B,floor,percentage points,3,-6.666667,original0-4,negative
+factorial,fresh,0.2,D-B,floor,percentage points,4,0.0,original0-4,tie
+factorial,fresh,0.2,D-B,floor,percentage points,5,3.333333,added5-6,positive
+factorial,fresh,0.2,D-B,floor,percentage points,6,-3.333333,added5-6,negative
+factorial,fresh,0.2,B-A,timeout,percentage points,0,6.666667,original0-4,positive
+factorial,fresh,0.2,B-A,timeout,percentage points,1,-10.0,original0-4,negative
+factorial,fresh,0.2,B-A,timeout,percentage points,2,-6.666667,original0-4,negative
+factorial,fresh,0.2,B-A,timeout,percentage points,3,-10.0,original0-4,negative
+factorial,fresh,0.2,B-A,timeout,percentage points,4,0.0,original0-4,tie
+factorial,fresh,0.2,B-A,timeout,percentage points,5,-6.666667,added5-6,negative
+factorial,fresh,0.2,B-A,timeout,percentage points,6,3.333333,added5-6,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,0,6.666667,original0-4,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,1,-13.333333,original0-4,negative
+factorial,fresh,0.2,D-C,timeout,percentage points,2,10.0,original0-4,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,3,26.666667,original0-4,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,5,10.0,added5-6,positive
+factorial,fresh,0.2,D-C,timeout,percentage points,6,3.333333,added5-6,positive
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,0,0.0,original0-4,tie
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,1,-3.333333,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,2,16.666667,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,3,36.666667,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,5,16.666667,added5-6,positive
+factorial,fresh,0.2,(D-C)-(B-A),timeout,percentage points,6,0.0,added5-6,tie
+factorial,fresh,0.2,C-A,timeout,percentage points,0,10.0,original0-4,positive
+factorial,fresh,0.2,C-A,timeout,percentage points,1,13.333333,original0-4,positive
+factorial,fresh,0.2,C-A,timeout,percentage points,2,-13.333333,original0-4,negative
+factorial,fresh,0.2,C-A,timeout,percentage points,3,-13.333333,original0-4,negative
+factorial,fresh,0.2,C-A,timeout,percentage points,4,0.0,original0-4,tie
+factorial,fresh,0.2,C-A,timeout,percentage points,5,0.0,added5-6,tie
+factorial,fresh,0.2,C-A,timeout,percentage points,6,3.333333,added5-6,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,0,10.0,original0-4,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,1,10.0,original0-4,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,2,3.333333,original0-4,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,3,23.333333,original0-4,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,4,3.333333,original0-4,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,5,16.666667,added5-6,positive
+factorial,fresh,0.2,D-B,timeout,percentage points,6,3.333333,added5-6,positive
+factorial,fresh,0.2,B-A,native_return,native reward units,0,-3.97583,original0-4,negative
+factorial,fresh,0.2,B-A,native_return,native reward units,1,-1.269834,original0-4,negative
+factorial,fresh,0.2,B-A,native_return,native reward units,2,1.104385,original0-4,positive
+factorial,fresh,0.2,B-A,native_return,native reward units,3,10.515697,original0-4,positive
+factorial,fresh,0.2,B-A,native_return,native reward units,4,1.997515,original0-4,positive
+factorial,fresh,0.2,B-A,native_return,native reward units,5,12.468345,added5-6,positive
+factorial,fresh,0.2,B-A,native_return,native reward units,6,0.332865,added5-6,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,0,7.682524,original0-4,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,1,-18.112369,original0-4,negative
+factorial,fresh,0.2,D-C,native_return,native reward units,2,8.124307,original0-4,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,3,25.213314,original0-4,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,4,7.206669,original0-4,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,5,3.154282,added5-6,positive
+factorial,fresh,0.2,D-C,native_return,native reward units,6,14.106031,added5-6,positive
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,0,11.658354,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,1,-16.842535,original0-4,negative
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,2,7.019922,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,3,14.697616,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,4,5.209154,original0-4,positive
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,5,-9.314062,added5-6,negative
+factorial,fresh,0.2,(D-C)-(B-A),native_return,native reward units,6,13.773166,added5-6,positive
+factorial,fresh,0.2,C-A,native_return,native reward units,0,-2.156411,original0-4,negative
+factorial,fresh,0.2,C-A,native_return,native reward units,1,0.786013,original0-4,positive
+factorial,fresh,0.2,C-A,native_return,native reward units,2,-10.37504,original0-4,negative
+factorial,fresh,0.2,C-A,native_return,native reward units,3,-9.711707,original0-4,negative
+factorial,fresh,0.2,C-A,native_return,native reward units,4,-8.332379,original0-4,negative
+factorial,fresh,0.2,C-A,native_return,native reward units,5,7.443695,added5-6,positive
+factorial,fresh,0.2,C-A,native_return,native reward units,6,-12.128622,added5-6,negative
+factorial,fresh,0.2,D-B,native_return,native reward units,0,9.501943,original0-4,positive
+factorial,fresh,0.2,D-B,native_return,native reward units,1,-16.056522,original0-4,negative
+factorial,fresh,0.2,D-B,native_return,native reward units,2,-3.355118,original0-4,negative
+factorial,fresh,0.2,D-B,native_return,native reward units,3,4.98591,original0-4,positive
+factorial,fresh,0.2,D-B,native_return,native reward units,4,-3.123226,original0-4,negative
+factorial,fresh,0.2,D-B,native_return,native reward units,5,-1.870367,added5-6,negative
+factorial,fresh,0.2,D-B,native_return,native reward units,6,1.644544,added5-6,positive
+matched_input,primary,0.0,C-CN,success,percentage points,0,-2.0,original0-4,negative
+matched_input,primary,0.0,C-CN,success,percentage points,1,12.0,original0-4,positive
+matched_input,primary,0.0,C-CN,success,percentage points,2,0.0,original0-4,tie
+matched_input,primary,0.0,C-CN,success,percentage points,3,-16.0,original0-4,negative
+matched_input,primary,0.0,C-CN,success,percentage points,4,6.0,original0-4,positive
+matched_input,primary,0.0,C-CN,success,percentage points,5,12.0,added5-6,positive
+matched_input,primary,0.0,C-CN,success,percentage points,6,2.0,added5-6,positive
+matched_input,primary,0.0,D-DN,success,percentage points,0,0.0,original0-4,tie
+matched_input,primary,0.0,D-DN,success,percentage points,1,12.0,original0-4,positive
+matched_input,primary,0.0,D-DN,success,percentage points,2,12.0,original0-4,positive
+matched_input,primary,0.0,D-DN,success,percentage points,3,14.0,original0-4,positive
+matched_input,primary,0.0,D-DN,success,percentage points,4,-8.0,original0-4,negative
+matched_input,primary,0.0,D-DN,success,percentage points,5,-22.0,added5-6,negative
+matched_input,primary,0.0,D-DN,success,percentage points,6,2.0,added5-6,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,0,2.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,1,0.0,original0-4,tie
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,2,12.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,3,30.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,4,-14.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,5,-34.0,added5-6,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),success,percentage points,6,0.0,added5-6,tie
+matched_input,primary,0.0,C-CN,floor,percentage points,0,-2.0,original0-4,negative
+matched_input,primary,0.0,C-CN,floor,percentage points,1,-2.0,original0-4,negative
+matched_input,primary,0.0,C-CN,floor,percentage points,2,2.0,original0-4,positive
+matched_input,primary,0.0,C-CN,floor,percentage points,3,0.0,original0-4,tie
+matched_input,primary,0.0,C-CN,floor,percentage points,4,4.0,original0-4,positive
+matched_input,primary,0.0,C-CN,floor,percentage points,5,-4.0,added5-6,negative
+matched_input,primary,0.0,C-CN,floor,percentage points,6,2.0,added5-6,positive
+matched_input,primary,0.0,D-DN,floor,percentage points,0,0.0,original0-4,tie
+matched_input,primary,0.0,D-DN,floor,percentage points,1,-2.0,original0-4,negative
+matched_input,primary,0.0,D-DN,floor,percentage points,2,8.0,original0-4,positive
+matched_input,primary,0.0,D-DN,floor,percentage points,3,-2.0,original0-4,negative
+matched_input,primary,0.0,D-DN,floor,percentage points,4,-2.0,original0-4,negative
+matched_input,primary,0.0,D-DN,floor,percentage points,5,0.0,added5-6,tie
+matched_input,primary,0.0,D-DN,floor,percentage points,6,2.0,added5-6,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,0,2.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,1,0.0,original0-4,tie
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,2,6.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,3,-2.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,4,-6.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,5,4.0,added5-6,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),floor,percentage points,6,0.0,added5-6,tie
+matched_input,primary,0.0,C-CN,timeout,percentage points,0,4.0,original0-4,positive
+matched_input,primary,0.0,C-CN,timeout,percentage points,1,-10.0,original0-4,negative
+matched_input,primary,0.0,C-CN,timeout,percentage points,2,-2.0,original0-4,negative
+matched_input,primary,0.0,C-CN,timeout,percentage points,3,16.0,original0-4,positive
+matched_input,primary,0.0,C-CN,timeout,percentage points,4,-10.0,original0-4,negative
+matched_input,primary,0.0,C-CN,timeout,percentage points,5,-8.0,added5-6,negative
+matched_input,primary,0.0,C-CN,timeout,percentage points,6,-4.0,added5-6,negative
+matched_input,primary,0.0,D-DN,timeout,percentage points,0,0.0,original0-4,tie
+matched_input,primary,0.0,D-DN,timeout,percentage points,1,-10.0,original0-4,negative
+matched_input,primary,0.0,D-DN,timeout,percentage points,2,-20.0,original0-4,negative
+matched_input,primary,0.0,D-DN,timeout,percentage points,3,-12.0,original0-4,negative
+matched_input,primary,0.0,D-DN,timeout,percentage points,4,10.0,original0-4,positive
+matched_input,primary,0.0,D-DN,timeout,percentage points,5,22.0,added5-6,positive
+matched_input,primary,0.0,D-DN,timeout,percentage points,6,-4.0,added5-6,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,0,-4.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,1,0.0,original0-4,tie
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,2,-18.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,3,-28.0,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,4,20.0,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,5,30.0,added5-6,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),timeout,percentage points,6,0.0,added5-6,tie
+matched_input,primary,0.0,C-CN,native_return,native reward units,0,5.730137,original0-4,positive
+matched_input,primary,0.0,C-CN,native_return,native reward units,1,8.694283,original0-4,positive
+matched_input,primary,0.0,C-CN,native_return,native reward units,2,-0.956781,original0-4,negative
+matched_input,primary,0.0,C-CN,native_return,native reward units,3,0.239258,original0-4,positive
+matched_input,primary,0.0,C-CN,native_return,native reward units,4,-7.396177,original0-4,negative
+matched_input,primary,0.0,C-CN,native_return,native reward units,5,10.529697,added5-6,positive
+matched_input,primary,0.0,C-CN,native_return,native reward units,6,-3.567923,added5-6,negative
+matched_input,primary,0.0,D-DN,native_return,native reward units,0,-0.542372,original0-4,negative
+matched_input,primary,0.0,D-DN,native_return,native reward units,1,0.204729,original0-4,positive
+matched_input,primary,0.0,D-DN,native_return,native reward units,2,-6.354462,original0-4,negative
+matched_input,primary,0.0,D-DN,native_return,native reward units,3,2.787039,original0-4,positive
+matched_input,primary,0.0,D-DN,native_return,native reward units,4,0.745873,original0-4,positive
+matched_input,primary,0.0,D-DN,native_return,native reward units,5,-7.904844,added5-6,negative
+matched_input,primary,0.0,D-DN,native_return,native reward units,6,-3.659208,added5-6,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,0,-6.27251,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,1,-8.489554,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,2,-5.397681,original0-4,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,3,2.547781,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,4,8.14205,original0-4,positive
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,5,-18.434541,added5-6,negative
+matched_input,primary,0.0,(D-DN)-(C-CN),native_return,native reward units,6,-0.091285,added5-6,negative
+matched_input,primary,0.2,C-CN,success,percentage points,0,-16.0,original0-4,negative
+matched_input,primary,0.2,C-CN,success,percentage points,1,-12.0,original0-4,negative
+matched_input,primary,0.2,C-CN,success,percentage points,2,6.0,original0-4,positive
+matched_input,primary,0.2,C-CN,success,percentage points,3,-4.0,original0-4,negative
+matched_input,primary,0.2,C-CN,success,percentage points,4,12.0,original0-4,positive
+matched_input,primary,0.2,C-CN,success,percentage points,5,-22.0,added5-6,negative
+matched_input,primary,0.2,C-CN,success,percentage points,6,-16.0,added5-6,negative
+matched_input,primary,0.2,D-DN,success,percentage points,0,4.0,original0-4,positive
+matched_input,primary,0.2,D-DN,success,percentage points,1,16.0,original0-4,positive
+matched_input,primary,0.2,D-DN,success,percentage points,2,8.0,original0-4,positive
+matched_input,primary,0.2,D-DN,success,percentage points,3,0.0,original0-4,tie
+matched_input,primary,0.2,D-DN,success,percentage points,4,6.0,original0-4,positive
+matched_input,primary,0.2,D-DN,success,percentage points,5,14.0,added5-6,positive
+matched_input,primary,0.2,D-DN,success,percentage points,6,-2.0,added5-6,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,0,20.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,1,28.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,2,2.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,3,4.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,4,-6.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,5,36.0,added5-6,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),success,percentage points,6,14.0,added5-6,positive
+matched_input,primary,0.2,C-CN,floor,percentage points,0,8.0,original0-4,positive
+matched_input,primary,0.2,C-CN,floor,percentage points,1,-2.0,original0-4,negative
+matched_input,primary,0.2,C-CN,floor,percentage points,2,6.0,original0-4,positive
+matched_input,primary,0.2,C-CN,floor,percentage points,3,10.0,original0-4,positive
+matched_input,primary,0.2,C-CN,floor,percentage points,4,10.0,original0-4,positive
+matched_input,primary,0.2,C-CN,floor,percentage points,5,-2.0,added5-6,negative
+matched_input,primary,0.2,C-CN,floor,percentage points,6,10.0,added5-6,positive
+matched_input,primary,0.2,D-DN,floor,percentage points,0,2.0,original0-4,positive
+matched_input,primary,0.2,D-DN,floor,percentage points,1,2.0,original0-4,positive
+matched_input,primary,0.2,D-DN,floor,percentage points,2,8.0,original0-4,positive
+matched_input,primary,0.2,D-DN,floor,percentage points,3,-4.0,original0-4,negative
+matched_input,primary,0.2,D-DN,floor,percentage points,4,0.0,original0-4,tie
+matched_input,primary,0.2,D-DN,floor,percentage points,5,-4.0,added5-6,negative
+matched_input,primary,0.2,D-DN,floor,percentage points,6,2.0,added5-6,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,0,-6.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,1,4.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,2,2.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,3,-14.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,4,-10.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,5,-2.0,added5-6,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),floor,percentage points,6,-8.0,added5-6,negative
+matched_input,primary,0.2,C-CN,timeout,percentage points,0,8.0,original0-4,positive
+matched_input,primary,0.2,C-CN,timeout,percentage points,1,14.0,original0-4,positive
+matched_input,primary,0.2,C-CN,timeout,percentage points,2,-12.0,original0-4,negative
+matched_input,primary,0.2,C-CN,timeout,percentage points,3,-6.0,original0-4,negative
+matched_input,primary,0.2,C-CN,timeout,percentage points,4,-22.0,original0-4,negative
+matched_input,primary,0.2,C-CN,timeout,percentage points,5,24.0,added5-6,positive
+matched_input,primary,0.2,C-CN,timeout,percentage points,6,6.0,added5-6,positive
+matched_input,primary,0.2,D-DN,timeout,percentage points,0,-6.0,original0-4,negative
+matched_input,primary,0.2,D-DN,timeout,percentage points,1,-18.0,original0-4,negative
+matched_input,primary,0.2,D-DN,timeout,percentage points,2,-16.0,original0-4,negative
+matched_input,primary,0.2,D-DN,timeout,percentage points,3,4.0,original0-4,positive
+matched_input,primary,0.2,D-DN,timeout,percentage points,4,-6.0,original0-4,negative
+matched_input,primary,0.2,D-DN,timeout,percentage points,5,-10.0,added5-6,negative
+matched_input,primary,0.2,D-DN,timeout,percentage points,6,0.0,added5-6,tie
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,0,-14.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,1,-32.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,2,-4.0,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,3,10.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,4,16.0,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,5,-34.0,added5-6,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),timeout,percentage points,6,-6.0,added5-6,negative
+matched_input,primary,0.2,C-CN,native_return,native reward units,0,3.255094,original0-4,positive
+matched_input,primary,0.2,C-CN,native_return,native reward units,1,5.966962,original0-4,positive
+matched_input,primary,0.2,C-CN,native_return,native reward units,2,-2.293627,original0-4,negative
+matched_input,primary,0.2,C-CN,native_return,native reward units,3,-9.639789,original0-4,negative
+matched_input,primary,0.2,C-CN,native_return,native reward units,4,-7.155709,original0-4,negative
+matched_input,primary,0.2,C-CN,native_return,native reward units,5,0.841448,added5-6,positive
+matched_input,primary,0.2,C-CN,native_return,native reward units,6,-12.708696,added5-6,negative
+matched_input,primary,0.2,D-DN,native_return,native reward units,0,-1.672526,original0-4,negative
+matched_input,primary,0.2,D-DN,native_return,native reward units,1,0.094837,original0-4,positive
+matched_input,primary,0.2,D-DN,native_return,native reward units,2,-9.16939,original0-4,negative
+matched_input,primary,0.2,D-DN,native_return,native reward units,3,-0.004226,original0-4,negative
+matched_input,primary,0.2,D-DN,native_return,native reward units,4,0.416296,original0-4,positive
+matched_input,primary,0.2,D-DN,native_return,native reward units,5,11.099871,added5-6,positive
+matched_input,primary,0.2,D-DN,native_return,native reward units,6,-6.51927,added5-6,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,0,-4.92762,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,1,-5.872125,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,2,-6.875763,original0-4,negative
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,3,9.635563,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,4,7.572005,original0-4,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,5,10.258423,added5-6,positive
+matched_input,primary,0.2,(D-DN)-(C-CN),native_return,native reward units,6,6.189425,added5-6,positive
+matched_input,second,0.0,C-CN,success,percentage points,0,4.0,original0-4,positive
+matched_input,second,0.0,C-CN,success,percentage points,1,14.0,original0-4,positive
+matched_input,second,0.0,C-CN,success,percentage points,2,-16.0,original0-4,negative
+matched_input,second,0.0,C-CN,success,percentage points,3,-12.0,original0-4,negative
+matched_input,second,0.0,C-CN,success,percentage points,4,0.0,original0-4,tie
+matched_input,second,0.0,C-CN,success,percentage points,5,-2.0,added5-6,negative
+matched_input,second,0.0,C-CN,success,percentage points,6,8.0,added5-6,positive
+matched_input,second,0.0,D-DN,success,percentage points,0,2.0,original0-4,positive
+matched_input,second,0.0,D-DN,success,percentage points,1,6.0,original0-4,positive
+matched_input,second,0.0,D-DN,success,percentage points,2,26.0,original0-4,positive
+matched_input,second,0.0,D-DN,success,percentage points,3,8.0,original0-4,positive
+matched_input,second,0.0,D-DN,success,percentage points,4,-8.0,original0-4,negative
+matched_input,second,0.0,D-DN,success,percentage points,5,-20.0,added5-6,negative
+matched_input,second,0.0,D-DN,success,percentage points,6,-8.0,added5-6,negative
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,0,-2.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,1,-8.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,2,42.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,3,20.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,4,-8.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,5,-18.0,added5-6,negative
+matched_input,second,0.0,(D-DN)-(C-CN),success,percentage points,6,-16.0,added5-6,negative
+matched_input,second,0.0,C-CN,floor,percentage points,0,-2.0,original0-4,negative
+matched_input,second,0.0,C-CN,floor,percentage points,1,-2.0,original0-4,negative
+matched_input,second,0.0,C-CN,floor,percentage points,2,12.0,original0-4,positive
+matched_input,second,0.0,C-CN,floor,percentage points,3,-2.0,original0-4,negative
+matched_input,second,0.0,C-CN,floor,percentage points,4,-2.0,original0-4,negative
+matched_input,second,0.0,C-CN,floor,percentage points,5,-4.0,added5-6,negative
+matched_input,second,0.0,C-CN,floor,percentage points,6,0.0,added5-6,tie
+matched_input,second,0.0,D-DN,floor,percentage points,0,0.0,original0-4,tie
+matched_input,second,0.0,D-DN,floor,percentage points,1,2.0,original0-4,positive
+matched_input,second,0.0,D-DN,floor,percentage points,2,4.0,original0-4,positive
+matched_input,second,0.0,D-DN,floor,percentage points,3,-4.0,original0-4,negative
+matched_input,second,0.0,D-DN,floor,percentage points,4,0.0,original0-4,tie
+matched_input,second,0.0,D-DN,floor,percentage points,5,-2.0,added5-6,negative
+matched_input,second,0.0,D-DN,floor,percentage points,6,0.0,added5-6,tie
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,0,2.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,1,4.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,2,-8.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,3,-2.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,4,2.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,5,2.0,added5-6,positive
+matched_input,second,0.0,(D-DN)-(C-CN),floor,percentage points,6,0.0,added5-6,tie
+matched_input,second,0.0,C-CN,timeout,percentage points,0,-2.0,original0-4,negative
+matched_input,second,0.0,C-CN,timeout,percentage points,1,-12.0,original0-4,negative
+matched_input,second,0.0,C-CN,timeout,percentage points,2,4.0,original0-4,positive
+matched_input,second,0.0,C-CN,timeout,percentage points,3,14.0,original0-4,positive
+matched_input,second,0.0,C-CN,timeout,percentage points,4,2.0,original0-4,positive
+matched_input,second,0.0,C-CN,timeout,percentage points,5,6.0,added5-6,positive
+matched_input,second,0.0,C-CN,timeout,percentage points,6,-8.0,added5-6,negative
+matched_input,second,0.0,D-DN,timeout,percentage points,0,-2.0,original0-4,negative
+matched_input,second,0.0,D-DN,timeout,percentage points,1,-8.0,original0-4,negative
+matched_input,second,0.0,D-DN,timeout,percentage points,2,-30.0,original0-4,negative
+matched_input,second,0.0,D-DN,timeout,percentage points,3,-4.0,original0-4,negative
+matched_input,second,0.0,D-DN,timeout,percentage points,4,8.0,original0-4,positive
+matched_input,second,0.0,D-DN,timeout,percentage points,5,22.0,added5-6,positive
+matched_input,second,0.0,D-DN,timeout,percentage points,6,8.0,added5-6,positive
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,0,0.0,original0-4,tie
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,1,4.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,2,-34.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,3,-18.0,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,4,6.0,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,5,16.0,added5-6,positive
+matched_input,second,0.0,(D-DN)-(C-CN),timeout,percentage points,6,16.0,added5-6,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,0,5.013237,original0-4,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,1,4.069074,original0-4,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,2,-11.21722,original0-4,negative
+matched_input,second,0.0,C-CN,native_return,native reward units,3,5.213166,original0-4,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,4,1.183062,original0-4,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,5,4.551558,added5-6,positive
+matched_input,second,0.0,C-CN,native_return,native reward units,6,-3.141183,added5-6,negative
+matched_input,second,0.0,D-DN,native_return,native reward units,0,1.961335,original0-4,positive
+matched_input,second,0.0,D-DN,native_return,native reward units,1,-5.472004,original0-4,negative
+matched_input,second,0.0,D-DN,native_return,native reward units,2,-0.81813,original0-4,negative
+matched_input,second,0.0,D-DN,native_return,native reward units,3,8.295372,original0-4,positive
+matched_input,second,0.0,D-DN,native_return,native reward units,4,-1.806514,original0-4,negative
+matched_input,second,0.0,D-DN,native_return,native reward units,5,1.218567,added5-6,positive
+matched_input,second,0.0,D-DN,native_return,native reward units,6,2.893898,added5-6,positive
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,0,-3.051902,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,1,-9.541079,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,2,10.39909,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,3,3.082205,original0-4,positive
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,4,-2.989576,original0-4,negative
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,5,-3.332991,added5-6,negative
+matched_input,second,0.0,(D-DN)-(C-CN),native_return,native reward units,6,6.035081,added5-6,positive
+matched_input,second,0.2,C-CN,success,percentage points,0,2.0,original0-4,positive
+matched_input,second,0.2,C-CN,success,percentage points,1,-18.0,original0-4,negative
+matched_input,second,0.2,C-CN,success,percentage points,2,-4.0,original0-4,negative
+matched_input,second,0.2,C-CN,success,percentage points,3,-12.0,original0-4,negative
+matched_input,second,0.2,C-CN,success,percentage points,4,16.0,original0-4,positive
+matched_input,second,0.2,C-CN,success,percentage points,5,-12.0,added5-6,negative
+matched_input,second,0.2,C-CN,success,percentage points,6,-18.0,added5-6,negative
+matched_input,second,0.2,D-DN,success,percentage points,0,4.0,original0-4,positive
+matched_input,second,0.2,D-DN,success,percentage points,1,10.0,original0-4,positive
+matched_input,second,0.2,D-DN,success,percentage points,2,4.0,original0-4,positive
+matched_input,second,0.2,D-DN,success,percentage points,3,0.0,original0-4,tie
+matched_input,second,0.2,D-DN,success,percentage points,4,6.0,original0-4,positive
+matched_input,second,0.2,D-DN,success,percentage points,5,22.0,added5-6,positive
+matched_input,second,0.2,D-DN,success,percentage points,6,-2.0,added5-6,negative
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,0,2.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,1,28.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,2,8.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,3,12.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,4,-10.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,5,34.0,added5-6,positive
+matched_input,second,0.2,(D-DN)-(C-CN),success,percentage points,6,16.0,added5-6,positive
+matched_input,second,0.2,C-CN,floor,percentage points,0,8.0,original0-4,positive
+matched_input,second,0.2,C-CN,floor,percentage points,1,-4.0,original0-4,negative
+matched_input,second,0.2,C-CN,floor,percentage points,2,14.0,original0-4,positive
+matched_input,second,0.2,C-CN,floor,percentage points,3,12.0,original0-4,positive
+matched_input,second,0.2,C-CN,floor,percentage points,4,-2.0,original0-4,negative
+matched_input,second,0.2,C-CN,floor,percentage points,5,-10.0,added5-6,negative
+matched_input,second,0.2,C-CN,floor,percentage points,6,-2.0,added5-6,negative
+matched_input,second,0.2,D-DN,floor,percentage points,0,4.0,original0-4,positive
+matched_input,second,0.2,D-DN,floor,percentage points,1,4.0,original0-4,positive
+matched_input,second,0.2,D-DN,floor,percentage points,2,8.0,original0-4,positive
+matched_input,second,0.2,D-DN,floor,percentage points,3,-2.0,original0-4,negative
+matched_input,second,0.2,D-DN,floor,percentage points,4,2.0,original0-4,positive
+matched_input,second,0.2,D-DN,floor,percentage points,5,-2.0,added5-6,negative
+matched_input,second,0.2,D-DN,floor,percentage points,6,-10.0,added5-6,negative
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,0,-4.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,1,8.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,2,-6.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,3,-14.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,4,4.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,5,8.0,added5-6,positive
+matched_input,second,0.2,(D-DN)-(C-CN),floor,percentage points,6,-8.0,added5-6,negative
+matched_input,second,0.2,C-CN,timeout,percentage points,0,-10.0,original0-4,negative
+matched_input,second,0.2,C-CN,timeout,percentage points,1,22.0,original0-4,positive
+matched_input,second,0.2,C-CN,timeout,percentage points,2,-10.0,original0-4,negative
+matched_input,second,0.2,C-CN,timeout,percentage points,3,0.0,original0-4,tie
+matched_input,second,0.2,C-CN,timeout,percentage points,4,-14.0,original0-4,negative
+matched_input,second,0.2,C-CN,timeout,percentage points,5,22.0,added5-6,positive
+matched_input,second,0.2,C-CN,timeout,percentage points,6,20.0,added5-6,positive
+matched_input,second,0.2,D-DN,timeout,percentage points,0,-8.0,original0-4,negative
+matched_input,second,0.2,D-DN,timeout,percentage points,1,-14.0,original0-4,negative
+matched_input,second,0.2,D-DN,timeout,percentage points,2,-12.0,original0-4,negative
+matched_input,second,0.2,D-DN,timeout,percentage points,3,2.0,original0-4,positive
+matched_input,second,0.2,D-DN,timeout,percentage points,4,-8.0,original0-4,negative
+matched_input,second,0.2,D-DN,timeout,percentage points,5,-20.0,added5-6,negative
+matched_input,second,0.2,D-DN,timeout,percentage points,6,12.0,added5-6,positive
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,0,2.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,1,-36.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,2,-2.0,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,3,2.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,4,6.0,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,5,-42.0,added5-6,negative
+matched_input,second,0.2,(D-DN)-(C-CN),timeout,percentage points,6,-8.0,added5-6,negative
+matched_input,second,0.2,C-CN,native_return,native reward units,0,-1.312855,original0-4,negative
+matched_input,second,0.2,C-CN,native_return,native reward units,1,4.201838,original0-4,positive
+matched_input,second,0.2,C-CN,native_return,native reward units,2,-15.012991,original0-4,negative
+matched_input,second,0.2,C-CN,native_return,native reward units,3,-11.214951,original0-4,negative
+matched_input,second,0.2,C-CN,native_return,native reward units,4,4.316751,original0-4,positive
+matched_input,second,0.2,C-CN,native_return,native reward units,5,9.200417,added5-6,positive
+matched_input,second,0.2,C-CN,native_return,native reward units,6,-7.103558,added5-6,negative
+matched_input,second,0.2,D-DN,native_return,native reward units,0,-2.031997,original0-4,negative
+matched_input,second,0.2,D-DN,native_return,native reward units,1,-7.125098,original0-4,negative
+matched_input,second,0.2,D-DN,native_return,native reward units,2,-14.873552,original0-4,negative
+matched_input,second,0.2,D-DN,native_return,native reward units,3,6.534255,original0-4,positive
+matched_input,second,0.2,D-DN,native_return,native reward units,4,1.249405,original0-4,positive
+matched_input,second,0.2,D-DN,native_return,native reward units,5,10.496797,added5-6,positive
+matched_input,second,0.2,D-DN,native_return,native reward units,6,7.296428,added5-6,positive
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,0,-0.719142,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,1,-11.326935,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,2,0.139438,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,3,17.749206,original0-4,positive
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,4,-3.067346,original0-4,negative
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,5,1.296381,added5-6,positive
+matched_input,second,0.2,(D-DN)-(C-CN),native_return,native reward units,6,14.399986,added5-6,positive
+matched_input,fresh,0.2,C-CN,success,percentage points,0,-13.333333,original0-4,negative
+matched_input,fresh,0.2,C-CN,success,percentage points,1,-10.0,original0-4,negative
+matched_input,fresh,0.2,C-CN,success,percentage points,2,16.666667,original0-4,positive
+matched_input,fresh,0.2,C-CN,success,percentage points,3,-6.666667,original0-4,negative
+matched_input,fresh,0.2,C-CN,success,percentage points,4,13.333333,original0-4,positive
+matched_input,fresh,0.2,C-CN,success,percentage points,5,-10.0,added5-6,negative
+matched_input,fresh,0.2,C-CN,success,percentage points,6,-20.0,added5-6,negative
+matched_input,fresh,0.2,D-DN,success,percentage points,0,-6.666667,original0-4,negative
+matched_input,fresh,0.2,D-DN,success,percentage points,1,-3.333333,original0-4,negative
+matched_input,fresh,0.2,D-DN,success,percentage points,2,6.666667,original0-4,positive
+matched_input,fresh,0.2,D-DN,success,percentage points,3,6.666667,original0-4,positive
+matched_input,fresh,0.2,D-DN,success,percentage points,4,3.333333,original0-4,positive
+matched_input,fresh,0.2,D-DN,success,percentage points,5,0.0,added5-6,tie
+matched_input,fresh,0.2,D-DN,success,percentage points,6,0.0,added5-6,tie
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,0,6.666667,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,1,6.666667,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,2,-10.0,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,3,13.333333,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,4,-10.0,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,5,10.0,added5-6,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),success,percentage points,6,20.0,added5-6,positive
+matched_input,fresh,0.2,C-CN,floor,percentage points,0,-3.333333,original0-4,negative
+matched_input,fresh,0.2,C-CN,floor,percentage points,1,0.0,original0-4,tie
+matched_input,fresh,0.2,C-CN,floor,percentage points,2,3.333333,original0-4,positive
+matched_input,fresh,0.2,C-CN,floor,percentage points,3,16.666667,original0-4,positive
+matched_input,fresh,0.2,C-CN,floor,percentage points,4,0.0,original0-4,tie
+matched_input,fresh,0.2,C-CN,floor,percentage points,5,-3.333333,added5-6,negative
+matched_input,fresh,0.2,C-CN,floor,percentage points,6,10.0,added5-6,positive
+matched_input,fresh,0.2,D-DN,floor,percentage points,0,0.0,original0-4,tie
+matched_input,fresh,0.2,D-DN,floor,percentage points,1,13.333333,original0-4,positive
+matched_input,fresh,0.2,D-DN,floor,percentage points,2,6.666667,original0-4,positive
+matched_input,fresh,0.2,D-DN,floor,percentage points,3,0.0,original0-4,tie
+matched_input,fresh,0.2,D-DN,floor,percentage points,4,0.0,original0-4,tie
+matched_input,fresh,0.2,D-DN,floor,percentage points,5,-10.0,added5-6,negative
+matched_input,fresh,0.2,D-DN,floor,percentage points,6,-3.333333,added5-6,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,0,3.333333,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,1,13.333333,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,2,3.333333,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,3,-16.666667,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,4,0.0,original0-4,tie
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,5,-6.666667,added5-6,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),floor,percentage points,6,-13.333333,added5-6,negative
+matched_input,fresh,0.2,C-CN,timeout,percentage points,0,16.666667,original0-4,positive
+matched_input,fresh,0.2,C-CN,timeout,percentage points,1,10.0,original0-4,positive
+matched_input,fresh,0.2,C-CN,timeout,percentage points,2,-20.0,original0-4,negative
+matched_input,fresh,0.2,C-CN,timeout,percentage points,3,-10.0,original0-4,negative
+matched_input,fresh,0.2,C-CN,timeout,percentage points,4,-13.333333,original0-4,negative
+matched_input,fresh,0.2,C-CN,timeout,percentage points,5,13.333333,added5-6,positive
+matched_input,fresh,0.2,C-CN,timeout,percentage points,6,10.0,added5-6,positive
+matched_input,fresh,0.2,D-DN,timeout,percentage points,0,6.666667,original0-4,positive
+matched_input,fresh,0.2,D-DN,timeout,percentage points,1,-10.0,original0-4,negative
+matched_input,fresh,0.2,D-DN,timeout,percentage points,2,-13.333333,original0-4,negative
+matched_input,fresh,0.2,D-DN,timeout,percentage points,3,-6.666667,original0-4,negative
+matched_input,fresh,0.2,D-DN,timeout,percentage points,4,-3.333333,original0-4,negative
+matched_input,fresh,0.2,D-DN,timeout,percentage points,5,10.0,added5-6,positive
+matched_input,fresh,0.2,D-DN,timeout,percentage points,6,3.333333,added5-6,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,0,-10.0,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,1,-20.0,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,2,6.666667,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,3,3.333333,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,4,10.0,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,5,-3.333333,added5-6,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),timeout,percentage points,6,-6.666667,added5-6,negative
+matched_input,fresh,0.2,C-CN,native_return,native reward units,0,9.83075,original0-4,positive
+matched_input,fresh,0.2,C-CN,native_return,native reward units,1,0.162558,original0-4,positive
+matched_input,fresh,0.2,C-CN,native_return,native reward units,2,0.382695,original0-4,positive
+matched_input,fresh,0.2,C-CN,native_return,native reward units,3,-21.76834,original0-4,negative
+matched_input,fresh,0.2,C-CN,native_return,native reward units,4,8.167153,original0-4,positive
+matched_input,fresh,0.2,C-CN,native_return,native reward units,5,6.354054,added5-6,positive
+matched_input,fresh,0.2,C-CN,native_return,native reward units,6,-15.416598,added5-6,negative
+matched_input,fresh,0.2,D-DN,native_return,native reward units,0,0.690914,original0-4,positive
+matched_input,fresh,0.2,D-DN,native_return,native reward units,1,-15.616443,original0-4,negative
+matched_input,fresh,0.2,D-DN,native_return,native reward units,2,-8.729185,original0-4,negative
+matched_input,fresh,0.2,D-DN,native_return,native reward units,3,5.970393,original0-4,positive
+matched_input,fresh,0.2,D-DN,native_return,native reward units,4,0.164802,original0-4,positive
+matched_input,fresh,0.2,D-DN,native_return,native reward units,5,15.622707,added5-6,positive
+matched_input,fresh,0.2,D-DN,native_return,native reward units,6,2.708811,added5-6,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,0,-9.139837,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,1,-15.779001,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,2,-9.11188,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,3,27.738733,original0-4,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,4,-8.002351,original0-4,negative
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,5,9.268653,added5-6,positive
+matched_input,fresh,0.2,(D-DN)-(C-CN),native_return,native reward units,6,18.125409,added5-6,positive

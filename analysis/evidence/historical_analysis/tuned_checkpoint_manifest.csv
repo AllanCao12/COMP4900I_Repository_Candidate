@@ -1,0 +1,13 @@
+method,training_seed,model_name,checkpoint,sha256
+A,0,Tuned-Native-Clean-s0,models/tuned/Tuned-Native-Clean-s0/checkpoints/Tuned-Native-Clean-s0.pt,a7cf0834cd8f8077fb50ceb0c4e42faac136bf91c4390f880a74adf19f749f7e
+A,1,Unified-Native-Clean-s1,models/unified/Unified-Native-Clean-s1/checkpoints/Unified-Native-Clean-s1.pt,dddd510bebfc76ddde1d5c26ba9db2451985b4a68aa5cf5691923e8934fcf001
+A,2,Unified-Native-Clean-s2,models/unified/Unified-Native-Clean-s2/checkpoints/Unified-Native-Clean-s2.pt,c8cf459f1bac36bd472f85ccfe8ea68c0571d1905b761a28798e7ed39ddd6499
+B,0,Tuned-Native-Mixed-s0,models/tuned/Tuned-Native-Mixed-s0/checkpoints/Tuned-Native-Mixed-s0.pt,1bf9f48f3787ac3951fd54b0546e8f6590eda556d0cdc3a25fe480cf3deedf38
+B,1,Tuned-Native-Mixed-s1,models/tuned/Tuned-Native-Mixed-s1/checkpoints/Tuned-Native-Mixed-s1.pt,9e448c5b1d395303c42e468c5c1ecd1d704e46aa052b1841e973ba9bd391d743
+B,2,Tuned-Native-Mixed-s2,models/tuned/Tuned-Native-Mixed-s2/checkpoints/Tuned-Native-Mixed-s2.pt,19999ac5d433eb1cf2c3ee66a8c5695750b1801997be6d810f47d7ba4c63b12b
+C,0,Tuned-Team-Clean-s0,models/tuned/Tuned-Team-Clean-s0/checkpoints/Tuned-Team-Clean-s0.pt,582570af9d0292c7f0d048bd6b8e7d65b20e6b508fa1dab3ce43d86301fdca70
+C,1,Tuned-Team-Clean-s1,models/tuned/Tuned-Team-Clean-s1/checkpoints/Tuned-Team-Clean-s1.pt,5873f5fccbdb7679866cbc0d08f1b87ae97b2db5c8968bd292e0340cbc70cf74
+C,2,Tuned-Team-Clean-s2,models/tuned/Tuned-Team-Clean-s2/checkpoints/Tuned-Team-Clean-s2.pt,196773227bfdef1a3f269e67acd16e74ebdc8612c5f50e818b25c7dc7538625e
+D,0,Tuned-Team-Mixed-s0,models/tuned/Tuned-Team-Mixed-s0/checkpoints/Tuned-Team-Mixed-s0.pt,766c2f61d008722031dbaa385b067f2d950b68d0f4fa7fdec1f142a9a40d5342
+D,1,Tuned-Team-Mixed-s1,models/tuned/Tuned-Team-Mixed-s1/checkpoints/Tuned-Team-Mixed-s1.pt,91ba1b74f9befc56395eb600b877ef6cd7449f0b74cb058f5e6c9030a8ffa595
+D,2,Tuned-Team-Mixed-s2,models/tuned/Tuned-Team-Mixed-s2/checkpoints/Tuned-Team-Mixed-s2.pt,f2eb3e6faa17a65404266331b46dbee9ee594ee854cc1c173271cb1f5ff0bb85

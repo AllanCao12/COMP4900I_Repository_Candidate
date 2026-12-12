@@ -1,0 +1,23 @@
+{
+  "question": "Do the real-versus-native-derived D contrasts in completion and floor contact persist after a moderate payload-mass shift within the same simulator?",
+  "status_at_design": "Original mass-5 results were available. The heavy arm, checkpoint matrix, case-index rule and endpoints below were fixed before any rollout at mass 6.25. This is a fixed-policy physical sensitivity test on reused archived layouts.",
+  "method": "D",
+  "inputs": ["real", "native_derived"],
+  "training_seeds": [0, 1, 2, 3, 4, 5, 6],
+  "training_frames": 4096000,
+  "payload_mass": {"reference": 5.0, "heavy": 6.25},
+  "case_selection": "Use exactly indices 0-19 of the archived second panel for all seven fitted pairs, selected by index independently of rollout outcomes. They are the same 20 layouts and freeze streams for both inputs and payload masses; do not replace any case.",
+  "scene_base": 3093671,
+  "freeze_base": 3567201,
+  "cases_per_fit": 20,
+  "reference_replay_cases_per_fit": 2,
+  "freeze_start_probability": 0.2,
+  "freeze_steps": 5,
+  "test_deadline": 450,
+  "worker_execution": "Deterministic saved actor, CPU one Torch thread per worker, same rewards, observations and action override. Only the VMAS package_mass construction argument changes at evaluation. Package inertia consequently changes; beam, agents, goal and floor properties remain fixed. No additional training or checkpoint selection.",
+  "paired_primary_outcomes": ["Success within 450 steps", "Beam or ball floor contact by step 450"],
+  "analysis": "Within every mass and seed, compute paired real-input minus native-derived outcome differences across the 20 matched episodes. Give training-seed means equal weight. Compare the input contrasts across masses and preserve seed-level values. Report all 3x3 matched terminal-outcome transitions across input designs at each mass and across masses within each input. A floor-contact proportion is a 450-step competing-outcome probability rather than conditional propensity or independent safety certification.",
+  "secondary_outcomes": ["Timeout by 450 steps", "Undiscounted native return", "Observed episode frozen-step fraction"],
+  "validation": "Audit all checkpoint and reference-file hashes. Verify actual package mass and sphere inertia, unchanged other entity masses/inertias, and bit-exact shared initial positions and velocities, native and actor observations and initial freeze flags for every paired initialization. Reproduce archived reference outcome, termination step, frozen step count, returns and full freeze-event log in the first two cases of every fitted policy. Match heavy vs archived reference event times and selected agent through the shorter episode and reconcile frozen-step totals to the raw event schedule. Validate whole paired matrix and no rerolls. The force trajectories are expected to differ once the different mass affects physics.",
+  "return_replay_absolute_tolerance": 0.00002
+}

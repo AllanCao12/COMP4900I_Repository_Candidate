@@ -1,0 +1,36 @@
+{
+  "question": "Do the mixed-training and matched-input contrasts persist when methods share the same seven fitted seeds and matched test cases?",
+  "status_at_design": "The original five-seed results and targeted A/B and D input results for seeds 5 and 6 were already known. C replication, its native-derived controls, D primary suffix and the fresh-panel comparisons were specified before those runs.",
+  "training_seeds": [5, 6],
+  "methods": ["C"],
+  "real_methods": ["C"],
+  "training_frames": 4096000,
+  "training_cpu_threads": 4,
+  "evaluation_cpu_threads": 1,
+  "checkpoint_selection": "Final full-budget checkpoints only. Keep the archived unified training recipe and parameter-matched input transform.",
+  "test_probabilities": [0.0, 0.2],
+  "episodes_per_checkpoint_panel_rate": 50,
+  "panels": {
+    "primary": {"episode_seed_offset": 81743, "freeze_seed_offset": 81743, "cases": 100},
+    "second": {"episode_seed_offset": 93671, "freeze_seed_offset": 67201, "cases": 50}
+  },
+  "new_endpoint_evaluation": {
+    "C": ["primary", "second"],
+    "CN": ["primary_first50", "second"],
+    "D": ["primary_suffix50"]
+  },
+  "fresh_panel": {
+    "name": "fresh",
+    "episode_seed_offset": 51719,
+    "freeze_seed_offset": 96731,
+    "cases": 30,
+    "probabilities": [0.2],
+    "variants": ["A", "B", "C", "D", "CN", "DN"],
+    "seeds": [0, 1, 2, 3, 4, 5, 6],
+    "selection": "Consecutive seed pairs from specified offsets, checked against prior archived layouts. No replacement or exclusions based on outcome."
+  },
+  "primary_endpoint": "450-step success at a 20% trigger probability. Compare B-A, D-C and their training-by-encoder interaction on the full 100-case primary and 50-case second panels, and separately on the fresh panel.",
+  "input_contrasts": "C-CN, D-DN, and the interaction (D-DN) minus (C-CN) using the common primary prefix of 50, all 50 second cases, and the 30 fresh cases. Native-derived controls preserve the C/D actor sizes.",
+  "secondary_endpoints": ["success at 0% where run", "floor outcome", "timeout", "native total return"],
+  "analysis": "Report all seven seeds, the original five and two added seed differences. Bootstrap paired seeds and cases jointly, separately by panel. Show individual seed directions, with exploratory uncertainty and no selection by estimates."
+}

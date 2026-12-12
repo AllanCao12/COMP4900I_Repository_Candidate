@@ -1,0 +1,2 @@
+method,training_seed,probability,episodes,mean_return,success_rate,failure_rate,timeout_rate,mean_frozen_fraction,weighted_frozen_fraction,completion_steps,mean_abs_beam_tilt,mean_spacing_imbalance,mean_support_package_offset,mean_recovery_steps,recovery_events,recovery_recovered,recovery_new_freeze,recovery_failure,recovery_episode_end
+C,4,0.01,100,136.07241981506348,0.68,0.04,0.28,0.04440510544925928,0.045363725904038275,330.6470588235294,0.22948744028871562,0.009350138076837652,0.08650949205058152,6.166089965397924,325,289,21,0,15

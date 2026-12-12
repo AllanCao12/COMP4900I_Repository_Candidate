@@ -1,0 +1,188 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 30,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3051719,
+      "freeze_seed": 3596731
+    },
+    {
+      "episode_seed": 3051720,
+      "freeze_seed": 3596732
+    },
+    {
+      "episode_seed": 3051721,
+      "freeze_seed": 3596733
+    },
+    {
+      "episode_seed": 3051722,
+      "freeze_seed": 3596734
+    },
+    {
+      "episode_seed": 3051723,
+      "freeze_seed": 3596735
+    },
+    {
+      "episode_seed": 3051724,
+      "freeze_seed": 3596736
+    },
+    {
+      "episode_seed": 3051725,
+      "freeze_seed": 3596737
+    },
+    {
+      "episode_seed": 3051726,
+      "freeze_seed": 3596738
+    },
+    {
+      "episode_seed": 3051727,
+      "freeze_seed": 3596739
+    },
+    {
+      "episode_seed": 3051728,
+      "freeze_seed": 3596740
+    },
+    {
+      "episode_seed": 3051729,
+      "freeze_seed": 3596741
+    },
+    {
+      "episode_seed": 3051730,
+      "freeze_seed": 3596742
+    },
+    {
+      "episode_seed": 3051731,
+      "freeze_seed": 3596743
+    },
+    {
+      "episode_seed": 3051732,
+      "freeze_seed": 3596744
+    },
+    {
+      "episode_seed": 3051733,
+      "freeze_seed": 3596745
+    },
+    {
+      "episode_seed": 3051734,
+      "freeze_seed": 3596746
+    },
+    {
+      "episode_seed": 3051735,
+      "freeze_seed": 3596747
+    },
+    {
+      "episode_seed": 3051736,
+      "freeze_seed": 3596748
+    },
+    {
+      "episode_seed": 3051737,
+      "freeze_seed": 3596749
+    },
+    {
+      "episode_seed": 3051738,
+      "freeze_seed": 3596750
+    },
+    {
+      "episode_seed": 3051739,
+      "freeze_seed": 3596751
+    },
+    {
+      "episode_seed": 3051740,
+      "freeze_seed": 3596752
+    },
+    {
+      "episode_seed": 3051741,
+      "freeze_seed": 3596753
+    },
+    {
+      "episode_seed": 3051742,
+      "freeze_seed": 3596754
+    },
+    {
+      "episode_seed": 3051743,
+      "freeze_seed": 3596755
+    },
+    {
+      "episode_seed": 3051744,
+      "freeze_seed": 3596756
+    },
+    {
+      "episode_seed": 3051745,
+      "freeze_seed": 3596757
+    },
+    {
+      "episode_seed": 3051746,
+      "freeze_seed": 3596758
+    },
+    {
+      "episode_seed": 3051747,
+      "freeze_seed": 3596759
+    },
+    {
+      "episode_seed": 3051748,
+      "freeze_seed": 3596760
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\COMP4900_Factorial_Followup\\COMP4900_Paper_Complete_Archive\\experiment_supplement\\capacity_control\\models\\C0\\checkpoints\\checkpoint_4096000.pt",
+      "training_seed": 0,
+      "method": "C",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "C",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 30
+}

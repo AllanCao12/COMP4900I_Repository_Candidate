@@ -1,0 +1,622 @@
+analysis,panel,probability,contrast,training_seed,cases,difference_pp,sign
+unified,primary,0.0,B-A,0,100,-38.0,negative
+unified,primary,0.0,B-A,1,100,-16.0,negative
+unified,primary,0.0,B-A,2,100,-26.0,negative
+unified,primary,0.0,B-A,3,100,-24.0,negative
+unified,primary,0.0,B-A,4,100,-38.0,negative
+unified,primary,0.0,D-C,0,100,-6.0,negative
+unified,primary,0.0,D-C,1,100,-14.0,negative
+unified,primary,0.0,D-C,2,100,-25.0,negative
+unified,primary,0.0,D-C,3,100,-28.0,negative
+unified,primary,0.0,D-C,4,100,-34.0,negative
+unified,primary,0.0,C-A,0,100,-27.0,negative
+unified,primary,0.0,C-A,1,100,-5.0,negative
+unified,primary,0.0,C-A,2,100,-20.0,negative
+unified,primary,0.0,C-A,3,100,-9.0,negative
+unified,primary,0.0,C-A,4,100,-6.0,negative
+unified,primary,0.0,D-B,0,100,5.0,positive
+unified,primary,0.0,D-B,1,100,-3.0,negative
+unified,primary,0.0,D-B,2,100,-19.0,negative
+unified,primary,0.0,D-B,3,100,-13.0,negative
+unified,primary,0.0,D-B,4,100,-2.0,negative
+unified,primary,0.0,(D-C)-(B-A),0,100,32.0,positive
+unified,primary,0.0,(D-C)-(B-A),1,100,2.0,positive
+unified,primary,0.0,(D-C)-(B-A),2,100,1.0,positive
+unified,primary,0.0,(D-C)-(B-A),3,100,-4.0,negative
+unified,primary,0.0,(D-C)-(B-A),4,100,4.0,positive
+unified,primary,0.05,B-A,0,100,-28.0,negative
+unified,primary,0.05,B-A,1,100,-10.0,negative
+unified,primary,0.05,B-A,2,100,-6.0,negative
+unified,primary,0.05,B-A,3,100,-8.0,negative
+unified,primary,0.05,B-A,4,100,-31.0,negative
+unified,primary,0.05,D-C,0,100,-5.0,negative
+unified,primary,0.05,D-C,1,100,-8.0,negative
+unified,primary,0.05,D-C,2,100,-14.0,negative
+unified,primary,0.05,D-C,3,100,-28.0,negative
+unified,primary,0.05,D-C,4,100,-23.0,negative
+unified,primary,0.05,C-A,0,100,-18.0,negative
+unified,primary,0.05,C-A,1,100,-3.0,negative
+unified,primary,0.05,C-A,2,100,-9.0,negative
+unified,primary,0.05,C-A,3,100,3.0,positive
+unified,primary,0.05,C-A,4,100,-4.0,negative
+unified,primary,0.05,D-B,0,100,5.0,positive
+unified,primary,0.05,D-B,1,100,-1.0,negative
+unified,primary,0.05,D-B,2,100,-17.0,negative
+unified,primary,0.05,D-B,3,100,-17.0,negative
+unified,primary,0.05,D-B,4,100,4.0,positive
+unified,primary,0.05,(D-C)-(B-A),0,100,23.0,positive
+unified,primary,0.05,(D-C)-(B-A),1,100,2.0,positive
+unified,primary,0.05,(D-C)-(B-A),2,100,-8.0,negative
+unified,primary,0.05,(D-C)-(B-A),3,100,-20.0,negative
+unified,primary,0.05,(D-C)-(B-A),4,100,8.0,positive
+unified,primary,0.1,B-A,0,100,-12.0,negative
+unified,primary,0.1,B-A,1,100,1.0,positive
+unified,primary,0.1,B-A,2,100,3.0,positive
+unified,primary,0.1,B-A,3,100,5.0,positive
+unified,primary,0.1,B-A,4,100,-9.0,negative
+unified,primary,0.1,D-C,0,100,11.0,positive
+unified,primary,0.1,D-C,1,100,-1.0,negative
+unified,primary,0.1,D-C,2,100,-12.0,negative
+unified,primary,0.1,D-C,3,100,-17.0,negative
+unified,primary,0.1,D-C,4,100,-12.0,negative
+unified,primary,0.1,C-A,0,100,-21.0,negative
+unified,primary,0.1,C-A,1,100,-3.0,negative
+unified,primary,0.1,C-A,2,100,-4.0,negative
+unified,primary,0.1,C-A,3,100,4.0,positive
+unified,primary,0.1,C-A,4,100,10.0,positive
+unified,primary,0.1,D-B,0,100,2.0,positive
+unified,primary,0.1,D-B,1,100,-5.0,negative
+unified,primary,0.1,D-B,2,100,-19.0,negative
+unified,primary,0.1,D-B,3,100,-18.0,negative
+unified,primary,0.1,D-B,4,100,7.0,positive
+unified,primary,0.1,(D-C)-(B-A),0,100,23.0,positive
+unified,primary,0.1,(D-C)-(B-A),1,100,-2.0,negative
+unified,primary,0.1,(D-C)-(B-A),2,100,-15.0,negative
+unified,primary,0.1,(D-C)-(B-A),3,100,-22.0,negative
+unified,primary,0.1,(D-C)-(B-A),4,100,-3.0,negative
+unified,primary,0.2,B-A,0,100,0.0,tie
+unified,primary,0.2,B-A,1,100,6.0,positive
+unified,primary,0.2,B-A,2,100,11.0,positive
+unified,primary,0.2,B-A,3,100,10.0,positive
+unified,primary,0.2,B-A,4,100,2.0,positive
+unified,primary,0.2,D-C,0,100,15.0,positive
+unified,primary,0.2,D-C,1,100,10.0,positive
+unified,primary,0.2,D-C,2,100,-6.0,negative
+unified,primary,0.2,D-C,3,100,-6.0,negative
+unified,primary,0.2,D-C,4,100,-4.0,negative
+unified,primary,0.2,C-A,0,100,-16.0,negative
+unified,primary,0.2,C-A,1,100,-10.0,negative
+unified,primary,0.2,C-A,2,100,7.0,positive
+unified,primary,0.2,C-A,3,100,4.0,positive
+unified,primary,0.2,C-A,4,100,9.0,positive
+unified,primary,0.2,D-B,0,100,-1.0,negative
+unified,primary,0.2,D-B,1,100,-6.0,negative
+unified,primary,0.2,D-B,2,100,-10.0,negative
+unified,primary,0.2,D-B,3,100,-12.0,negative
+unified,primary,0.2,D-B,4,100,3.0,positive
+unified,primary,0.2,(D-C)-(B-A),0,100,15.0,positive
+unified,primary,0.2,(D-C)-(B-A),1,100,4.0,positive
+unified,primary,0.2,(D-C)-(B-A),2,100,-17.0,negative
+unified,primary,0.2,(D-C)-(B-A),3,100,-16.0,negative
+unified,primary,0.2,(D-C)-(B-A),4,100,-6.0,negative
+unified,primary,0.01,B-A,0,100,-39.0,negative
+unified,primary,0.01,B-A,1,100,-17.0,negative
+unified,primary,0.01,B-A,2,100,-24.0,negative
+unified,primary,0.01,B-A,3,100,-23.0,negative
+unified,primary,0.01,B-A,4,100,-40.0,negative
+unified,primary,0.01,D-C,0,100,-5.0,negative
+unified,primary,0.01,D-C,1,100,-14.0,negative
+unified,primary,0.01,D-C,2,100,-22.0,negative
+unified,primary,0.01,D-C,3,100,-28.0,negative
+unified,primary,0.01,D-C,4,100,-36.0,negative
+unified,primary,0.01,C-A,0,100,-26.0,negative
+unified,primary,0.01,C-A,1,100,-3.0,negative
+unified,primary,0.01,C-A,2,100,-18.0,negative
+unified,primary,0.01,C-A,3,100,-6.0,negative
+unified,primary,0.01,C-A,4,100,-8.0,negative
+unified,primary,0.01,D-B,0,100,8.0,positive
+unified,primary,0.01,D-B,1,100,0.0,tie
+unified,primary,0.01,D-B,2,100,-16.0,negative
+unified,primary,0.01,D-B,3,100,-11.0,negative
+unified,primary,0.01,D-B,4,100,-4.0,negative
+unified,primary,0.01,(D-C)-(B-A),0,100,34.0,positive
+unified,primary,0.01,(D-C)-(B-A),1,100,3.0,positive
+unified,primary,0.01,(D-C)-(B-A),2,100,2.0,positive
+unified,primary,0.01,(D-C)-(B-A),3,100,-5.0,negative
+unified,primary,0.01,(D-C)-(B-A),4,100,4.0,positive
+unified,second,0.0,B-A,0,50,-28.0,negative
+unified,second,0.0,B-A,1,50,-12.0,negative
+unified,second,0.0,B-A,2,50,-40.0,negative
+unified,second,0.0,B-A,3,50,-6.0,negative
+unified,second,0.0,B-A,4,50,-34.0,negative
+unified,second,0.0,D-C,0,50,-16.0,negative
+unified,second,0.0,D-C,1,50,-20.0,negative
+unified,second,0.0,D-C,2,50,-24.0,negative
+unified,second,0.0,D-C,3,50,-36.0,negative
+unified,second,0.0,D-C,4,50,-36.0,negative
+unified,second,0.0,C-A,0,50,-18.0,negative
+unified,second,0.0,C-A,1,50,4.0,positive
+unified,second,0.0,C-A,2,50,-14.0,negative
+unified,second,0.0,C-A,3,50,12.0,positive
+unified,second,0.0,C-A,4,50,-6.0,negative
+unified,second,0.0,D-B,0,50,-6.0,negative
+unified,second,0.0,D-B,1,50,-4.0,negative
+unified,second,0.0,D-B,2,50,2.0,positive
+unified,second,0.0,D-B,3,50,-18.0,negative
+unified,second,0.0,D-B,4,50,-8.0,negative
+unified,second,0.0,(D-C)-(B-A),0,50,12.0,positive
+unified,second,0.0,(D-C)-(B-A),1,50,-8.0,negative
+unified,second,0.0,(D-C)-(B-A),2,50,16.0,positive
+unified,second,0.0,(D-C)-(B-A),3,50,-30.0,negative
+unified,second,0.0,(D-C)-(B-A),4,50,-2.0,negative
+unified,second,0.2,B-A,0,50,2.0,positive
+unified,second,0.2,B-A,1,50,8.0,positive
+unified,second,0.2,B-A,2,50,12.0,positive
+unified,second,0.2,B-A,3,50,16.0,positive
+unified,second,0.2,B-A,4,50,0.0,tie
+unified,second,0.2,D-C,0,50,4.0,positive
+unified,second,0.2,D-C,1,50,22.0,positive
+unified,second,0.2,D-C,2,50,6.0,positive
+unified,second,0.2,D-C,3,50,8.0,positive
+unified,second,0.2,D-C,4,50,12.0,positive
+unified,second,0.2,C-A,0,50,-2.0,negative
+unified,second,0.2,C-A,1,50,-16.0,negative
+unified,second,0.2,C-A,2,50,-2.0,negative
+unified,second,0.2,C-A,3,50,6.0,positive
+unified,second,0.2,C-A,4,50,-2.0,negative
+unified,second,0.2,D-B,0,50,0.0,tie
+unified,second,0.2,D-B,1,50,-2.0,negative
+unified,second,0.2,D-B,2,50,-8.0,negative
+unified,second,0.2,D-B,3,50,-2.0,negative
+unified,second,0.2,D-B,4,50,10.0,positive
+unified,second,0.2,(D-C)-(B-A),0,50,2.0,positive
+unified,second,0.2,(D-C)-(B-A),1,50,14.0,positive
+unified,second,0.2,(D-C)-(B-A),2,50,-6.0,negative
+unified,second,0.2,(D-C)-(B-A),3,50,-8.0,negative
+unified,second,0.2,(D-C)-(B-A),4,50,12.0,positive
+duration,fresh,reference_5,B-A,0,50,0.0,tie
+duration,fresh,reference_5,B-A,1,50,8.0,positive
+duration,fresh,reference_5,B-A,2,50,14.0,positive
+duration,fresh,reference_5,B-A,3,50,2.0,positive
+duration,fresh,reference_5,B-A,4,50,2.0,positive
+duration,fresh,reference_5,D-C,0,50,16.0,positive
+duration,fresh,reference_5,D-C,1,50,-12.0,negative
+duration,fresh,reference_5,D-C,2,50,-6.0,negative
+duration,fresh,reference_5,D-C,3,50,-4.0,negative
+duration,fresh,reference_5,D-C,4,50,-20.0,negative
+duration,fresh,shifted_10,B-A,0,50,0.0,tie
+duration,fresh,shifted_10,B-A,1,50,6.0,positive
+duration,fresh,shifted_10,B-A,2,50,14.0,positive
+duration,fresh,shifted_10,B-A,3,50,4.0,positive
+duration,fresh,shifted_10,B-A,4,50,-4.0,negative
+duration,fresh,shifted_10,D-C,0,50,10.0,positive
+duration,fresh,shifted_10,D-C,1,50,-6.0,negative
+duration,fresh,shifted_10,D-C,2,50,-10.0,negative
+duration,fresh,shifted_10,D-C,3,50,-4.0,negative
+duration,fresh,shifted_10,D-C,4,50,-22.0,negative
+duration,fresh,shift-reference,B-A,0,50,0.0,tie
+duration,fresh,shift-reference,B-A,1,50,-2.0,negative
+duration,fresh,shift-reference,B-A,2,50,0.0,tie
+duration,fresh,shift-reference,B-A,3,50,2.0,positive
+duration,fresh,shift-reference,B-A,4,50,-6.0,negative
+duration,fresh,shift-reference,D-C,0,50,-6.0,negative
+duration,fresh,shift-reference,D-C,1,50,6.0,positive
+duration,fresh,shift-reference,D-C,2,50,-4.0,negative
+duration,fresh,shift-reference,D-C,3,50,0.0,tie
+duration,fresh,shift-reference,D-C,4,50,-2.0,negative
+unified,pooled_three_panels,0.2,B-A,0,200,0.5,positive
+unified,pooled_three_panels,0.2,B-A,1,200,7.0,positive
+unified,pooled_three_panels,0.2,B-A,2,200,12.0,positive
+unified,pooled_three_panels,0.2,B-A,3,200,9.5,positive
+unified,pooled_three_panels,0.2,B-A,4,200,1.5,positive
+unified,pooled_three_panels,0.2,D-C,0,200,12.5,positive
+unified,pooled_three_panels,0.2,D-C,1,200,7.5,positive
+unified,pooled_three_panels,0.2,D-C,2,200,-3.0,negative
+unified,pooled_three_panels,0.2,D-C,3,200,-2.0,negative
+unified,pooled_three_panels,0.2,D-C,4,200,-4.0,negative
+targeted_unified,primary,0.0,B-A,0,100,-38.0,negative
+targeted_unified,primary,0.0,B-A,1,100,-16.0,negative
+targeted_unified,primary,0.0,B-A,2,100,-26.0,negative
+targeted_unified,primary,0.0,B-A,3,100,-24.0,negative
+targeted_unified,primary,0.0,B-A,4,100,-38.0,negative
+targeted_unified,primary,0.0,B-A,5,100,-8.0,negative
+targeted_unified,primary,0.0,B-A,6,100,-15.0,negative
+targeted_unified,primary,0.2,B-A,0,100,0.0,tie
+targeted_unified,primary,0.2,B-A,1,100,6.0,positive
+targeted_unified,primary,0.2,B-A,2,100,11.0,positive
+targeted_unified,primary,0.2,B-A,3,100,10.0,positive
+targeted_unified,primary,0.2,B-A,4,100,2.0,positive
+targeted_unified,primary,0.2,B-A,5,100,15.0,positive
+targeted_unified,primary,0.2,B-A,6,100,4.0,positive
+targeted_unified,primary,20%-0%,B-A change,0,100,38.0,positive
+targeted_unified,primary,20%-0%,B-A change,1,100,22.0,positive
+targeted_unified,primary,20%-0%,B-A change,2,100,37.0,positive
+targeted_unified,primary,20%-0%,B-A change,3,100,34.0,positive
+targeted_unified,primary,20%-0%,B-A change,4,100,40.0,positive
+targeted_unified,primary,20%-0%,B-A change,5,100,23.0,positive
+targeted_unified,primary,20%-0%,B-A change,6,100,19.0,positive
+targeted_unified,second,0.0,B-A,0,50,-28.0,negative
+targeted_unified,second,0.0,B-A,1,50,-12.0,negative
+targeted_unified,second,0.0,B-A,2,50,-40.0,negative
+targeted_unified,second,0.0,B-A,3,50,-6.0,negative
+targeted_unified,second,0.0,B-A,4,50,-34.0,negative
+targeted_unified,second,0.0,B-A,5,50,-4.0,negative
+targeted_unified,second,0.0,B-A,6,50,-20.0,negative
+targeted_unified,second,0.2,B-A,0,50,2.0,positive
+targeted_unified,second,0.2,B-A,1,50,8.0,positive
+targeted_unified,second,0.2,B-A,2,50,12.0,positive
+targeted_unified,second,0.2,B-A,3,50,16.0,positive
+targeted_unified,second,0.2,B-A,4,50,0.0,tie
+targeted_unified,second,0.2,B-A,5,50,16.0,positive
+targeted_unified,second,0.2,B-A,6,50,8.0,positive
+targeted_unified,second,20%-0%,B-A change,0,50,30.0,positive
+targeted_unified,second,20%-0%,B-A change,1,50,20.0,positive
+targeted_unified,second,20%-0%,B-A change,2,50,52.0,positive
+targeted_unified,second,20%-0%,B-A change,3,50,22.0,positive
+targeted_unified,second,20%-0%,B-A change,4,50,34.0,positive
+targeted_unified,second,20%-0%,B-A change,5,50,20.0,positive
+targeted_unified,second,20%-0%,B-A change,6,50,28.0,positive
+capacity,primary_first50,0.0,C real-native,0,50,-2.0,negative
+capacity,primary_first50,0.0,C real-native,1,50,12.0,positive
+capacity,primary_first50,0.0,C real-native,2,50,0.0,tie
+capacity,primary_first50,0.0,C real-native,3,50,-16.0,negative
+capacity,primary_first50,0.0,C real-native,4,50,6.0,positive
+capacity,primary_first50,0.0,D real-native,0,50,0.0,tie
+capacity,primary_first50,0.0,D real-native,1,50,12.0,positive
+capacity,primary_first50,0.0,D real-native,2,50,12.0,positive
+capacity,primary_first50,0.0,D real-native,3,50,14.0,positive
+capacity,primary_first50,0.0,D real-native,4,50,-8.0,negative
+capacity,primary_first50,0.0,D-C input interaction,0,50,2.0,positive
+capacity,primary_first50,0.0,D-C input interaction,1,50,0.0,tie
+capacity,primary_first50,0.0,D-C input interaction,2,50,12.0,positive
+capacity,primary_first50,0.0,D-C input interaction,3,50,30.0,positive
+capacity,primary_first50,0.0,D-C input interaction,4,50,-14.0,negative
+capacity,primary_first50,0.2,C real-native,0,50,-16.0,negative
+capacity,primary_first50,0.2,C real-native,1,50,-12.0,negative
+capacity,primary_first50,0.2,C real-native,2,50,6.0,positive
+capacity,primary_first50,0.2,C real-native,3,50,-4.0,negative
+capacity,primary_first50,0.2,C real-native,4,50,12.0,positive
+capacity,primary_first50,0.2,D real-native,0,50,4.0,positive
+capacity,primary_first50,0.2,D real-native,1,50,16.0,positive
+capacity,primary_first50,0.2,D real-native,2,50,8.0,positive
+capacity,primary_first50,0.2,D real-native,3,50,0.0,tie
+capacity,primary_first50,0.2,D real-native,4,50,6.0,positive
+capacity,primary_first50,0.2,D-C input interaction,0,50,20.0,positive
+capacity,primary_first50,0.2,D-C input interaction,1,50,28.0,positive
+capacity,primary_first50,0.2,D-C input interaction,2,50,2.0,positive
+capacity,primary_first50,0.2,D-C input interaction,3,50,4.0,positive
+capacity,primary_first50,0.2,D-C input interaction,4,50,-6.0,negative
+capacity,primary_first50,20%-0%,C real-native change,0,50,-14.0,negative
+capacity,primary_first50,20%-0%,C real-native change,1,50,-24.0,negative
+capacity,primary_first50,20%-0%,C real-native change,2,50,6.0,positive
+capacity,primary_first50,20%-0%,C real-native change,3,50,12.0,positive
+capacity,primary_first50,20%-0%,C real-native change,4,50,6.0,positive
+capacity,primary_first50,20%-0%,D real-native change,0,50,4.0,positive
+capacity,primary_first50,20%-0%,D real-native change,1,50,4.0,positive
+capacity,primary_first50,20%-0%,D real-native change,2,50,-4.0,negative
+capacity,primary_first50,20%-0%,D real-native change,3,50,-14.0,negative
+capacity,primary_first50,20%-0%,D real-native change,4,50,14.0,positive
+capacity,second,0.0,C real-native,0,50,4.0,positive
+capacity,second,0.0,C real-native,1,50,14.0,positive
+capacity,second,0.0,C real-native,2,50,-16.0,negative
+capacity,second,0.0,C real-native,3,50,-12.0,negative
+capacity,second,0.0,C real-native,4,50,0.0,tie
+capacity,second,0.0,D real-native,0,50,2.0,positive
+capacity,second,0.0,D real-native,1,50,6.0,positive
+capacity,second,0.0,D real-native,2,50,26.0,positive
+capacity,second,0.0,D real-native,3,50,8.0,positive
+capacity,second,0.0,D real-native,4,50,-8.0,negative
+capacity,second,0.0,D-C input interaction,0,50,-2.0,negative
+capacity,second,0.0,D-C input interaction,1,50,-8.0,negative
+capacity,second,0.0,D-C input interaction,2,50,42.0,positive
+capacity,second,0.0,D-C input interaction,3,50,20.0,positive
+capacity,second,0.0,D-C input interaction,4,50,-8.0,negative
+capacity,second,0.2,C real-native,0,50,2.0,positive
+capacity,second,0.2,C real-native,1,50,-18.0,negative
+capacity,second,0.2,C real-native,2,50,-4.0,negative
+capacity,second,0.2,C real-native,3,50,-12.0,negative
+capacity,second,0.2,C real-native,4,50,16.0,positive
+capacity,second,0.2,D real-native,0,50,4.0,positive
+capacity,second,0.2,D real-native,1,50,10.0,positive
+capacity,second,0.2,D real-native,2,50,4.0,positive
+capacity,second,0.2,D real-native,3,50,0.0,tie
+capacity,second,0.2,D real-native,4,50,6.0,positive
+capacity,second,0.2,D-C input interaction,0,50,2.0,positive
+capacity,second,0.2,D-C input interaction,1,50,28.0,positive
+capacity,second,0.2,D-C input interaction,2,50,8.0,positive
+capacity,second,0.2,D-C input interaction,3,50,12.0,positive
+capacity,second,0.2,D-C input interaction,4,50,-10.0,negative
+capacity,second,20%-0%,C real-native change,0,50,-2.0,negative
+capacity,second,20%-0%,C real-native change,1,50,-32.0,negative
+capacity,second,20%-0%,C real-native change,2,50,12.0,positive
+capacity,second,20%-0%,C real-native change,3,50,0.0,tie
+capacity,second,20%-0%,C real-native change,4,50,16.0,positive
+capacity,second,20%-0%,D real-native change,0,50,2.0,positive
+capacity,second,20%-0%,D real-native change,1,50,4.0,positive
+capacity,second,20%-0%,D real-native change,2,50,-22.0,negative
+capacity,second,20%-0%,D real-native change,3,50,-8.0,negative
+capacity,second,20%-0%,D real-native change,4,50,14.0,positive
+capacity,pooled_two_panels,0.2,C real-native,0,100,-7.0,negative
+capacity,pooled_two_panels,0.2,C real-native,1,100,-15.0,negative
+capacity,pooled_two_panels,0.2,C real-native,2,100,1.0,positive
+capacity,pooled_two_panels,0.2,C real-native,3,100,-8.0,negative
+capacity,pooled_two_panels,0.2,C real-native,4,100,14.0,positive
+capacity,pooled_two_panels,0.2,D real-native,0,100,4.0,positive
+capacity,pooled_two_panels,0.2,D real-native,1,100,13.0,positive
+capacity,pooled_two_panels,0.2,D real-native,2,100,6.0,positive
+capacity,pooled_two_panels,0.2,D real-native,3,100,0.0,tie
+capacity,pooled_two_panels,0.2,D real-native,4,100,6.0,positive
+capacity,pooled_two_panels,0.2,D-C input interaction,0,100,11.0,positive
+capacity,pooled_two_panels,0.2,D-C input interaction,1,100,28.0,positive
+capacity,pooled_two_panels,0.2,D-C input interaction,2,100,5.0,positive
+capacity,pooled_two_panels,0.2,D-C input interaction,3,100,8.0,positive
+capacity,pooled_two_panels,0.2,D-C input interaction,4,100,-8.0,negative
+targeted_capacity,primary_first50,0.0,D real-native,0,50,0.0,tie
+targeted_capacity,primary_first50,0.0,D real-native,1,50,12.0,positive
+targeted_capacity,primary_first50,0.0,D real-native,2,50,12.0,positive
+targeted_capacity,primary_first50,0.0,D real-native,3,50,14.0,positive
+targeted_capacity,primary_first50,0.0,D real-native,4,50,-8.0,negative
+targeted_capacity,primary_first50,0.0,D real-native,5,50,-22.0,negative
+targeted_capacity,primary_first50,0.0,D real-native,6,50,2.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,0,50,4.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,1,50,16.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,2,50,8.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,3,50,0.0,tie
+targeted_capacity,primary_first50,0.2,D real-native,4,50,6.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,5,50,14.0,positive
+targeted_capacity,primary_first50,0.2,D real-native,6,50,-2.0,negative
+targeted_capacity,primary_first50,20%-0%,D real-native change,0,50,4.0,positive
+targeted_capacity,primary_first50,20%-0%,D real-native change,1,50,4.0,positive
+targeted_capacity,primary_first50,20%-0%,D real-native change,2,50,-4.0,negative
+targeted_capacity,primary_first50,20%-0%,D real-native change,3,50,-14.0,negative
+targeted_capacity,primary_first50,20%-0%,D real-native change,4,50,14.0,positive
+targeted_capacity,primary_first50,20%-0%,D real-native change,5,50,36.0,positive
+targeted_capacity,primary_first50,20%-0%,D real-native change,6,50,-4.0,negative
+targeted_capacity,second,0.0,D real-native,0,50,2.0,positive
+targeted_capacity,second,0.0,D real-native,1,50,6.0,positive
+targeted_capacity,second,0.0,D real-native,2,50,26.0,positive
+targeted_capacity,second,0.0,D real-native,3,50,8.0,positive
+targeted_capacity,second,0.0,D real-native,4,50,-8.0,negative
+targeted_capacity,second,0.0,D real-native,5,50,-20.0,negative
+targeted_capacity,second,0.0,D real-native,6,50,-8.0,negative
+targeted_capacity,second,0.2,D real-native,0,50,4.0,positive
+targeted_capacity,second,0.2,D real-native,1,50,10.0,positive
+targeted_capacity,second,0.2,D real-native,2,50,4.0,positive
+targeted_capacity,second,0.2,D real-native,3,50,0.0,tie
+targeted_capacity,second,0.2,D real-native,4,50,6.0,positive
+targeted_capacity,second,0.2,D real-native,5,50,22.0,positive
+targeted_capacity,second,0.2,D real-native,6,50,-2.0,negative
+targeted_capacity,second,20%-0%,D real-native change,0,50,2.0,positive
+targeted_capacity,second,20%-0%,D real-native change,1,50,4.0,positive
+targeted_capacity,second,20%-0%,D real-native change,2,50,-22.0,negative
+targeted_capacity,second,20%-0%,D real-native change,3,50,-8.0,negative
+targeted_capacity,second,20%-0%,D real-native change,4,50,14.0,positive
+targeted_capacity,second,20%-0%,D real-native change,5,50,42.0,positive
+targeted_capacity,second,20%-0%,D real-native change,6,50,6.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,0,100,4.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,1,100,13.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,2,100,6.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,3,100,0.0,tie
+targeted_capacity,pooled_two_panels,0.2,D real-native,4,100,6.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,5,100,18.0,positive
+targeted_capacity,pooled_two_panels,0.2,D real-native,6,100,-2.0,negative
+crossed_sources,PP,0.2,B-A,0,50,-6.0,negative
+crossed_sources,PP,0.2,B-A,1,50,8.0,positive
+crossed_sources,PP,0.2,B-A,2,50,12.0,positive
+crossed_sources,PP,0.2,B-A,3,50,8.0,positive
+crossed_sources,PP,0.2,B-A,4,50,4.0,positive
+crossed_sources,PS,0.2,B-A,0,50,-6.0,negative
+crossed_sources,PS,0.2,B-A,1,50,2.0,positive
+crossed_sources,PS,0.2,B-A,2,50,14.0,positive
+crossed_sources,PS,0.2,B-A,3,50,4.0,positive
+crossed_sources,PS,0.2,B-A,4,50,8.0,positive
+crossed_sources,SP,0.2,B-A,0,50,8.0,positive
+crossed_sources,SP,0.2,B-A,1,50,8.0,positive
+crossed_sources,SP,0.2,B-A,2,50,6.0,positive
+crossed_sources,SP,0.2,B-A,3,50,18.0,positive
+crossed_sources,SP,0.2,B-A,4,50,6.0,positive
+crossed_sources,SS,0.2,B-A,0,50,2.0,positive
+crossed_sources,SS,0.2,B-A,1,50,8.0,positive
+crossed_sources,SS,0.2,B-A,2,50,12.0,positive
+crossed_sources,SS,0.2,B-A,3,50,16.0,positive
+crossed_sources,SS,0.2,B-A,4,50,0.0,tie
+crossed_sources,scene source shift,0.2,B-A,0,50,11.0,positive
+crossed_sources,scene source shift,0.2,B-A,1,50,3.0,positive
+crossed_sources,scene source shift,0.2,B-A,2,50,-4.0,negative
+crossed_sources,scene source shift,0.2,B-A,3,50,11.0,positive
+crossed_sources,scene source shift,0.2,B-A,4,50,-3.0,negative
+crossed_sources,freeze source shift,0.2,B-A,0,50,-3.0,negative
+crossed_sources,freeze source shift,0.2,B-A,1,50,-3.0,negative
+crossed_sources,freeze source shift,0.2,B-A,2,50,4.0,positive
+crossed_sources,freeze source shift,0.2,B-A,3,50,-3.0,negative
+crossed_sources,freeze source shift,0.2,B-A,4,50,-1.0,negative
+crossed_sources,scene by freeze source,0.2,B-A,0,50,-6.0,negative
+crossed_sources,scene by freeze source,0.2,B-A,1,50,6.0,positive
+crossed_sources,scene by freeze source,0.2,B-A,2,50,4.0,positive
+crossed_sources,scene by freeze source,0.2,B-A,3,50,2.0,positive
+crossed_sources,scene by freeze source,0.2,B-A,4,50,-10.0,negative
+crossed_sources,PP,0.2,D-C,0,50,18.0,positive
+crossed_sources,PP,0.2,D-C,1,50,14.0,positive
+crossed_sources,PP,0.2,D-C,2,50,-8.0,negative
+crossed_sources,PP,0.2,D-C,3,50,-14.0,negative
+crossed_sources,PP,0.2,D-C,4,50,-4.0,negative
+crossed_sources,PS,0.2,D-C,0,50,14.0,positive
+crossed_sources,PS,0.2,D-C,1,50,12.0,positive
+crossed_sources,PS,0.2,D-C,2,50,-16.0,negative
+crossed_sources,PS,0.2,D-C,3,50,-10.0,negative
+crossed_sources,PS,0.2,D-C,4,50,-8.0,negative
+crossed_sources,SP,0.2,D-C,0,50,10.0,positive
+crossed_sources,SP,0.2,D-C,1,50,8.0,positive
+crossed_sources,SP,0.2,D-C,2,50,0.0,tie
+crossed_sources,SP,0.2,D-C,3,50,2.0,positive
+crossed_sources,SP,0.2,D-C,4,50,14.0,positive
+crossed_sources,SS,0.2,D-C,0,50,4.0,positive
+crossed_sources,SS,0.2,D-C,1,50,22.0,positive
+crossed_sources,SS,0.2,D-C,2,50,6.0,positive
+crossed_sources,SS,0.2,D-C,3,50,8.0,positive
+crossed_sources,SS,0.2,D-C,4,50,12.0,positive
+crossed_sources,scene source shift,0.2,D-C,0,50,-9.0,negative
+crossed_sources,scene source shift,0.2,D-C,1,50,2.0,positive
+crossed_sources,scene source shift,0.2,D-C,2,50,15.0,positive
+crossed_sources,scene source shift,0.2,D-C,3,50,17.0,positive
+crossed_sources,scene source shift,0.2,D-C,4,50,19.0,positive
+crossed_sources,freeze source shift,0.2,D-C,0,50,-5.0,negative
+crossed_sources,freeze source shift,0.2,D-C,1,50,6.0,positive
+crossed_sources,freeze source shift,0.2,D-C,2,50,-1.0,negative
+crossed_sources,freeze source shift,0.2,D-C,3,50,5.0,positive
+crossed_sources,freeze source shift,0.2,D-C,4,50,-3.0,negative
+crossed_sources,scene by freeze source,0.2,D-C,0,50,-2.0,negative
+crossed_sources,scene by freeze source,0.2,D-C,1,50,16.0,positive
+crossed_sources,scene by freeze source,0.2,D-C,2,50,14.0,positive
+crossed_sources,scene by freeze source,0.2,D-C,3,50,2.0,positive
+crossed_sources,scene by freeze source,0.2,D-C,4,50,2.0,positive
+deadline_change,primary,0.2,B-A 450,0,25,-4.0,negative
+deadline_change,primary,0.2,B-A 450,1,25,8.0,positive
+deadline_change,primary,0.2,B-A 450,2,25,12.0,positive
+deadline_change,primary,0.2,B-A 450,3,25,8.0,positive
+deadline_change,primary,0.2,B-A 450,4,25,0.0,tie
+deadline_change,primary,0.2,B-A 500,0,25,8.0,positive
+deadline_change,primary,0.2,B-A 500,1,25,20.0,positive
+deadline_change,primary,0.2,B-A 500,2,25,32.0,positive
+deadline_change,primary,0.2,B-A 500,3,25,12.0,positive
+deadline_change,primary,0.2,B-A 500,4,25,12.0,positive
+deadline_change,primary,0.2,B-A change,0,25,12.0,positive
+deadline_change,primary,0.2,B-A change,1,25,12.0,positive
+deadline_change,primary,0.2,B-A change,2,25,20.0,positive
+deadline_change,primary,0.2,B-A change,3,25,4.0,positive
+deadline_change,primary,0.2,B-A change,4,25,12.0,positive
+deadline_change,primary,0.2,D-C 450,0,25,4.0,positive
+deadline_change,primary,0.2,D-C 450,1,25,8.0,positive
+deadline_change,primary,0.2,D-C 450,2,25,0.0,tie
+deadline_change,primary,0.2,D-C 450,3,25,-8.0,negative
+deadline_change,primary,0.2,D-C 450,4,25,0.0,tie
+deadline_change,primary,0.2,D-C 500,0,25,12.0,positive
+deadline_change,primary,0.2,D-C 500,1,25,16.0,positive
+deadline_change,primary,0.2,D-C 500,2,25,0.0,tie
+deadline_change,primary,0.2,D-C 500,3,25,-20.0,negative
+deadline_change,primary,0.2,D-C 500,4,25,4.0,positive
+deadline_change,primary,0.2,D-C change,0,25,8.0,positive
+deadline_change,primary,0.2,D-C change,1,25,8.0,positive
+deadline_change,primary,0.2,D-C change,2,25,0.0,tie
+deadline_change,primary,0.2,D-C change,3,25,-12.0,negative
+deadline_change,primary,0.2,D-C change,4,25,4.0,positive
+deadline_change,primary,0.2,D-B 450,0,25,-4.0,negative
+deadline_change,primary,0.2,D-B 450,1,25,-12.0,negative
+deadline_change,primary,0.2,D-B 450,2,25,-8.0,negative
+deadline_change,primary,0.2,D-B 450,3,25,0.0,tie
+deadline_change,primary,0.2,D-B 450,4,25,0.0,tie
+deadline_change,primary,0.2,D-B 500,0,25,0.0,tie
+deadline_change,primary,0.2,D-B 500,1,25,-20.0,negative
+deadline_change,primary,0.2,D-B 500,2,25,-24.0,negative
+deadline_change,primary,0.2,D-B 500,3,25,-8.0,negative
+deadline_change,primary,0.2,D-B 500,4,25,-8.0,negative
+deadline_change,primary,0.2,D-B change,0,25,4.0,positive
+deadline_change,primary,0.2,D-B change,1,25,-8.0,negative
+deadline_change,primary,0.2,D-B change,2,25,-16.0,negative
+deadline_change,primary,0.2,D-B change,3,25,-8.0,negative
+deadline_change,primary,0.2,D-B change,4,25,-8.0,negative
+deadline_change,second,0.2,B-A 450,0,25,-8.0,negative
+deadline_change,second,0.2,B-A 450,1,25,8.0,positive
+deadline_change,second,0.2,B-A 450,2,25,20.0,positive
+deadline_change,second,0.2,B-A 450,3,25,8.0,positive
+deadline_change,second,0.2,B-A 450,4,25,-8.0,negative
+deadline_change,second,0.2,B-A 500,0,25,-20.0,negative
+deadline_change,second,0.2,B-A 500,1,25,8.0,positive
+deadline_change,second,0.2,B-A 500,2,25,32.0,positive
+deadline_change,second,0.2,B-A 500,3,25,0.0,tie
+deadline_change,second,0.2,B-A 500,4,25,0.0,tie
+deadline_change,second,0.2,B-A change,0,25,-12.0,negative
+deadline_change,second,0.2,B-A change,1,25,0.0,tie
+deadline_change,second,0.2,B-A change,2,25,12.0,positive
+deadline_change,second,0.2,B-A change,3,25,-8.0,negative
+deadline_change,second,0.2,B-A change,4,25,8.0,positive
+deadline_change,second,0.2,D-C 450,0,25,-4.0,negative
+deadline_change,second,0.2,D-C 450,1,25,28.0,positive
+deadline_change,second,0.2,D-C 450,2,25,0.0,tie
+deadline_change,second,0.2,D-C 450,3,25,8.0,positive
+deadline_change,second,0.2,D-C 450,4,25,20.0,positive
+deadline_change,second,0.2,D-C 500,0,25,4.0,positive
+deadline_change,second,0.2,D-C 500,1,25,16.0,positive
+deadline_change,second,0.2,D-C 500,2,25,-8.0,negative
+deadline_change,second,0.2,D-C 500,3,25,4.0,positive
+deadline_change,second,0.2,D-C 500,4,25,36.0,positive
+deadline_change,second,0.2,D-C change,0,25,8.0,positive
+deadline_change,second,0.2,D-C change,1,25,-12.0,negative
+deadline_change,second,0.2,D-C change,2,25,-8.0,negative
+deadline_change,second,0.2,D-C change,3,25,-4.0,negative
+deadline_change,second,0.2,D-C change,4,25,16.0,positive
+deadline_change,second,0.2,D-B 450,0,25,4.0,positive
+deadline_change,second,0.2,D-B 450,1,25,0.0,tie
+deadline_change,second,0.2,D-B 450,2,25,-20.0,negative
+deadline_change,second,0.2,D-B 450,3,25,12.0,positive
+deadline_change,second,0.2,D-B 450,4,25,12.0,positive
+deadline_change,second,0.2,D-B 500,0,25,12.0,positive
+deadline_change,second,0.2,D-B 500,1,25,-12.0,negative
+deadline_change,second,0.2,D-B 500,2,25,-36.0,negative
+deadline_change,second,0.2,D-B 500,3,25,8.0,positive
+deadline_change,second,0.2,D-B 500,4,25,16.0,positive
+deadline_change,second,0.2,D-B change,0,25,8.0,positive
+deadline_change,second,0.2,D-B change,1,25,-12.0,negative
+deadline_change,second,0.2,D-B change,2,25,-16.0,negative
+deadline_change,second,0.2,D-B change,3,25,-4.0,negative
+deadline_change,second,0.2,D-B change,4,25,4.0,positive
+isolated_support,10 steps,isolated,C real fault-sham,0,51,0.0,tie
+isolated_support,10 steps,isolated,C real fault-sham,1,51,0.0,tie
+isolated_support,10 steps,isolated,C real fault-sham,2,51,0.0,tie
+isolated_support,10 steps,isolated,C real fault-sham,3,49,-22.44898,negative
+isolated_support,10 steps,isolated,C real fault-sham,4,50,0.0,tie
+isolated_support,10 steps,isolated,C native_derived fault-sham,0,51,-1.960784,negative
+isolated_support,10 steps,isolated,C native_derived fault-sham,1,51,-7.843137,negative
+isolated_support,10 steps,isolated,C native_derived fault-sham,2,51,-25.490196,negative
+isolated_support,10 steps,isolated,C native_derived fault-sham,3,49,-16.326531,negative
+isolated_support,10 steps,isolated,C native_derived fault-sham,4,50,-24.0,negative
+isolated_support,10 steps,isolated,C input interaction,0,51,1.960784,positive
+isolated_support,10 steps,isolated,C input interaction,1,51,7.843137,positive
+isolated_support,10 steps,isolated,C input interaction,2,51,25.490196,positive
+isolated_support,10 steps,isolated,C input interaction,3,49,-6.122449,negative
+isolated_support,10 steps,isolated,C input interaction,4,50,24.0,positive
+isolated_support,25 steps,isolated,C real fault-sham,0,51,0.0,tie
+isolated_support,25 steps,isolated,C real fault-sham,1,51,0.0,tie
+isolated_support,25 steps,isolated,C real fault-sham,2,51,0.0,tie
+isolated_support,25 steps,isolated,C real fault-sham,3,49,0.0,tie
+isolated_support,25 steps,isolated,C real fault-sham,4,50,0.0,tie
+isolated_support,25 steps,isolated,C native_derived fault-sham,0,51,0.0,tie
+isolated_support,25 steps,isolated,C native_derived fault-sham,1,51,0.0,tie
+isolated_support,25 steps,isolated,C native_derived fault-sham,2,51,-1.960784,negative
+isolated_support,25 steps,isolated,C native_derived fault-sham,3,49,-2.040816,negative
+isolated_support,25 steps,isolated,C native_derived fault-sham,4,50,-12.0,negative
+isolated_support,25 steps,isolated,C input interaction,0,51,0.0,tie
+isolated_support,25 steps,isolated,C input interaction,1,51,0.0,tie
+isolated_support,25 steps,isolated,C input interaction,2,51,1.960784,positive
+isolated_support,25 steps,isolated,C input interaction,3,49,2.040816,positive
+isolated_support,25 steps,isolated,C input interaction,4,50,12.0,positive
+isolated_support,10 steps,isolated,D real fault-sham,0,51,0.0,tie
+isolated_support,10 steps,isolated,D real fault-sham,1,51,-21.568627,negative
+isolated_support,10 steps,isolated,D real fault-sham,2,51,0.0,tie
+isolated_support,10 steps,isolated,D real fault-sham,3,51,0.0,tie
+isolated_support,10 steps,isolated,D real fault-sham,4,51,0.0,tie
+isolated_support,10 steps,isolated,D native_derived fault-sham,0,51,-25.490196,negative
+isolated_support,10 steps,isolated,D native_derived fault-sham,1,51,-9.803922,negative
+isolated_support,10 steps,isolated,D native_derived fault-sham,2,51,-23.529412,negative
+isolated_support,10 steps,isolated,D native_derived fault-sham,3,51,0.0,tie
+isolated_support,10 steps,isolated,D native_derived fault-sham,4,51,-9.803922,negative
+isolated_support,10 steps,isolated,D input interaction,0,51,25.490196,positive
+isolated_support,10 steps,isolated,D input interaction,1,51,-11.764706,negative
+isolated_support,10 steps,isolated,D input interaction,2,51,23.529412,positive
+isolated_support,10 steps,isolated,D input interaction,3,51,0.0,tie
+isolated_support,10 steps,isolated,D input interaction,4,51,9.803922,positive
+isolated_support,25 steps,isolated,D real fault-sham,0,51,0.0,tie
+isolated_support,25 steps,isolated,D real fault-sham,1,51,0.0,tie
+isolated_support,25 steps,isolated,D real fault-sham,2,51,0.0,tie
+isolated_support,25 steps,isolated,D real fault-sham,3,51,0.0,tie
+isolated_support,25 steps,isolated,D real fault-sham,4,51,0.0,tie
+isolated_support,25 steps,isolated,D native_derived fault-sham,0,51,0.0,tie
+isolated_support,25 steps,isolated,D native_derived fault-sham,1,51,0.0,tie
+isolated_support,25 steps,isolated,D native_derived fault-sham,2,51,0.0,tie
+isolated_support,25 steps,isolated,D native_derived fault-sham,3,51,0.0,tie
+isolated_support,25 steps,isolated,D native_derived fault-sham,4,51,0.0,tie
+isolated_support,25 steps,isolated,D input interaction,0,51,0.0,tie
+isolated_support,25 steps,isolated,D input interaction,1,51,0.0,tie
+isolated_support,25 steps,isolated,D input interaction,2,51,0.0,tie
+isolated_support,25 steps,isolated,D input interaction,3,51,0.0,tie
+isolated_support,25 steps,isolated,D input interaction,4,51,0.0,tie

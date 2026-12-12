@@ -1,0 +1,16 @@
+{
+  "checkpoints": "All 20 unified checkpoints in model_index.csv at 4096000 frames",
+  "training_seeds": [0, 1, 2, 3, 4],
+  "methods": ["A", "B", "C", "D"],
+  "split": "test",
+  "episode_seed_offset": 93671,
+  "freeze_seed_offset": 67201,
+  "episodes_per_checkpoint_and_rate": 50,
+  "probabilities": [0.0, 0.2],
+  "horizon": 450,
+  "freeze_duration": 5,
+  "primary_contrasts": ["B-A", "D-C"],
+  "primary_metric": "Task success, reported by training seed and as equal-weight seed means",
+  "secondary_metrics": ["Undiscounted native team return", "Floor failures", "Timeouts"],
+  "scope": "The same fitted policies are evaluated on new scene and freeze seeds from the same simulator distribution. The protocol uses deterministic CPU actions with no updates, no selection, and no changes to training, checkpoints or environment settings."
+}

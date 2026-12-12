@@ -1,0 +1,20 @@
+{
+  "question": "Which 450-step timeouts complete, contact the floor, or remain unresolved if the same fixed policy and freeze stream continue for at most 50 more steps?",
+  "scope": "The checkpoints and both earlier panels already existed. This protocol fixes the checkpoint set, scenario subsets, endpoint, and outcomes before the new extension evaluations. This is a horizon diagnostic of already fitted policies.",
+  "checkpoint_group": "unified",
+  "methods": ["A", "B", "C", "D"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "training_frames": 4096000,
+  "archived_horizon": 450,
+  "extended_horizon": 500,
+  "freeze_probability": 0.2,
+  "freeze_duration": 5,
+  "episodes_per_checkpoint_and_panel": 25,
+  "panels": {
+    "primary": {"episode_seed_offset": 81743, "freeze_seed_offset": 81743},
+    "second": {"episode_seed_offset": 93671, "freeze_seed_offset": 67201}
+  },
+  "execution": "Use the original deterministic CPU action rule, one Torch CPU thread per evaluator, unchanged frozen scheduler, and no policy updates or checkpoint selection. Only the evaluation horizon changes.",
+  "validation": "Match outcome, cutoff step, native return, frozen-step count and frozen-event start/agent prefix through the archived endpoint on every row. For episodes already terminal by step 450 also require matching terminal outcome, step and full event records. Require 1,000 matched evaluations.",
+  "return_absolute_tolerance": 0.00002
+}

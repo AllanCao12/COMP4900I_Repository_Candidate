@@ -1,0 +1,439 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 50,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3093671,
+      "freeze_seed": 3581743
+    },
+    {
+      "episode_seed": 3093672,
+      "freeze_seed": 3581744
+    },
+    {
+      "episode_seed": 3093673,
+      "freeze_seed": 3581745
+    },
+    {
+      "episode_seed": 3093674,
+      "freeze_seed": 3581746
+    },
+    {
+      "episode_seed": 3093675,
+      "freeze_seed": 3581747
+    },
+    {
+      "episode_seed": 3093676,
+      "freeze_seed": 3581748
+    },
+    {
+      "episode_seed": 3093677,
+      "freeze_seed": 3581749
+    },
+    {
+      "episode_seed": 3093678,
+      "freeze_seed": 3581750
+    },
+    {
+      "episode_seed": 3093679,
+      "freeze_seed": 3581751
+    },
+    {
+      "episode_seed": 3093680,
+      "freeze_seed": 3581752
+    },
+    {
+      "episode_seed": 3093681,
+      "freeze_seed": 3581753
+    },
+    {
+      "episode_seed": 3093682,
+      "freeze_seed": 3581754
+    },
+    {
+      "episode_seed": 3093683,
+      "freeze_seed": 3581755
+    },
+    {
+      "episode_seed": 3093684,
+      "freeze_seed": 3581756
+    },
+    {
+      "episode_seed": 3093685,
+      "freeze_seed": 3581757
+    },
+    {
+      "episode_seed": 3093686,
+      "freeze_seed": 3581758
+    },
+    {
+      "episode_seed": 3093687,
+      "freeze_seed": 3581759
+    },
+    {
+      "episode_seed": 3093688,
+      "freeze_seed": 3581760
+    },
+    {
+      "episode_seed": 3093689,
+      "freeze_seed": 3581761
+    },
+    {
+      "episode_seed": 3093690,
+      "freeze_seed": 3581762
+    },
+    {
+      "episode_seed": 3093691,
+      "freeze_seed": 3581763
+    },
+    {
+      "episode_seed": 3093692,
+      "freeze_seed": 3581764
+    },
+    {
+      "episode_seed": 3093693,
+      "freeze_seed": 3581765
+    },
+    {
+      "episode_seed": 3093694,
+      "freeze_seed": 3581766
+    },
+    {
+      "episode_seed": 3093695,
+      "freeze_seed": 3581767
+    },
+    {
+      "episode_seed": 3093696,
+      "freeze_seed": 3581768
+    },
+    {
+      "episode_seed": 3093697,
+      "freeze_seed": 3581769
+    },
+    {
+      "episode_seed": 3093698,
+      "freeze_seed": 3581770
+    },
+    {
+      "episode_seed": 3093699,
+      "freeze_seed": 3581771
+    },
+    {
+      "episode_seed": 3093700,
+      "freeze_seed": 3581772
+    },
+    {
+      "episode_seed": 3093701,
+      "freeze_seed": 3581773
+    },
+    {
+      "episode_seed": 3093702,
+      "freeze_seed": 3581774
+    },
+    {
+      "episode_seed": 3093703,
+      "freeze_seed": 3581775
+    },
+    {
+      "episode_seed": 3093704,
+      "freeze_seed": 3581776
+    },
+    {
+      "episode_seed": 3093705,
+      "freeze_seed": 3581777
+    },
+    {
+      "episode_seed": 3093706,
+      "freeze_seed": 3581778
+    },
+    {
+      "episode_seed": 3093707,
+      "freeze_seed": 3581779
+    },
+    {
+      "episode_seed": 3093708,
+      "freeze_seed": 3581780
+    },
+    {
+      "episode_seed": 3093709,
+      "freeze_seed": 3581781
+    },
+    {
+      "episode_seed": 3093710,
+      "freeze_seed": 3581782
+    },
+    {
+      "episode_seed": 3093711,
+      "freeze_seed": 3581783
+    },
+    {
+      "episode_seed": 3093712,
+      "freeze_seed": 3581784
+    },
+    {
+      "episode_seed": 3093713,
+      "freeze_seed": 3581785
+    },
+    {
+      "episode_seed": 3093714,
+      "freeze_seed": 3581786
+    },
+    {
+      "episode_seed": 3093715,
+      "freeze_seed": 3581787
+    },
+    {
+      "episode_seed": 3093716,
+      "freeze_seed": 3581788
+    },
+    {
+      "episode_seed": 3093717,
+      "freeze_seed": 3581789
+    },
+    {
+      "episode_seed": 3093718,
+      "freeze_seed": 3581790
+    },
+    {
+      "episode_seed": 3093719,
+      "freeze_seed": 3581791
+    },
+    {
+      "episode_seed": 3093720,
+      "freeze_seed": 3581792
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Native-Clean-s1\\checkpoints\\Unified-Native-Clean-s1.pt",
+      "training_seed": 1,
+      "method": "A",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Native-Mixed-s1\\checkpoints\\Unified-Native-Mixed-s1.pt",
+      "training_seed": 1,
+      "method": "B",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Team-Clean-s1\\checkpoints\\Unified-Team-Clean-s1.pt",
+      "training_seed": 1,
+      "method": "C",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    },
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\final\\COMP4900_Paper_Complete_Archive\\models\\unified\\Unified-Team-Mixed-s1\\checkpoints\\Unified-Team-Mixed-s1.pt",
+      "training_seed": 1,
+      "method": "D",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "A",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "B",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "C",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    },
+    {
+      "method": "D",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 200,
+  "recovery": {
+    "assembly": "Validated original prefix and independently recorded same-seed suffixes.",
+    "original_status": "running",
+    "original_prefix_counts": {
+      "A": 50,
+      "B": 50,
+      "C": 39,
+      "D": 0
+    },
+    "original_sha256": {
+      "SP/seed_1/test/episodes.csv": "2f3176632107b61cb46fabfaf8114a5b188677a6b86e2a356ede9de4756e9128",
+      "SP/seed_1/test/recoveries.csv": "bfc24eac36af3776bedea72b4eb78e217cd1fec7db68730608403f76de044a77",
+      "SP/seed_1/test/manifest.json": "11c25566bef9c545e8ff7366abcfb9923291f5335fad04c828cee151ead63dc3"
+    },
+    "suffix_sha256": {
+      "recovery/suffix/SP/seed_1/C_39_49/test/episodes.csv": "34ea4bb4b2f9e231c666bbb95551e11af5e74e7295228cdde8c263bb4cb0ee04",
+      "recovery/suffix/SP/seed_1/C_39_49/test/recoveries.csv": "5ce267e506e94d102d87478c89875402fc0ca23296dbf62eadd39273136c0dfb",
+      "recovery/suffix/SP/seed_1/C_39_49/test/manifest.json": "50a99224194c560396260f0236c37b1f5e462c3023ee07e2d2ddac64f699651e",
+      "recovery/suffix/SP/seed_1/D_0_49/test/episodes.csv": "dc513fa7c13ca30533d4dd91a4d1d149e462b101dfd61f57c0bddba6a5371272",
+      "recovery/suffix/SP/seed_1/D_0_49/test/recoveries.csv": "c7d24eaecf95c607db5e77de4ca1f87bc8584f198f7b0f4fb994e56aaf564109",
+      "recovery/suffix/SP/seed_1/D_0_49/test/manifest.json": "fab2b7b5b38c2f2aa52f1fe05b238e36b9bfceaecc90d2b6590b47fe05e6c2bf"
+    },
+    "assembled_sha256": {
+      "recovery/assembled/SP/seed_1/test/episodes.csv": "08217fb81476df2f84146bb3218ca6ac405a506d4263af1a23301e00aa2d13c4",
+      "recovery/assembled/SP/seed_1/test/recoveries.csv": "f08bfccdf204e6fbb13fd6ee018fe649d8870d52ad9c78e95ff32b95816cf6d0"
+    }
+  }
+}

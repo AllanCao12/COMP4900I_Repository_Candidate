@@ -1,0 +1,56 @@
+{
+  "checkpoint": "experiment_supplement/capacity_control/models/D0/checkpoints/checkpoint_4096000.pt",
+  "checkpoint_sha256": "2179b47bc444fed7f0879bbb12d509f6bc1608582dd5a0b9374e52c8faee0a0c",
+  "config_sha256": "67d8694b847552ea5a8a19b572bd7a421c50f9b8bf60aacc8062942a162f9ecb",
+  "method": "D",
+  "seed": 0,
+  "input": "native_derived",
+  "rows": 102,
+  "episode_records_sha256": "334f85853e8c5efbecf41c0c363495ed59311729a33d9beee3fee012a0d67c3c",
+  "checkpoint_training_signature": {
+    "frames": 4096000,
+    "algorithm": {
+      "share_param_critic": true,
+      "clip_epsilon": 0.2,
+      "entropy_coef": 0.005,
+      "critic_coef": 1.0,
+      "loss_critic_type": "l2",
+      "lmbda": 0.95,
+      "scale_mapping": "biased_softplus_1.0",
+      "use_tanh_normal": true,
+      "minibatch_advantage": false
+    },
+    "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+    "training_settings": {
+      "gamma": 0.99,
+      "lr": 0.0003,
+      "adam_eps": 1e-06,
+      "adam_extra_kwargs": {},
+      "clip_grad_norm": true,
+      "clip_grad_val": 5,
+      "on_policy_collected_frames_per_batch": 4096,
+      "on_policy_n_envs_per_worker": 64,
+      "on_policy_n_minibatch_iters": 15,
+      "on_policy_minibatch_size": 1024
+    },
+    "freeze_duration": 5,
+    "package_mass": 5.0,
+    "n_agents": 3,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3,
+    "actor_common": {
+      "hidden_dim": 64,
+      "embedding_dim": 16
+    }
+  },
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "vmas": "1.5.2",
+    "benchmarl": "1.5.2",
+    "torchrl": "0.10.1",
+    "tensordict": "0.10.0"
+  },
+  "protocol_sha256": "6e12cb43e3d0e8ef71caf2bfb04313966814fa409eb092800c44c545e02db769",
+  "runner_sha256": "072b5788e4559bca6b51ad5efd62a74b1eb8acb4b6a23f5e319ca3579d98e1ae"
+}

@@ -1,0 +1,143 @@
+{
+  "checkpoint": "experiment_supplement/capacity_control/models/D2/checkpoints/checkpoint_4096000.pt",
+  "checkpoint_sha256": "5d25cf3f922729266dddf5c5563cfa38c515591f9964ee6625b5b546da6eaab5",
+  "config_sha256": "70035dd72916d5f73089757bf37474ed1d3e1245207344212ebfeff5f0eac9b6",
+  "references": {
+    "manifest.json": "experiment_supplement/capacity_control/evaluations/D2/second/test/manifest.json",
+    "episodes.csv": "experiment_supplement/capacity_control/evaluations/D2/second/test/episodes.csv",
+    "recoveries.csv": "experiment_supplement/capacity_control/evaluations/D2/second/test/recoveries.csv"
+  },
+  "reference_hashes": {
+    "manifest.json": "083cfd6f9f2be883f3deaf3cac7e52ea130b73ebf4530f703d2833786e1fa3fc",
+    "episodes.csv": "d73e06c4dfd3c86beef856e946f3072c05fa8875b77c44a14ae16b768b9c9fdb",
+    "recoveries.csv": "f0027163da6cc2403fc07cf076574621832cffbb76700f569316dc20fbb1722c"
+  },
+  "protocol_sha256": "a0e057fa5ce2baaa5b300656d765d8039be32befe8b94abcbdbba28c206662a2",
+  "runner_sha256": "2a5dcbb30639d39b9737a747255809248c658cd94d3d6d8be4ee28e531c136b2",
+  "archived_helper_sha256": "072b5788e4559bca6b51ad5efd62a74b1eb8acb4b6a23f5e319ca3579d98e1ae",
+  "sources": {
+    "model_index.csv": "2cebc337bff38740ad20505fc63988d061ecf238842874bc1de9c3049a7b298d",
+    "experiment_supplement\\capacity_control\\control.py": "389fed788ec78a2f0306c4d37b8498a6d12fa6dd2021b7e9d8cddab05cb876dd",
+    "code\\unified\\source\\robust_balance\\behavior.py": "bfe4ea0cb661208c2f8b2556270d0c95aaa76fc8f2d9e01d0dad825821e28a83",
+    "code\\unified\\source\\robust_balance\\environment.py": "97c29c10e679c4d233f08634c2e89d5c41df67a34ad18f108c869dd3347cb29a",
+    "code\\unified\\source\\robust_balance\\evaluate.py": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+    "code\\unified\\source\\robust_balance\\freeze.py": "f1dfe7d3adbf7d237870e7721f5f2357cdb374ca8dcef113e9d3f493c6ccfcd4",
+    "code\\unified\\source\\robust_balance\\models.py": "d27ab9c3c07099680f8fc3f4c55a8e5356b2881200b2be79fa1a96b9fa6e2c73",
+    "code\\unified\\source\\robust_balance\\observations.py": "f3a8dea33e08d6b12a2231755bad812ac8f9b4c2764d4abb8a9e4178f268e96e",
+    "code\\unified\\source\\robust_balance\\physics_rng.py": "6b0d3a005042b666a4c88b0b6b89fdfe682b59325b6993df847a7776517711ae"
+  },
+  "training_seed": 2,
+  "input": "native_derived",
+  "smoke": false,
+  "policy_training_signature": {
+    "frames": 4096000,
+    "algorithm": {
+      "share_param_critic": true,
+      "clip_epsilon": 0.2,
+      "entropy_coef": 0.005,
+      "critic_coef": 1.0,
+      "loss_critic_type": "l2",
+      "lmbda": 0.95,
+      "scale_mapping": "biased_softplus_1.0",
+      "use_tanh_normal": true,
+      "minibatch_advantage": false
+    },
+    "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+    "training_settings": {
+      "gamma": 0.99,
+      "lr": 0.0003,
+      "adam_eps": 1e-06,
+      "adam_extra_kwargs": {},
+      "clip_grad_norm": true,
+      "clip_grad_val": 5,
+      "on_policy_collected_frames_per_batch": 4096,
+      "on_policy_n_envs_per_worker": 64,
+      "on_policy_n_minibatch_iters": 15,
+      "on_policy_minibatch_size": 1024
+    },
+    "freeze_duration": 5,
+    "package_mass": 5.0,
+    "n_agents": 3,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3,
+    "actor_common": {
+      "hidden_dim": 64,
+      "embedding_dim": 16
+    }
+  },
+  "reference_world": {
+    "goal": {
+      "mass": 1.0,
+      "inertia": 0.0012500000000000002
+    },
+    "package": {
+      "mass": 5,
+      "inertia": 0.006250000000000001
+    },
+    "line": {
+      "mass": 5,
+      "inertia": 0.2666666666666667
+    },
+    "floor": {
+      "mass": 1.0,
+      "inertia": 8.416666666666666
+    },
+    "agent_0": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    },
+    "agent_1": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    },
+    "agent_2": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    }
+  },
+  "heavy_world": {
+    "goal": {
+      "mass": 1.0,
+      "inertia": 0.0012500000000000002
+    },
+    "package": {
+      "mass": 6.25,
+      "inertia": 0.007812500000000002
+    },
+    "line": {
+      "mass": 5,
+      "inertia": 0.2666666666666667
+    },
+    "floor": {
+      "mass": 1.0,
+      "inertia": 8.416666666666666
+    },
+    "agent_0": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    },
+    "agent_1": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    },
+    "agent_2": {
+      "mass": 1.0,
+      "inertia": 0.00045
+    }
+  },
+  "observed_probabilities": [
+    0.2
+  ],
+  "freeze_steps": 5,
+  "test_deadline": 450,
+  "episodes_sha256": "9213cbf4661b3ec9fcb1e06bd571d52c6cdc888ad39e0cbdc47f6d1f49439f37",
+  "events_sha256": "b383bc5a41b81050a091b0476feb9b0666b52eaa56e67a4518cf3bdda8695fe1",
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "vmas": "1.5.2",
+    "benchmarl": "1.5.2",
+    "torchrl": "0.10.1",
+    "tensordict": "0.10.0"
+  }
+}

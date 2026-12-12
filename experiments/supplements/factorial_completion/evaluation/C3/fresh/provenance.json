@@ -1,0 +1,20 @@
+{
+  "variant": "C",
+  "seed": 3,
+  "panel": "fresh",
+  "threads": 1,
+  "input": "real_teammate",
+  "checkpoint": "models/unified/Unified-Team-Clean-s3/checkpoints/Unified-Team-Clean-s3.pt",
+  "config": "models/unified/Unified-Team-Clean-s3/config.pkl",
+  "checkpoint_sha256": "5c1762562ea3e276709e0da5a59c73685911e556fcd29076ac1c8bb854db1a92",
+  "config_sha256": "60fccb2a879124ab341ae12cb0e14e9972812d0d2ce40dbd898f4baa2ec49fbc",
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207",
+  "driver_sha256": "dfba7a57e69f556cfb06b01be56741e1a640af71e63626d3d534b091a376ea04",
+  "evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "control_source_sha256": "389fed788ec78a2f0306c4d37b8498a6d12fa6dd2021b7e9d8cddab05cb876dd",
+  "raw_sha256": {
+    "episodes.csv": "f7bbc6bb3449d8b2ca8996338c9ba83ba9c4b564dd2dacf8de8c3d5312340476",
+    "recoveries.csv": "455f8e91c71836fb323e1dd5fe1611d6d02fb5871b5fdf8e8599e24f092a6994",
+    "manifest.json": "ef27feac77625ed28a688e44e186e32660e52b12ca0cce4c6c6148c34cd95213"
+  }
+}

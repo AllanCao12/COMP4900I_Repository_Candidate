@@ -1,0 +1,20 @@
+{
+  "variant": "DN",
+  "seed": 2,
+  "panel": "fresh",
+  "threads": 1,
+  "input": "parameter_matched_native_derived_ball_beam",
+  "checkpoint": "experiment_supplement/capacity_control/models/D2/checkpoints/checkpoint_4096000.pt",
+  "config": "experiment_supplement/capacity_control/models/D2/config.pkl",
+  "checkpoint_sha256": "5d25cf3f922729266dddf5c5563cfa38c515591f9964ee6625b5b546da6eaab5",
+  "config_sha256": "70035dd72916d5f73089757bf37474ed1d3e1245207344212ebfeff5f0eac9b6",
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207",
+  "driver_sha256": "dfba7a57e69f556cfb06b01be56741e1a640af71e63626d3d534b091a376ea04",
+  "evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "control_source_sha256": "389fed788ec78a2f0306c4d37b8498a6d12fa6dd2021b7e9d8cddab05cb876dd",
+  "raw_sha256": {
+    "episodes.csv": "cd77d4b14a7c8bd66753168b1ac987daedf8d3cce9835253546e3918d29441c4",
+    "recoveries.csv": "bf3a48b6016b7df650f64c3122a209f8ff873c4eaf0739704f4700f33bd92fe4",
+    "manifest.json": "8839216ec2071dcbef37039089a117be11b0194cf02236da3d89445c8ba7c597"
+  }
+}

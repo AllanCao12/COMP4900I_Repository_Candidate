@@ -1,0 +1,59 @@
+{
+  "checkpoint": "experiment_supplement/capacity_control/models/D3/checkpoints/checkpoint_4096000.pt",
+  "checkpoint_sha256": "81da8d8d794908197681284692cf76fd460282ea412577093c9bae038b025c90",
+  "config_sha256": "c0e83c8863b99ff299f815c20d76f343d3db58d9385c60350272654a2699f8be",
+  "protocol_sha256": "c0f53e8c6d1b47a592415ad27bb3b83f080678bd688aac56851cfdbe05bf650d",
+  "runner_sha256": "805b30f738ae64b29282935a70e838165ec0e52eaf2234ec06e24e8885040fdd",
+  "archived_replay_sha256": "072b5788e4559bca6b51ad5efd62a74b1eb8acb4b6a23f5e319ca3579d98e1ae",
+  "archived_replay_design_sha256": "6e12cb43e3d0e8ef71caf2bfb04313966814fa409eb092800c44c545e02db769",
+  "method": "D",
+  "seed": 3,
+  "input": "native_derived",
+  "smoke": false,
+  "rows": 72,
+  "episode_records_sha256": "1708f760d4069ee444b684b26d2dd3639bdd771af408c069445c5c91240b07ea",
+  "checkpoint_training_signature": {
+    "frames": 4096000,
+    "algorithm": {
+      "share_param_critic": true,
+      "clip_epsilon": 0.2,
+      "entropy_coef": 0.005,
+      "critic_coef": 1.0,
+      "loss_critic_type": "l2",
+      "lmbda": 0.95,
+      "scale_mapping": "biased_softplus_1.0",
+      "use_tanh_normal": true,
+      "minibatch_advantage": false
+    },
+    "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+    "training_settings": {
+      "gamma": 0.99,
+      "lr": 0.0003,
+      "adam_eps": 1e-06,
+      "adam_extra_kwargs": {},
+      "clip_grad_norm": true,
+      "clip_grad_val": 5,
+      "on_policy_collected_frames_per_batch": 4096,
+      "on_policy_n_envs_per_worker": 64,
+      "on_policy_n_minibatch_iters": 15,
+      "on_policy_minibatch_size": 1024
+    },
+    "freeze_duration": 5,
+    "package_mass": 5.0,
+    "n_agents": 3,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3,
+    "actor_common": {
+      "hidden_dim": 64,
+      "embedding_dim": 16
+    }
+  },
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "vmas": "1.5.2",
+    "benchmarl": "1.5.2",
+    "torchrl": "0.10.1",
+    "tensordict": "0.10.0"
+  }
+}

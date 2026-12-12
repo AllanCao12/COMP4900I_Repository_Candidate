@@ -1,0 +1,66 @@
+{
+  "question": "Does reducing the clean actor loss term count to the observed count in mixed training account for the clean-test success difference between unified A and B?",
+  "status_at_design": "Original A/B fitted policies and both reused evaluation panels were already available. This partial control covers the native actor configuration and three paired seeds. This protocol is fixed before these control fits.",
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "settings_sha256": "b1cc7f1221f8a38b3728b36f539c44013489eb34931e5d3f54eacbe1d6baa8f0",
+  "training_recipe": "Clean native-observation method A with independent actor-only thinning. Use the archived unified optimizer, PPO, GAE, critic, nominal budget and CPU versions.",
+  "training_cpu_threads": 4,
+  "evaluation_cpu_threads": 1,
+  "training_frames": 4096000,
+  "frames_per_batch": 4096,
+  "agent_count": 3,
+  "ppo_epochs": 15,
+  "mask_rule": "At each collected A rollout, read the same seed and same rollout index from the original unified B log. Drop exactly the count of frozen B agent-steps from the A actor and entropy objective by sampling uniformly without replacement among all collected A agent-steps with a dedicated CPU RNG. Keep the saved mask fixed across all 15 PPO epochs; leave action execution, observations, rewards, value targets and critic data unchanged.",
+  "mask_rng_domain": "comp4900-clean-actor-thinning-v1",
+  "checkpoint_selection": "Use only the final 4096000-frame checkpoint for each fitted seed.",
+  "checkpoint_group": "unified",
+  "test_probabilities": [
+    0,
+    0.2
+  ],
+  "freeze_duration": 5,
+  "horizon": 450,
+  "episodes_per_checkpoint_panel_rate": 50,
+  "panels": {
+    "primary_first50": {
+      "episode_seed_offset": 81743,
+      "freeze_seed_offset": 81743
+    },
+    "second": {
+      "episode_seed_offset": 93671,
+      "freeze_seed_offset": 67201
+    }
+  },
+  "primary_metric": "Success in 450 steps. Report A-thin minus A and B minus A-thin by training seed separately per panel and rate. The original B minus A contrast is context.",
+  "scope": "This comparison controls the count of collected eligible actor terms per rollout batch. Clean and mixed training still encounter different states and have different mask-selection patterns and per-minibatch counts. Results describe these fitted policies; there is no teammate-encoder control in this follow-up.",
+  "references": {
+    "0": {
+      "model": "B0",
+      "training_curve": "reference_logs/B0_learning_curve.csv",
+      "curve_sha256": "b84f75903887eb13111ec332d58c976c8d40fd3d14e462335ccad39700feab38",
+      "checkpoint_sha256": "92d7657f21e9f85c59719977318f35509dccf2f550d194ce6207a0955dfcf066",
+      "config_sha256": "06bb691acfa6cd75f87f950aff93ad555703e6f334855872a8a0ee08928c068e",
+      "expected_excluded_actor_steps": 969118
+    },
+    "1": {
+      "model": "B1",
+      "training_curve": "reference_logs/B1_learning_curve.csv",
+      "curve_sha256": "0c6ee8fd74900f061fc7cccc86d9d9a1545e41910c731715be73ef1173558ebd",
+      "checkpoint_sha256": "1141f0562f6131efab5ebc5aff3488345858617aa64b90f40306a9701c5bf2fa",
+      "config_sha256": "e05cd8640e4b7eb13f2b7236157ad2b2f9c87458175cf557769309b2bf38fc05",
+      "expected_excluded_actor_steps": 974938
+    },
+    "2": {
+      "model": "B2",
+      "training_curve": "reference_logs/B2_learning_curve.csv",
+      "curve_sha256": "3086f0e6e6e81556872f743b61dcd03d6acb9d9877efa11c29d29ccdfe1c3dc2",
+      "checkpoint_sha256": "9c71e38d16eaf1d22de099effa5ca522f519ff30581a27251d55823f2f8cb70f",
+      "config_sha256": "2481fad8215529372ccd416662a16bbce97913a332d1bcb0c0aa5f1df27447f7",
+      "expected_excluded_actor_steps": 954123
+    }
+  }
+}

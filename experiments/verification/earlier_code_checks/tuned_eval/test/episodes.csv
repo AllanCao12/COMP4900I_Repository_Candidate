@@ -1,0 +1,2 @@
+method,training_seed,probability,episode,episode_seed,freeze_seed,outcome,steps,team_return,frozen_steps,frozen_fraction,mean_abs_beam_tilt,mean_spacing_imbalance,mean_support_package_offset
+B,0,0.2,0,3041357,3541357,timeout,450,159.54293823242188,205,0.4555555582046509,0.24029733233981662,0.011286476776003838,0.0886207881404294

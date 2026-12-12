@@ -1,0 +1,3 @@
+method,training_seeds,real_fault_minus_sham_confirmation_pp,native_fault_minus_sham_confirmation_pp,real_minus_native_perturbation_pp
+C,5,0.0,-3.2003201280512203,3.2003201280512203
+D,5,0.0,0.0,0.0

@@ -1,0 +1,20 @@
+{
+  "variant": "A",
+  "seed": 5,
+  "panel": "fresh",
+  "threads": 1,
+  "input": "native",
+  "checkpoint": "experiment_supplement/independent_replication/models/A5/checkpoints/checkpoint_4096000.pt",
+  "config": "experiment_supplement/independent_replication/models/A5/config.pkl",
+  "checkpoint_sha256": "d1864e59c6d52f40f4c9615f8335bef9d73ee97c4903d8d471cdc1d38dad7f2e",
+  "config_sha256": "de0e6ffe19221227ded1dce072a15dbe32a935f72d803c0b0fd6e5b2a5cead0a",
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207",
+  "driver_sha256": "dfba7a57e69f556cfb06b01be56741e1a640af71e63626d3d534b091a376ea04",
+  "evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "control_source_sha256": "389fed788ec78a2f0306c4d37b8498a6d12fa6dd2021b7e9d8cddab05cb876dd",
+  "raw_sha256": {
+    "episodes.csv": "c0e02bf1eb8b95c59c3b630d01ca3ec977294262936d80ca832d292324f47b58",
+    "recoveries.csv": "e6d305b3eea16236c187b24f0fe4d6a78536843d240a4bbfa677cfb797aecfc8",
+    "manifest.json": "a1d5ba49d0d1d18bdd266f0da174db650c17a3f463d2f33fac15a95295538f22"
+  }
+}

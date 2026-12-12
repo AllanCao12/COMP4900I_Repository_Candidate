@@ -1,0 +1,9 @@
+panel,method,evaluations,success_by_450,floor_by_450,timeout_at_450,timeout_to_success,timeout_to_floor,still_timeout_at_500
+primary,A,125,28,7,90,11,0,79
+primary,B,125,34,4,87,26,0,61
+primary,C,125,27,16,82,15,0,67
+primary,D,125,28,4,93,17,0,76
+second,A,125,34,6,85,21,0,64
+second,B,125,39,5,81,21,1,59
+second,C,125,28,9,88,16,1,71
+second,D,125,41,0,84,16,2,66

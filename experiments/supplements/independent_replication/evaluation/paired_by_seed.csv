@@ -1,0 +1,17 @@
+panel,contrast,training_seed,probability,n,success_arm,success_reference,difference_pp,return_difference,floor_arm,floor_reference,matched_freeze_events
+primary_first50,B-A,5,0.0,100,52,60,-8.0,1.7709501266479493,2,3,0
+primary_first50,B-A,5,0.2,100,40,25,15.0,17.796193084716798,2,10,4240
+primary_first50,B-A,6,0.0,100,56,71,-15.0,0.6397695159912109,1,4,0
+primary_first50,B-A,6,0.2,100,28,24,4.0,9.063997917175293,1,8,4382
+primary_first50,D_real-D_native,5,0.0,50,18,29,-22.0,-7.90484375,0,0,0
+primary_first50,D_real-D_native,5,0.2,50,15,8,14.0,11.099871215820313,1,3,2265
+primary_first50,D_real-D_native,6,0.0,50,26,25,2.0,-3.6592079162597657,1,0,0
+primary_first50,D_real-D_native,6,0.2,50,20,21,-2.0,-6.519270324707032,1,0,2285
+second,B-A,5,0.0,50,32,34,-4.0,1.127502212524414,1,1,0
+second,B-A,5,0.2,50,19,11,16.0,14.62252899169922,2,4,2107
+second,B-A,6,0.0,50,30,40,-20.0,-3.3844786071777344,0,0,0
+second,B-A,6,0.2,50,14,10,8.0,4.345096740722656,0,2,2227
+second,D_real-D_native,5,0.0,50,20,30,-20.0,1.2185670471191405,0,1,0
+second,D_real-D_native,5,0.2,50,16,5,22.0,10.496797332763672,1,2,2320
+second,D_real-D_native,6,0.0,50,27,31,-8.0,2.8938983154296873,1,1,0
+second,D_real-D_native,6,0.2,50,15,16,-2.0,7.29642822265625,0,5,2196

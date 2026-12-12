@@ -1,0 +1,13 @@
+method,training_seed,model_name,checkpoint,sha256
+A,0,Unified-Native-Clean-s0,models/unified/Unified-Native-Clean-s0/checkpoints/Unified-Native-Clean-s0.pt,077c9f33fd8e4402a5d6b19e3f97ab5ae25ccde8b90c5af4b1c5acdb3eefdc9b
+A,1,Unified-Native-Clean-s1,models/unified/Unified-Native-Clean-s1/checkpoints/Unified-Native-Clean-s1.pt,dddd510bebfc76ddde1d5c26ba9db2451985b4a68aa5cf5691923e8934fcf001
+A,2,Unified-Native-Clean-s2,models/unified/Unified-Native-Clean-s2/checkpoints/Unified-Native-Clean-s2.pt,c8cf459f1bac36bd472f85ccfe8ea68c0571d1905b761a28798e7ed39ddd6499
+B,0,Unified-Native-Mixed-s0,models/unified/Unified-Native-Mixed-s0/checkpoints/Unified-Native-Mixed-s0.pt,92d7657f21e9f85c59719977318f35509dccf2f550d194ce6207a0955dfcf066
+B,1,Unified-Native-Mixed-s1,models/unified/Unified-Native-Mixed-s1/checkpoints/Unified-Native-Mixed-s1.pt,1141f0562f6131efab5ebc5aff3488345858617aa64b90f40306a9701c5bf2fa
+B,2,Unified-Native-Mixed-s2,models/unified/Unified-Native-Mixed-s2/checkpoints/Unified-Native-Mixed-s2.pt,9c71e38d16eaf1d22de099effa5ca522f519ff30581a27251d55823f2f8cb70f
+C,0,Unified-Team-Clean-s0,models/unified/Unified-Team-Clean-s0/checkpoints/Unified-Team-Clean-s0.pt,690324dc218e8a746b87dea4fb078b6c615301733ce9e5d5b366e5e5d39a3c1f
+C,1,Unified-Team-Clean-s1,models/unified/Unified-Team-Clean-s1/checkpoints/Unified-Team-Clean-s1.pt,dccda2d8f2e7b04b21efb011782e340baa662cbd9f441e96939b1fb85b2ab158
+C,2,Unified-Team-Clean-s2,models/unified/Unified-Team-Clean-s2/checkpoints/Unified-Team-Clean-s2.pt,a39ca4fe349074303528078f0f990634334229e88ad51ee879e1711fa77e495f
+D,0,Unified-Team-Mixed-s0,models/unified/Unified-Team-Mixed-s0/checkpoints/Unified-Team-Mixed-s0.pt,d99b0a0090ef5bb02c3ef201833281faa5383edc965e3e37855dc4f0a071ae53
+D,1,Unified-Team-Mixed-s1,models/unified/Unified-Team-Mixed-s1/checkpoints/Unified-Team-Mixed-s1.pt,a1c20f12c0ae7cb8aa63c5b299a7aaff21b0c793c3d1c0024bd6c84a6c71318f
+D,2,Unified-Team-Mixed-s2,models/unified/Unified-Team-Mixed-s2/checkpoints/Unified-Team-Mixed-s2.pt,d9cdabc18d11f61d9b906448b74b1c9b5afa695435e0928fd45bb02c7a883ea5

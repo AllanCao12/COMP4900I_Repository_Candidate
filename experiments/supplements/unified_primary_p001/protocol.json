@@ -1,0 +1,22 @@
+{
+  "purpose": "Evaluate the planned 1% freeze-start condition on the same fixed unified primary-panel policies and scenarios. This follow-up fills one omitted test rate after the original rates were evaluated. The historically tuned comparison is outside this follow-up.",
+  "methods": ["A", "B", "C", "D"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "frames": 4096000,
+  "horizon": 450,
+  "freeze_duration": 5,
+  "probability": 0.01,
+  "episode_seed_offset": 81743,
+  "freeze_seed_offset": 81743,
+  "episodes_per_checkpoint_rate": 100,
+  "split": "test",
+  "selection": "Use all 20 originally indexed full-budget unified checkpoints and the complete primary panel without selection or policy updates.",
+  "evaluation": "Use the archived VMAS Balance evaluator and deterministic bounded TanhNormal action, with one CPU thread per worker and explicit fixed test probability. Preserve the archived seed-to-scene and seed-to-freeze-stream mapping.",
+  "primary_contrasts": ["B-A", "D-C"],
+  "metrics": ["Success percentage by training seed", "Native team return", "Observed frozen-step fraction", "Floor failures", "Timeouts"],
+  "archive_hashes": {
+    "model_index.csv": "2cebc337bff38740ad20505fc63988d061ecf238842874bc1de9c3049a7b298d",
+    "evidence/unified_protocol/protocol.json": "928e81da9b3c4dfb9350d1b8d98421bf467a183f632f8b431e3261c2d0afe0b2",
+    "evidence/seed_extension/protocol.json": "8719f68241d3a9905842a19bb9f03b3e91ba4186ad08179efe23aef92cb3d6f7"
+  }
+}

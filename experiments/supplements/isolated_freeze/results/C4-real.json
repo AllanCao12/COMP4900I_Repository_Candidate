@@ -1,0 +1,56 @@
+{
+  "checkpoint": "models/unified/Unified-Team-Clean-s4/checkpoints/Unified-Team-Clean-s4.pt",
+  "checkpoint_sha256": "14bc60e9e175f1cc68cfbee0a8b0ee1dc2bc0fad5ab6a41979284abb1c1772fa",
+  "config_sha256": "3bb16c6cd0bf81528a8c2e6fb6cb96be4ebbf6ca9bb64b79148976f7291bb194",
+  "method": "C",
+  "seed": 4,
+  "input": "real",
+  "rows": 102,
+  "episode_records_sha256": "57cf0a8433d617031971d90f1941682a2da71699a7e60865b516d68c336817cf",
+  "checkpoint_training_signature": {
+    "frames": 4096000,
+    "algorithm": {
+      "share_param_critic": true,
+      "clip_epsilon": 0.2,
+      "entropy_coef": 0.005,
+      "critic_coef": 1.0,
+      "loss_critic_type": "l2",
+      "lmbda": 0.95,
+      "scale_mapping": "biased_softplus_1.0",
+      "use_tanh_normal": true,
+      "minibatch_advantage": false
+    },
+    "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+    "training_settings": {
+      "gamma": 0.99,
+      "lr": 0.0003,
+      "adam_eps": 1e-06,
+      "adam_extra_kwargs": {},
+      "clip_grad_norm": true,
+      "clip_grad_val": 5,
+      "on_policy_collected_frames_per_batch": 4096,
+      "on_policy_n_envs_per_worker": 64,
+      "on_policy_n_minibatch_iters": 15,
+      "on_policy_minibatch_size": 1024
+    },
+    "freeze_duration": 5,
+    "package_mass": 5.0,
+    "n_agents": 3,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3,
+    "actor_common": {
+      "hidden_dim": 64,
+      "embedding_dim": 16
+    }
+  },
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "vmas": "1.5.2",
+    "benchmarl": "1.5.2",
+    "torchrl": "0.10.1",
+    "tensordict": "0.10.0"
+  },
+  "protocol_sha256": "6e12cb43e3d0e8ef71caf2bfb04313966814fa409eb092800c44c545e02db769",
+  "runner_sha256": "072b5788e4559bca6b51ad5efd62a74b1eb8acb4b6a23f5e319ca3579d98e1ae"
+}

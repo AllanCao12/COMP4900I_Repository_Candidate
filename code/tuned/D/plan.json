@@ -1,0 +1,142 @@
+{
+  "method": "D",
+  "training_seed": 0,
+  "frames": 4096000,
+  "max_steps": 450,
+  "eval_probability": 0.05,
+  "trial_directory": ".",
+  "variants": {
+    "advnorm_lr_decay": {
+      "confirmation_id": 5,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "Preserve the best archived D64 recipe including advantage normalization; change only fixed LR to late decay to test late training regression."
+    },
+    "advnorm_lr_decay_retry01": {
+      "confirmation_id": 0,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "First complete 64-wide trial, fresh seed 0. Apply late LR decay to the archived advantage-normalized 64-wide baseline. Match the D128 round-3 schedule; the earlier partial first attempt remains archived."
+    },
+    "narrow_decay_lambda0925": {
+      "confirmation_id": 1,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From advnorm_lr_decay_retry01, change only GAE lambda .95 -> .925 to match the recipe with the best 128D tuning score (128D round 8); compare the same recipe at both widths.",
+      "algorithm": {
+        "lmbda": 0.925
+      }
+    },
+    "narrow_success_bonus5": {
+      "confirmation_id": 2,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_lambda0925, change only training reward by adding +5 on task success, shared by all three agents. Test fewer timeouts. Native reward and success/timeout rules unchanged at evaluation.",
+      "algorithm": {
+        "lmbda": 0.925
+      },
+      "success_bonus": 5.0
+    },
+    "narrow_entropy008_from_best": {
+      "confirmation_id": 3,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_success_bonus5, change only entropy coefficient .005 -> .008 to test whether more sustained exploration improves coordination in the 64-wide model.",
+      "algorithm": {
+        "lmbda": 0.925,
+        "entropy_coef": 0.008
+      },
+      "success_bonus": 5.0
+    },
+    "narrow_decay_start025": {
+      "confirmation_id": 4,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_success_bonus5, start the learning-rate decay at 25% instead of 40%, preserving both .0003 and the inherited final rate. Test whether earlier smaller updates preserve coordination late in training.",
+      "algorithm": {
+        "lmbda": 0.925
+      },
+      "success_bonus": 5.0,
+      "decay_start_fraction": 0.25
+    },
+    "narrow_ppo_epochs12": {
+      "confirmation_id": 5,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 12,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_start025, change only PPO epochs from 15 to 12 to test whether slightly fewer optimizer passes per rollout reduce late policy drift without undoing the training-only success bonus.",
+      "algorithm": {
+        "lmbda": 0.925
+      },
+      "success_bonus": 5.0,
+      "decay_start_fraction": 0.25
+    },
+    "narrow_success_bonus8": {
+      "confirmation_id": 6,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_start025, change only the terminal training success bonus from +5 to +8. Test whether a moderately stronger completion signal further reduces timeouts. No changes to evaluation.",
+      "algorithm": {
+        "lmbda": 0.925
+      },
+      "success_bonus": 8.0,
+      "decay_start_fraction": 0.25
+    },
+    "narrow_clip015": {
+      "confirmation_id": 7,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_start025, change only PPO clip epsilon from .20 to .15. This tests more conservative actor updates while preserving 15 epochs and the selected terminal reward.",
+      "algorithm": {
+        "lmbda": 0.925,
+        "clip_epsilon": 0.15
+      },
+      "success_bonus": 5.0,
+      "decay_start_fraction": 0.25
+    },
+    "narrow_lambda095_from_best": {
+      "confirmation_id": 8,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_start025, change only GAE lambda from .925 to .95. Test whether a longer advantage trace helps credit assignment for the +5 terminal bonus under the earlier decay schedule.",
+      "algorithm": {
+        "lmbda": 0.95
+      },
+      "success_bonus": 5.0,
+      "decay_start_fraction": 0.25
+    },
+    "narrow_success_bonus3": {
+      "confirmation_id": 9,
+      "normalize_actor_advantages": true,
+      "ppo_epochs": 15,
+      "learning_rate_schedule": "linear_after_40_percent",
+      "final_lr": 0.0001,
+      "why": "From narrow_decay_start025, change only the terminal training success bonus from +5 to +3. No bonus was worse, and +8 was worse under the selected early decay schedule; test a more moderate completion signal without changing score or environment.",
+      "algorithm": {
+        "lmbda": 0.925
+      },
+      "success_bonus": 3.0,
+      "decay_start_fraction": 0.25
+    }
+  },
+  "defer_confirmation": true
+}

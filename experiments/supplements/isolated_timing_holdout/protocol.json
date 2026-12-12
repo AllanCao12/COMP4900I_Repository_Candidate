@@ -1,0 +1,22 @@
+{
+  "question": "Does the earlier exploratory difference in rapid geometric support confirmation between real and matched native-derived actor inputs repeat on fresh layouts when one isolated fault is scheduled at a later step?",
+  "design_status": "The fixed policies, earlier step-41 diagnostic and its exploratory timing results were known when this follow-up was designed. The following trial selections and primary timing endpoint were fixed before any rollout for this follow-up. Engineering smoke layouts are separate from the analysis layouts.",
+  "methods": ["C", "D"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "training_frames": 4096000,
+  "layout_count_per_start": 18,
+  "starts": {
+    "101": {"scene_seed": 3094600, "freeze_seed": 3594600},
+    "201": {"scene_seed": 3094650, "freeze_seed": 3594650}
+  },
+  "layout_selection": "At each onset use the listed seed and its next 17 consecutive values. Offset modulo three selects the assigned robot, giving six assignments to each robot per onset. Different onsets have separate layout sets. Retain all assigned cases, and do not replace early terminal episodes.",
+  "runtime": "Use the archived full-budget real and parameter-matched native-derived C and D checkpoints, deterministic CPU policy actions, one Torch thread per worker, same native VMAS physics and no training. Branches share the exact same event-free trajectory through the action preceding onset or earlier termination. The fault uses the standard own-freeze flag and zero-action override for the assigned robot for five steps only. The sham never freezes. Observe up to 25 steps after scheduled actuation release.",
+  "freeze_steps": 5,
+  "support_persistence": 3,
+  "primary_post_release_steps": 10,
+  "followup_steps": 25,
+  "primary_endpoint": "Confirmation of geometric support by the assigned robot, defined as three consecutive below-beam supporting states, in the first 10 executed steps after scheduled release. Floor or goal termination before confirmation is a competing outcome; each remains in the same denominator. Confirmation can occur when support was maintained through the event.",
+  "primary_contrast": "For each method, onset and seed, compare the fault-minus-sham change in the 10-step confirmation rate with real and native-derived inputs on shared layouts still active at onset in both policies. Report individual seed effects, equal-weight averages across eligible paired seeds, and counts. Use each onset separately; their layout sets and policy-dependent risk sets differ. A method/seed with zero shared eligible layouts has no estimate and is disclosed. No model selection or formal hypothesis tests.",
+  "secondary_descriptive": ["The same confirmation contrast by post-release step 25", "Competing floor/goal outcomes separately at both windows", "Early pre-onset terminations and whole observed interval return", "Confirmation among agents with stable pre-event support followed by observed within-event support loss, interpreted conditionally because subset membership depends on the trajectory"],
+  "validation": "Require checkpoint and source SHA-256, archived actor parameter count and training signature, endpoint arithmetic, all specified matrix rows, exact paired prefix, per-step action override and schedule fidelity, all early terminations retained, and non-overlapping prior trial layout identifiers."
+}

@@ -1,0 +1,14 @@
+{
+  "archive_prior_case_tables_checked": 376,
+  "unique_scene_seeds": 30,
+  "unique_freeze_seeds": 30,
+  "scene_seed_range": [
+    3051719,
+    3051748
+  ],
+  "freeze_seed_range": [
+    3596731,
+    3596760
+  ],
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207"
+}

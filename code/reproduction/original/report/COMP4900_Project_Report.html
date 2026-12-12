@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COMP4900I Project Report</title><style>body{margin:0;background:#fff;color:#161e29;font:16px/1.55 Georgia,serif}
+main{max-width:52rem;margin:auto;padding:2.8rem 1.5rem}h1,h2,h3{font-family:Arial,sans-serif;line-height:1.2}
+h1{font-size:2.25rem;margin:0 0 .6rem}h2{margin:2rem 0 .65rem;color:#193d60;border-bottom:1px solid #dce4e9;padding-bottom:.35rem}
+h3{margin:1.5rem 0 .5rem}p{margin:.55rem 0 .95rem}table{width:100%;border-collapse:collapse;font:14px/1.4 Arial,sans-serif;margin:1rem 0}
+th,td{padding:.43rem .55rem;border-bottom:1px solid #dce4e9;text-align:right}th{background:#edf3f8}
+th:first-child,td:first-child{text-align:left}tr:nth-child(even) td{background:#f8fafc}figure{margin:1.2rem auto}svg{max-width:100%;height:auto;display:block;margin:auto}a{color:#174d78}.caption{font-size:14px;color:#33465a}
+@media print{main{max-width:none;padding:0}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}body{font-size:11pt}}</style></head><body><main>
+<h1>Cooperative Ball Transport Under Temporary Action Freezes</h1>
+<p>COMP4900I project report</p>
+<p>Allan Jialin Cao and Jia Ling Lin</p>
+<h2>Abstract</h2>
+<p>We study cooperative ball transport by three MAPPO agents in VMAS Balance. A shared-recipe factorial varies mixed-freeze training and a mean-pooled teammate encoder. The completed factorial uses seven training seeds at the clean and 20% endpoints. Mixed training reduced mean clean success under both actor designs. At a 20% freeze-start probability, its mean success differences for native-input actors were +6.9, +8.9 and +5.2 percentage points across the primary, second and fresh layout panels. The joint exploratory 95% bootstrap range excluded zero on the primary panel and included zero on the second and fresh panels. The clean and mixed encoder variants tied on the fresh panel. At matched actor size, D with real teammate input averaged +6.6, +6.3 and +1.0 percentage points above its native-derived control on the three panels. All three joint exploratory 95% ranges included zero. Later isolated faults showed a smaller mean deficit in ten-step geometric support confirmation with real inputs. With the payload mass increased by 25% on a second-panel subset, success fell from 29.3% to 8.6% for D and from 21.4% to 3.6% for its input control. The results quantify completion and geometric support in the tested simulator conditions.</p>
+<h2>1. Introduction</h2>
+<p>Carrying a load on a shared beam requires robots to coordinate both movement and support. When one robot temporarily loses actuation, the remaining robots must keep the load stable while continuing toward the goal. A simulator lets us test this disturbance repeatedly under matched starting conditions. We ask three questions: does mixed-freeze training trade clean performance for resilience under heavier interruptions, does the teammate observation and encoder help, and which failure modes limit completion? Separately tuned policies provide context; the shared-recipe factorial comparison is the main evidence for the first two questions.</p>
+<h2>2. Background</h2>
+<p>Proximal policy optimization (PPO) limits the incentive for large policy changes through a clipped surrogate objective [1]. MAPPO adapts PPO to cooperative multi-agent problems by using a centralized value critic during training and decentralized actor inputs during execution [2]. We use generalized advantage estimation (GAE) to form advantage targets [3] and implement the variants in BenchMARL [4] with VMAS for vectorized two-dimensional physics [5]. For teammate information, we use a shared encoder followed by mean pooling. This design is inspired by Deep Sets [6]: changing the order of the two teammate observations leaves their pooled embedding unchanged.</p>
+<p>Prior work on teammate malfunction uses learned inter-agent relationships to help teams adapt [7]. Our question is whether relative teammate motion and exposure to randomized freezes help a fixed MAPPO policy complete a cooperative transport task. Li et al. distinguish maintaining performance during disturbances from recovering afterward [8]. We measure task completion under repeated freezes separately from the return of geometric support after an individual agent regains control. The repeated-freeze diagnostic includes interruptions that can preempt recovery. Separate isolated-fault replays measure the timing of geometric support following one interruption.</p>
+<h2>3. Model</h2>
+<h3>3.1 Task and intervention</h3>
+<p>Three agents move a ball supported by a beam to a goal, starting from the native randomized VMAS Balance layout. The default package mass is 5 (simulator units). Section 4.19 tests sensitivity to a mass of 6.25. During each simulator step, each agent requests a continuous two-dimensional action in [-1, 1]². With no event in progress, a Bernoulli trial with parameter p starts a freeze and chooses one agent uniformly. A freeze lasts five simulator steps including the triggering step, unless the episode ends sooner. A new event can start immediately after the preceding one. Only the frozen agent&#x27;s executed input is set to zero. Its observations, inertia and contacts continue to evolve. The simulator state includes the physical state, the active agent, the freeze timer, the episode&#x27;s value of p and the step counter. The joint transition advances physics using the overridden actions. Each policy conditions on the agent&#x27;s own observation, and the team objective is to maximize expected discounted shared return. The scheduler publishes the actor&#x27;s own freeze flag before the action for that step. Teammates&#x27; flags, the remaining duration and p are hidden from the actor. This design assumes immediate knowledge of one&#x27;s own actuation loss. The trigger probability p is evaluated on steps with no active freeze.</p>
+<p>Let d_t be the ball-to-goal distance. The native shared reward is progress, 100(d_t − d_{t+1}), with a −10 penalty on ground contact. We classify beam or ball contact with the floor as failure, ball–goal overlap in the absence of failure as success, and reaching 450 steps without either terminal event as timeout. Evaluation uses the native reward for all configurations. In the earlier, separately tuned comparison, D alone adds +5 on successful training transitions. The unified comparison uses the native reward for all four methods during both training and evaluation.</p>
+<h3>3.2 Observations and architecture</h3>
+<p>For each configuration, all three agents use the same actor parameters, with no explicit messages or agent-specific policy. All four configurations share the same native observation and own-status input. The table separates the actor&#x27;s execution-time information from the training-only centralized critic input.</p>
+<table><tr><th>Input block</th><th>Contents</th><th>Scope</th></tr><tbody><tr><td>Native physical observation (16 scalars)</td><td>Own position and velocity (4); own position minus ball and beam positions (4); ball position minus goal position (2); ball and beam velocities (4); beam angular velocity and beam orientation modulo pi (2).</td><td>All actors; the critic concatenates one such block per agent.</td></tr><tr><td>Own freeze flag (1 scalar)</td><td>Whether this agent&#x27;s requested action is overridden at this step.</td><td>All actors, including A and C at test time; not the critic.</td></tr><tr><td>Relative teammate motion (2 x 4 scalars)</td><td>Teammate position minus own position and teammate velocity minus own velocity, for each of the two teammates.</td><td>C and D actors only; no explicit teammate IDs or freeze flags.</td></tr></tbody></table>
+<p>A and B feed 17 scalars to the actor head. C and D start with 25 raw scalars. A shared 4-to-32-to-16 Tanh encoder maps each teammate vector; averaging the two embeddings yields a 16-feature vector. Concatenating it with the 17 common inputs gives 33 actor-head features. Swapping the rows leaves the pooled embedding unchanged. All four actor heads have two 64-unit Tanh hidden layers and parameterize a bounded continuous action distribution. The original proposal described a teammate-encoded critic. The training-only centralized critic follows the updated presentation. It receives 48 native scalars (3 x 16) and uses two 64-unit Tanh hidden layers. No actor receives the start probability or remaining duration.</p>
+<p>The same per-agent flag drives both observation and override on that step. Every agent whose action is applied sees its own flag at zero. For a fixed feedforward policy with an unchanged override, clamping that input to zero at evaluation would therefore leave executed deterministic actions unchanged. This does not predict the effect of retraining without the flag. Active agents can react to visible physical motion instead.</p>
+<p>The additional inputs may help a policy respond to a teammate&#x27;s motion before the beam tilts, but the native inputs already expose tilt and angular velocity. Small gains would not show that teammate sensing is irrelevant: the experiment changes both the information and how it is encoded, and teammate motion alone does not uniquely identify a freeze.</p>
+<h3>3.3 Optimization and earlier tuned configurations</h3>
+<p>PPO retains each requested action and its recorded policy log probability. An agent-step whose action was overridden contributes zero to the direct policy and entropy losses. The reduction and any actor advantage normalization use the included terms. GAE and critic targets retain every transition. Goal and floor outcomes are terminal states. A step-limit timeout is a truncation. The value estimator can bootstrap at a truncation, and its advantage trace stops at either boundary. The same freeze mask rule applies to the original four methods. Original A and C retain every actor term during training because their scheduled freeze probability is zero.</p>
+<table><tr><th>Method</th><th>Teammate encoder</th><th>Training p</th><th>GAE λ</th><th>Actor adv. normalization</th><th>Learning rate</th><th>Train-only success bonus</th></tr><tbody><tr><td>A (baseline)</td><td>No</td><td>0</td><td>.950</td><td>No</td><td>.0003 fixed</td><td>0</td></tr><tr><td>B</td><td>No</td><td>Mixed</td><td>.950</td><td>Yes</td><td>.0003 → .0001</td><td>0</td></tr><tr><td>C</td><td>Yes</td><td>0</td><td>.900</td><td>No</td><td>.0003 fixed</td><td>0</td></tr><tr><td>D</td><td>Yes</td><td>Mixed</td><td>.925</td><td>Yes</td><td>.0003 → .0001</td><td>+5</td></tr></tbody></table>
+<p>Mixed means sampling p uniformly from {0, .01, .05, .10, .20} at each episode reset. B and D start the linear learning-rate decay after the first 25% of the frame budget. Common settings include γ=.99, PPO clip=.20, entropy coefficient=.005, 15 PPO epochs, a 4,096-frame batch (64 environments × 64 steps), and 1,024-frame minibatches. All runs start from fresh weights for their training seed. The recipes were developed on earlier scenarios and locked before formal evaluation. Because some optimizer settings and the training reward differ, comparisons are between complete configurations rather than controlled estimates of the separate effects of freeze exposure, teammate sensing or reward shaping.</p>
+<h2>4. Experiments</h2>
+<p>In the earlier tuned comparison (Sections 4.1 and 4.2), each method uses the checkpoint at 4,096,000 environment frames for three independent training seeds (0, 1 and 2). At each of four evaluation rates (0%, 5%, 10%, 20%), we run 100 cases per checkpoint, yielding 4,800 episode evaluations. The same 100 scenario seed/freeze seed pairs are reused across all 12 checkpoints and all rates; this pairs scenario draws but does not guarantee the same realized event schedule across rates or different episode lengths. The test pairs were not used for recipe selection. Evaluation has no learning, uses deterministic actions, and preserves the 450-step horizon. The 1% condition from the planning document is in the mixed-training distribution. Section 4.14 evaluates it with the unified policies.</p>
+<p>Policy labels A–D are shorthand for the four configurations, not single checkpoint files. The appendix identifies the files underlying both comparisons and the pilot.</p>
+<p>The primary metrics are task success and undiscounted team return, counting the shared reward once per step. The tuned comparison summarizes three seed-level scores. The original unified rate sweep summarizes five. Section 4.18 completes a seven-seed comparison at the clean and 20% endpoints. Reusing scenes across policies pairs the evaluations, and the units of training replication are the fitted seeds. We report floor failures and timeouts separately. A terminal event on step 450 supersedes timeout; if floor contact and target overlap coincide, floor failure takes precedence. The realized frozen-step fraction counts simulator steps with any agent frozen, divided by the episode length and averaged across episodes. The behavioral diagnostics use beam tilt, projected spacing imbalance and the return of geometric support after control resumes (three consecutive contacts from below, using gap tolerance 0.01). This metric also counts re-confirmed support when contact was never lost; an interrupted event is recorded separately. These proxies are descriptive and conditioned on the observed trajectories. Unrecovered or interrupted events are not assigned a zero recovery time.</p>
+<h3>4.1 Success and return in the earlier tuned comparison</h3>
+<table><tr><th>Freeze-start probability</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tbody><tr><td>0%</td><td>82.0 ± 12.1</td><td>49.7 ± 14.0</td><td>76.0 ± 13.9</td><td>60.0 ± 5.6</td></tr><tr><td>5%</td><td>68.0 ± 12.5</td><td>47.7 ± 14.0</td><td>67.3 ± 9.1</td><td>60.3 ± 1.5</td></tr><tr><td>10%</td><td>55.0 ± 7.0</td><td>42.3 ± 13.7</td><td>53.0 ± 3.0</td><td>50.0 ± 2.6</td></tr><tr><td>20%</td><td>34.3 ± 4.2</td><td>39.0 ± 6.2</td><td>31.3 ± 8.0</td><td>39.0 ± 1.7</td></tr></tbody></table>
+<p>Table 1. Episode success (%), mean ± sample standard deviation across training seeds, with 100 episodes per seed and condition.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 465" width="760" height="465" role="img">
+<title>Task success under action freezes</title><desc>Results across 3 training seeds and 100 matched episodes per seed and condition. Error bars show one sample standard deviation across seeds.</desc>
+<rect width="760" height="465" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#142338">
+<text x="104" y="38" font-weight="bold" font-size="23">Task success under action freezes</text>
+<text x="104" y="62" font-size="13" fill="#465565">Mean ± sample SD across three training seeds · 100 episodes per seed and condition</text>
+<path d="M104 355.0 H696" stroke="#dce3e9"/><text x="92" y="359.0" text-anchor="end" font-size="13">0</text>
+<path d="M104 301.8 H696" stroke="#dce3e9"/><text x="92" y="305.8" text-anchor="end" font-size="13">20</text>
+<path d="M104 248.6 H696" stroke="#dce3e9"/><text x="92" y="252.6" text-anchor="end" font-size="13">40</text>
+<path d="M104 195.4 H696" stroke="#dce3e9"/><text x="92" y="199.4" text-anchor="end" font-size="13">60</text>
+<path d="M104 142.2 H696" stroke="#dce3e9"/><text x="92" y="146.2" text-anchor="end" font-size="13">80</text>
+<path d="M104 89.0 H696" stroke="#dce3e9"/><text x="92" y="93.0" text-anchor="end" font-size="13">100</text>
+<path d="M129.0 355 v6" stroke="#33465a"/><text x="129.0" y="379" text-anchor="middle" font-size="14">0%</text>
+<path d="M264.5 355 v6" stroke="#33465a"/><text x="264.5" y="379" text-anchor="middle" font-size="14">5%</text>
+<path d="M400.0 355 v6" stroke="#33465a"/><text x="400.0" y="379" text-anchor="middle" font-size="14">10%</text>
+<path d="M671.0 355 v6" stroke="#33465a"/><text x="671.0" y="379" text-anchor="middle" font-size="14">20%</text>
+<path d="M104 89 V355 H696" fill="none" stroke="#33465a" stroke-width="1.3"/>
+<text x="400.0" y="402" text-anchor="middle" font-size="15">Freeze-start probability per eligible step</text>
+<text transform="translate(35 222.0) rotate(-90)" text-anchor="middle" font-size="15">Success (%)</text>
+<path d="M117.0 104.62921396306749 h6 M120.0 104.62921396306749 V169.1307860369325 M117.0 169.1307860369325 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="117.0" cy="107.61999999999998" r="2" fill="#196298" opacity=".42"/>
+<circle cx="120.0" cy="171.46" r="2" fill="#196298" opacity=".42"/>
+<circle cx="123.0" cy="131.56" r="2" fill="#196298" opacity=".42"/>
+<path d="M252.5 140.79029553086318 h6 M255.5 140.79029553086318 V207.44970446913683 M252.5 207.44970446913683 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="252.5" cy="142.2" r="2" fill="#196298" opacity=".42"/>
+<circle cx="255.5" cy="208.7" r="2" fill="#196298" opacity=".42"/>
+<circle cx="258.5" cy="171.46" r="2" fill="#196298" opacity=".42"/>
+<path d="M388.0 190.08 h6 M391.0 190.08 V227.32 M388.0 227.32 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="388.0" cy="190.08" r="2" fill="#196298" opacity=".42"/>
+<circle cx="391.0" cy="227.32" r="2" fill="#196298" opacity=".42"/>
+<circle cx="394.0" cy="208.7" r="2" fill="#196298" opacity=".42"/>
+<path d="M659.0 252.5988702161735 h6 M662.0 252.5988702161735 V274.7477964504932 M659.0 274.7477964504932 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="659.0" cy="251.26" r="2" fill="#196298" opacity=".42"/>
+<circle cx="662.0" cy="267.22" r="2" fill="#196298" opacity=".42"/>
+<circle cx="665.0" cy="272.54" r="2" fill="#196298" opacity=".42"/>
+<polyline points="120.0,136.88000000000002 255.5,174.11999999999998 391.0,208.7 662.0,263.6733333333333" fill="none" stroke="#196298" stroke-width="2.3" />
+<circle cx="120.0" cy="136.88000000000002" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="255.5" cy="174.11999999999998" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="391.0" cy="208.7" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="662.0" cy="263.6733333333333" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<path d="M135 434 h30" stroke="#196298" stroke-width="2"/>
+<circle cx="150" cy="434" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<text x="172" y="439" font-size="14">Method A</text>
+<path d="M123.0 185.61501345228226 h6 M126.0 185.61501345228226 V260.1583198810511 M123.0 260.1583198810511 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="123.0" cy="192.74" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="126.0" cy="211.35999999999999" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="129.0" cy="264.56" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M258.5 190.93501345228225 h6 M261.5 190.93501345228225 V265.4783198810511 M258.5 265.4783198810511 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="258.5" cy="190.08" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="261.5" cy="229.98000000000002" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="264.5" cy="264.56" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M394.0 206.08327779312057 h6 M397.0 206.08327779312057 V278.70338887354603 M394.0 278.70338887354603 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="394.0" cy="203.38000000000002" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="397.0" cy="248.6" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="400.0" cy="275.2" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M665.0 234.64830532426026 h6 M668.0 234.64830532426026 V267.8716946757397 M665.0 267.8716946757397 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="665.0" cy="232.64" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="668.0" cy="264.56" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="671.0" cy="256.58" r="2" fill="#B64C24" opacity=".42"/>
+<polyline points="126.0,222.88666666666668 261.5,228.20666666666668 397.0,242.39333333333332 668.0,251.26" fill="none" stroke="#B64C24" stroke-width="2.3" />
+<rect x="121.0" y="217.88666666666668" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="256.5" y="223.20666666666668" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="392.0" y="237.39333333333332" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="663.0" y="246.26" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<path d="M260 434 h30" stroke="#B64C24" stroke-width="2"/>
+<rect x="270" y="429" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<text x="297" y="439" font-size="14">Method B</text>
+<path d="M129.0 115.88609898806354 h6 M132.0 115.88609898806354 V189.79390101193647 M129.0 189.79390101193647 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="129.0" cy="176.78" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="132.0" cy="110.28" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="135.0" cy="171.46" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M264.5 151.7571005424993 h6 M267.5 151.7571005424993 V200.0295661241674 M264.5 200.0295661241674 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="264.5" cy="179.44" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="267.5" cy="150.18" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="270.5" cy="198.06" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M400.0 206.04 h6 M403.0 206.04 V222.0 M400.0 222.0 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="400.0" cy="206.04" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="403.0" cy="214.01999999999998" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="406.0" cy="222.0" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M671.0 250.317988636485 h6 M674.0 250.317988636485 V292.98867803018163 M671.0 292.98867803018163 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="671.0" cy="251.26" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="674.0" cy="293.82" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="677.0" cy="269.88" r="2" fill="#0C7C67" opacity=".42"/>
+<polyline points="132.0,152.84 267.5,175.89333333333335 403.0,214.01999999999998 674.0,271.6533333333333" fill="none" stroke="#0C7C67" stroke-width="2.3" />
+<polygon points="132.0,146.84 138.0,152.84 132.0,158.84 126.0,152.84" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="267.5,169.89333333333335 273.5,175.89333333333335 267.5,181.89333333333335 261.5,175.89333333333335" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="403.0,208.01999999999998 409.0,214.01999999999998 403.0,220.01999999999998 397.0,214.01999999999998" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="674.0,265.6533333333333 680.0,271.6533333333333 674.0,277.6533333333333 668.0,271.6533333333333" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<path d="M385 434 h30" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="400,428 406,434 400,440 394,434" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<text x="422" y="439" font-size="14">Method C</text>
+<path d="M135.0 180.58974679487216 h6 M138.0 180.58974679487216 V210.21025320512786 M135.0 210.21025320512786 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="135.0" cy="179.44" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="138.0" cy="208.7" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="141.0" cy="198.06" r="2" fill="#77449E" opacity=".42"/>
+<path d="M270.5 190.45011621713914 h6 M273.5 190.45011621713914 V198.5765504495275 M270.5 198.5765504495275 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="270.5" cy="190.08" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="273.5" cy="195.4" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="276.5" cy="198.06" r="2" fill="#77449E" opacity=".42"/>
+<path d="M406.0 214.9623015125682 h6 M409.0 214.9623015125682 V229.0376984874318 M406.0 229.0376984874318 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="406.0" cy="219.34" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="409.0" cy="229.98000000000002" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="412.0" cy="216.68" r="2" fill="#77449E" opacity=".42"/>
+<path d="M677.0 246.65274485186677 h6 M680.0 246.65274485186677 V255.8672551481332 M677.0 255.8672551481332 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="677.0" cy="253.92000000000002" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="680.0" cy="253.92000000000002" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="683.0" cy="245.94" r="2" fill="#77449E" opacity=".42"/>
+<polyline points="138.0,195.4 273.5,194.51333333333332 409.0,222.0 680.0,251.26" fill="none" stroke="#77449E" stroke-width="2.3" />
+<polygon points="138.0,189.4 144.0,200.4 132.0,200.4" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="273.5,188.51333333333332 279.5,199.51333333333332 267.5,199.51333333333332" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="409.0,216.0 415.0,227.0 403.0,227.0" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="680.0,245.26 686.0,256.26 674.0,256.26" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<path d="M510 434 h30" stroke="#77449E" stroke-width="2"/>
+<polygon points="525,428 531,439 519,439" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<text x="547" y="439" font-size="14">Method D</text>
+</g></svg></figure>
+<p>Figure 1. Task success at each tested freeze-start probability. Small points are individual training seeds; whiskers are ±1 sample standard deviation, not confidence intervals.</p>
+<p>A led at the three lower probabilities. C ran close to A at 5% (67.3% vs. 68.0%), while the advantage did not reverse at higher p. At 20%, B and D each succeeded in 117 of 300 episodes, 14 more than A and 23 more than C. The mean drop from 0% to 20% was 47.7 percentage points for A and 44.7 for C, versus 10.7 for B and 21.0 for D. That smaller decline coincided with lower starting performance: at 0%, B and D trailed A by 32.3 and 22.0 points, respectively. A&#x27;s lead is therefore specific to the tested lower rates; the mixed configurations did not dominate overall.</p>
+<table><tr><th>Freeze-start probability</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tbody><tr><td>0%</td><td>141.3 ± 2.2</td><td>137.4 ± 6.9</td><td>141.1 ± 2.9</td><td>140.5 ± 0.6</td></tr><tr><td>5%</td><td>138.5 ± 2.1</td><td>137.7 ± 5.0</td><td>140.1 ± 3.3</td><td>140.9 ± 0.8</td></tr><tr><td>10%</td><td>134.6 ± 2.7</td><td>132.8 ± 6.3</td><td>134.9 ± 4.5</td><td>137.5 ± 1.6</td></tr><tr><td>20%</td><td>125.1 ± 3.8</td><td>126.9 ± 5.8</td><td>124.2 ± 7.2</td><td>130.8 ± 2.3</td></tr></tbody></table>
+<p>Table 2. Undiscounted shared team return, mean ± sample standard deviation across training seeds.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 465" width="760" height="465" role="img">
+<title>Team return under action freezes</title><desc>Results across 3 training seeds and 100 matched episodes per seed and condition. Error bars show one sample standard deviation across seeds.</desc>
+<rect width="760" height="465" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#142338">
+<text x="104" y="38" font-weight="bold" font-size="23">Team return under action freezes</text>
+<text x="104" y="62" font-size="13" fill="#465565">Mean ± sample SD across three training seeds · 100 episodes per seed and condition</text>
+<path d="M104 355.0 H696" stroke="#dce3e9"/><text x="92" y="359.0" text-anchor="end" font-size="13">100</text>
+<path d="M104 266.33333333333337 H696" stroke="#dce3e9"/><text x="92" y="270.33333333333337" text-anchor="end" font-size="13">120</text>
+<path d="M104 177.66666666666669 H696" stroke="#dce3e9"/><text x="92" y="181.66666666666669" text-anchor="end" font-size="13">140</text>
+<path d="M104 89.0 H696" stroke="#dce3e9"/><text x="92" y="93.0" text-anchor="end" font-size="13">160</text>
+<path d="M129.0 355 v6" stroke="#33465a"/><text x="129.0" y="379" text-anchor="middle" font-size="14">0%</text>
+<path d="M264.5 355 v6" stroke="#33465a"/><text x="264.5" y="379" text-anchor="middle" font-size="14">5%</text>
+<path d="M400.0 355 v6" stroke="#33465a"/><text x="400.0" y="379" text-anchor="middle" font-size="14">10%</text>
+<path d="M671.0 355 v6" stroke="#33465a"/><text x="671.0" y="379" text-anchor="middle" font-size="14">20%</text>
+<path d="M104 89 V355 H696" fill="none" stroke="#33465a" stroke-width="1.3"/>
+<text x="400.0" y="402" text-anchor="middle" font-size="15">Freeze-start probability per eligible step</text>
+<text transform="translate(35 222.0) rotate(-90)" text-anchor="middle" font-size="15">Undiscounted team return</text>
+<path d="M117.0 161.94996249909227 h6 M120.0 161.94996249909227 V181.6768430801992 M117.0 181.6768430801992 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="117.0" cy="180.7774861882528" r="2" fill="#196298" opacity=".42"/>
+<circle cx="120.0" cy="173.41587922922764" r="2" fill="#196298" opacity=".42"/>
+<circle cx="123.0" cy="161.24684295145664" r="2" fill="#196298" opacity=".42"/>
+<path d="M252.5 175.092108159457 h6 M255.5 175.092108159457 V193.32053195183042 M252.5 193.32053195183042 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="252.5" cy="193.70478745778408" r="2" fill="#196298" opacity=".42"/>
+<circle cx="255.5" cy="183.38177694702145" r="2" fill="#196298" opacity=".42"/>
+<circle cx="258.5" cy="175.53239576212562" r="2" fill="#196298" opacity=".42"/>
+<path d="M388.0 189.60217331756996 h6 M391.0 189.60217331756996 V213.3871743997151 M388.0 213.3871743997151 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="388.0" cy="215.2228677266439" r="2" fill="#196298" opacity=".42"/>
+<circle cx="391.0" cy="194.34059595743818" r="2" fill="#196298" opacity=".42"/>
+<circle cx="394.0" cy="194.92055789184565" r="2" fill="#196298" opacity=".42"/>
+<path d="M659.0 226.87720141012971 h6 M662.0 226.87720141012971 V260.8678392240256 M659.0 260.8678392240256 h6" stroke="#196298" opacity=".53" fill="none"/>
+<circle cx="659.0" cy="262.4018512903849" r="2" fill="#196298" opacity=".42"/>
+<circle cx="662.0" cy="229.00974934641525" r="2" fill="#196298" opacity=".42"/>
+<circle cx="665.0" cy="240.20596031443276" r="2" fill="#196298" opacity=".42"/>
+<polyline points="120.0,171.81340278964575 255.5,184.2063200556437 391.0,201.49467385864256 662.0,243.8725203170776" fill="none" stroke="#196298" stroke-width="2.3" />
+<circle cx="120.0" cy="171.81340278964575" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="255.5" cy="184.2063200556437" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="391.0" cy="201.49467385864256" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<circle cx="662.0" cy="243.8725203170776" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<path d="M135 434 h30" stroke="#196298" stroke-width="2"/>
+<circle cx="150" cy="434" r="5" stroke="#196298" fill="white" opacity="1" stroke-width="2"/>
+<text x="172" y="439" font-size="14">Method A</text>
+<path d="M123.0 158.38874095635956 h6 M126.0 158.38874095635956 V219.9097467806604 M123.0 219.9097467806604 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="123.0" cy="169.7642740147909" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="126.0" cy="173.06624146270752" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="129.0" cy="224.61721612803137" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M258.5 165.5158418882736 h6 M261.5 165.5158418882736 V210.17422781557013 M258.5 210.17422781557013 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="258.5" cy="172.32650033060708" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="261.5" cy="177.7724717763265" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="264.5" cy="213.43613244883218" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M394.0 181.8640471142037 h6 M397.0 181.8640471142037 V237.6567811447348 M394.0 237.6567811447348 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="394.0" cy="187.49308647918704" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="397.0" cy="200.73640244038899" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="400.0" cy="241.05175346883138" r="2" fill="#B64C24" opacity=".42"/>
+<path d="M665.0 210.0070277118284 h6 M668.0 210.0070277118284 V261.37334430423056 M665.0 261.37334430423056 h6" stroke="#B64C24" opacity=".53" fill="none"/>
+<circle cx="665.0" cy="214.45653072102866" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="668.0" cy="228.37733065287273" r="2" fill="#B64C24" opacity=".42"/>
+<circle cx="671.0" cy="264.2366966501871" r="2" fill="#B64C24" opacity=".42"/>
+<polyline points="126.0,189.14924386850996 261.5,187.84503485192187 397.0,209.7604141294692 668.0,235.6901860080295" fill="none" stroke="#B64C24" stroke-width="2.3" />
+<rect x="121.0" y="184.14924386850996" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="256.5" y="182.84503485192187" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="392.0" y="204.7604141294692" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<rect x="663.0" y="230.6901860080295" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<path d="M260 434 h30" stroke="#B64C24" stroke-width="2"/>
+<rect x="270" y="429" width="10" height="10" fill="white" stroke="#B64C24" opacity="1" stroke-width="2"/>
+<text x="297" y="439" font-size="14">Method B</text>
+<path d="M129.0 160.24343170902364 h6 M132.0 160.24343170902364 V185.65692763037262 M129.0 185.65692763037262 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="129.0" cy="183.2192431513469" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="132.0" cy="158.73979011027026" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="135.0" cy="176.89150574747725" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M264.5 162.35040082778474 h6 M267.5 162.35040082778474 V192.0492097017968 M264.5 192.0492097017968 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="264.5" cy="177.90758000437413" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="267.5" cy="162.00916948699944" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="270.5" cy="191.68266630299885" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M400.0 180.18569566571546 h6 M403.0 180.18569566571546 V220.367224342626 M400.0 220.367224342626 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="400.0" cy="202.37475201670324" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="403.0" cy="179.21889852650963" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="406.0" cy="219.23572946929934" r="2" fill="#0C7C67" opacity=".42"/>
+<path d="M671.0 215.80839425955176 h6 M674.0 215.80839425955176 V279.471494456404 M671.0 279.471494456404 h6" stroke="#0C7C67" opacity=".53" fill="none"/>
+<circle cx="671.0" cy="244.04931720733646" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="674.0" cy="217.75595665995274" r="2" fill="#0C7C67" opacity=".42"/>
+<circle cx="677.0" cy="281.1145592066447" r="2" fill="#0C7C67" opacity=".42"/>
+<polyline points="132.0,172.95017966969812 267.5,177.19980526479077 403.0,200.27646000417073 674.0,247.63994435797792" fill="none" stroke="#0C7C67" stroke-width="2.3" />
+<polygon points="132.0,166.95017966969812 138.0,172.95017966969812 132.0,178.95017966969812 126.0,172.95017966969812" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="267.5,171.19980526479077 273.5,177.19980526479077 267.5,183.19980526479077 261.5,177.19980526479077" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="403.0,194.27646000417073 409.0,200.27646000417073 403.0,206.27646000417073 397.0,200.27646000417073" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<polygon points="674.0,241.63994435797792 680.0,247.63994435797792 674.0,253.63994435797792 668.0,247.63994435797792" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<path d="M385 434 h30" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="400,428 406,434 400,440 394,434" fill="white" stroke="#0C7C67" opacity="1" stroke-width="2"/>
+<text x="422" y="439" font-size="14">Method C</text>
+<path d="M135.0 172.8446265611689 h6 M138.0 172.8446265611689 V178.08590582137236 M135.0 178.08590582137236 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="135.0" cy="173.90655383300782" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="138.0" cy="178.4908556416829" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="141.0" cy="173.9983890991211" r="2" fill="#77449E" opacity=".42"/>
+<path d="M270.5 170.21030692644882 h6 M273.5 170.21030692644882 V177.06939322478283 M270.5 177.06939322478283 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="270.5" cy="174.1358372472127" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="273.5" cy="176.79439433034267" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="276.5" cy="169.989318649292" r="2" fill="#77449E" opacity=".42"/>
+<path d="M406.0 181.55578873741496 h6 M409.0 181.55578873741496 V195.74521726437538 M406.0 195.74521726437538 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="406.0" cy="190.91157741292324" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="409.0" cy="194.33910264333085" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="412.0" cy="180.70082894643153" r="2" fill="#77449E" opacity=".42"/>
+<path d="M677.0 208.23886871321577 h6 M680.0 208.23886871321577 V228.67425128020602 M677.0 228.67425128020602 h6" stroke="#77449E" opacity=".53" fill="none"/>
+<circle cx="677.0" cy="225.57425898488364" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="680.0" cy="223.04663595326744" r="2" fill="#77449E" opacity=".42"/>
+<circle cx="683.0" cy="206.7487850519816" r="2" fill="#77449E" opacity=".42"/>
+<polyline points="138.0,175.46526619127064 273.5,173.6398500756158 409.0,188.65050300089516 680.0,218.4565599967109" fill="none" stroke="#77449E" stroke-width="2.3" />
+<polygon points="138.0,169.46526619127064 144.0,180.46526619127064 132.0,180.46526619127064" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="273.5,167.6398500756158 279.5,178.6398500756158 267.5,178.6398500756158" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="409.0,182.65050300089516 415.0,193.65050300089516 403.0,193.65050300089516" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<polygon points="680.0,212.4565599967109 686.0,223.4565599967109 674.0,223.4565599967109" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<path d="M510 434 h30" stroke="#77449E" stroke-width="2"/>
+<polygon points="525,428 531,439 519,439" fill="white" stroke="#77449E" opacity="1" stroke-width="2"/>
+<text x="547" y="439" font-size="14">Method D</text>
+</g></svg></figure>
+<p>Figure 2. Team return under the same evaluation reward for all four configurations. The D training bonus is excluded for every plotted point.</p>
+<p>D had the highest mean team return at the three nonzero rates, despite lower success than A at 5% and 10%. The native reward values progress toward the goal as well as penalizing floor contact, so an unsuccessful episode can still earn substantial return. At 20%, D scored 130.8 versus B&#x27;s 126.9 while matching B&#x27;s success count. In the clean condition, the observed seed-level ranges were 69% to 93% for A and 67% to 92% for C. In contrast, the observed D success rates at 20% were 38%, 38% and 41%. Three seeds are too few to establish that D is intrinsically less variable.</p>
+<p>The progress terms cancel when summed over an episode: the undiscounted native return is 100 times the reduction in ball-to-goal distance, minus 10 if the episode ends on floor contact. There is no separate speed term. In the earlier tuned comparison at 20%, D&#x27;s mean return exceeded B&#x27;s by 3.89 despite equal success counts. Only 0.37 units came from 11 fewer floor failures out of 300. With matched starting layouts, the remaining 3.52 units correspond to ending approximately 0.035 simulator units closer to the goal on average across all outcomes; this calculation does not isolate timeouts.</p>
+<h3>4.2 Failure modes and behavioral diagnostics in the earlier tuned comparison</h3>
+<table><tr><th>Method</th><th>Freeze p</th><th>Success</th><th>Floor failure</th><th>Timeout</th><th>Mean frozen-step exposure</th></tr><tbody><tr><td>A</td><td>0%</td><td>246</td><td>4</td><td>50</td><td>0.0%</td></tr><tr><td>A</td><td>5%</td><td>204</td><td>7</td><td>89</td><td>20.9%</td></tr><tr><td>A</td><td>10%</td><td>165</td><td>8</td><td>127</td><td>35.6%</td></tr><tr><td>A</td><td>20%</td><td>103</td><td>13</td><td>184</td><td>55.1%</td></tr><tr><td>B</td><td>0%</td><td>149</td><td>5</td><td>146</td><td>0.0%</td></tr><tr><td>B</td><td>5%</td><td>143</td><td>4</td><td>153</td><td>21.0%</td></tr><tr><td>B</td><td>10%</td><td>127</td><td>10</td><td>163</td><td>35.7%</td></tr><tr><td>B</td><td>20%</td><td>117</td><td>14</td><td>169</td><td>55.4%</td></tr><tr><td>C</td><td>0%</td><td>228</td><td>1</td><td>71</td><td>0.0%</td></tr><tr><td>C</td><td>5%</td><td>202</td><td>2</td><td>96</td><td>20.9%</td></tr><tr><td>C</td><td>10%</td><td>159</td><td>6</td><td>135</td><td>35.8%</td></tr><tr><td>C</td><td>20%</td><td>94</td><td>15</td><td>191</td><td>55.3%</td></tr><tr><td>D</td><td>0%</td><td>180</td><td>0</td><td>120</td><td>0.0%</td></tr><tr><td>D</td><td>5%</td><td>181</td><td>1</td><td>118</td><td>21.0%</td></tr><tr><td>D</td><td>10%</td><td>150</td><td>2</td><td>148</td><td>35.7%</td></tr><tr><td>D</td><td>20%</td><td>117</td><td>3</td><td>180</td><td>55.3%</td></tr></tbody></table>
+<p>Table 3. Outcomes over 300 evaluations per method and rate; exposure is averaged over the individual episodes.</p>
+<p>Timeouts were the dominant unsuccessful outcome (2,140 of 2,235 unsuccessful episodes, or 95.7%). The low floor-failure count of D is therefore not equivalent to high completion reliability. At 20% p, about 55% of team steps had one agent frozen, rather than 20%. For a fixed p &gt; 0 and k-step events, an uninterrupted run has on average (1 - p)/p unfrozen steps between events, giving a long-run frozen fraction of kp / (1 + (k - 1)p). For k = 5, this predicts 20.8%, 35.7% and 55.6% exposure at p = 5%, 10% and 20%, respectively. The measured rates are similar across configurations. Finite episodes and early termination can shift them away from the long-run values.</p>
+<p>We also logged absolute beam tilt, projected spacing imbalance, the distance between the projected ball position and the centre of geometrically supporting agents, and event-level support recovery. Re-confirmed support occurred for 28–30% of logged freezes at 20% p (depending on method), versus 68–70% at 5%. This comparison does not show that recovery itself slowed: the opportunity to confirm support changes with interruption frequency, and a new freeze can interrupt tracking before support is confirmed. Conditional recovery time among completed events alone would omit interrupted events. We make no causal claim that spacing, tilt or recovery drove the success differences.</p>
+<h3>4.3 Development, challenges and reproducibility</h3>
+<p>Both formal comparisons keep native randomized starts. The original written proposal specified a 200-step limit and no freeze flag. The updated project presentation specified the actor&#x27;s own flag, with other agents&#x27; flags hidden. We used a 450-step horizon in both formal comparisons after exploratory evaluation. A separate pilot compared 450- and 500-step evaluations of the same checkpoints. In this pilot, Tuned-Native-Clean-s0 reached the goal in steps 451–500 in 4 of 30 original timeouts across two 100-case panels, and Pilot-Native-Clean-WideCritic-s0 did so in 6 of 75. The replay for Pilot-Native-Clean-WideCritic-s0 (scenario seed 2020084, freeze seed 2520084) stayed near the goal, with distance 0.107 at step 450 and 0.110 at 500. A Tuned-Native-Clean-s0 replay (scenario seed 2020058, freeze seed 2520058) remained farther away, with distances 1.700 and 1.739. These examples illustrate two timeout trajectories. The pilot informed the treatment of timeouts and the decision to fix critic width at 64 units per layer for the formal comparison. Evaluation uses the native reward for all four methods, with success and return reported separately.</p>
+<p>The main model index lists 34 model references and 31 distinct checkpoint/configuration pairs. Its file checks compare SHA-256 hashes and load each actor and its saved task configuration. The parameter-matched control models have a separate audit. The tuned tables were reconstructed from 24 raw evaluation outputs, including both 50-case batches for each model. The packaged implementation suite checks native no-freeze behavior, scheduler/reset behavior, teammate-order invariance and the 450-step terminal boundary. It yielded 52 passes and one CUDA-only skip on each of the archived unified and tuned evaluation code snapshots. Rerunning the unified suite together with the native-derived observation test yielded 53 passes and one CUDA-only skip. Commands, test sources and logs are in verification/implementation_tests and experiment_supplement/capacity_control.</p>
+<p>Baseline check. Unified-Native-Clean-s0 completed 16/20 clean scenarios, versus 0/20 for a fresh, untrained actor with the same architecture and deterministic action rule. Their mean native team returns were 145.9 and -13.2, respectively. Figure 5 in the appendix shows the available learning curves for A seeds 0–2. The 20 scenes are a fixed prefix of the controlled no-freeze evaluation panel. The untrained weights are regenerated with seed 0 and serve as a sanity check alongside the trained A baseline.</p>
+<h3>4.4 Controlled comparison with a shared training recipe</h3>
+<p>The tuned comparison asks how four selected configurations perform. The additional 2 x 2 comparison asks a different question: what changes when we add freeze exposure in training, teammate sensing with its encoder, or both, while using the same optimizer settings and reward? The common recipe came from earlier development on A and was then fixed across methods. A is the clean-training baseline with native observations plus its own status flag. B differs from A by drawing an episode-level freeze-start probability uniformly from {0, .01, .05, .10, .20}. C differs from A by adding relative teammate motion and the shared mean-pooled encoder. D includes both changes. This defines four contrasts: B minus A and D minus C for freeze training, and C minus A and D minus B for the observation-and-encoder package. The difference between the two freeze-training contrasts describes whether their size depends on the encoder condition.</p>
+<p>All four conditions use the native progress and floor-contact reward. Runs used VMAS 1.5.2, BenchMARL 1.5.2, TorchRL 0.10.1, TensorDict 0.10.0 and CPU PyTorch 2.9.1. One environment frame is one transition in one simulator instance. Each run uses the 64-by-64 critic, fixed learning rate .0003, discount .99, GAE lambda .95, no actor advantage normalization, PPO clip .20, entropy coefficient .005, 15 epochs, 4,096 frames per batch and 1,024 frames per minibatch. GAE is computed once per rollout batch. The budget is 4,096,000 environment frames per fit. The freeze mask and critic targets follow Section 3.3. Mixed training changes which states the policy encounters and excludes frozen agent-steps from the actor-loss reduction. The teammate input and encoder also change together. The actor has 5,572 parameters in A/B and 7,284 in C/D, including the larger input layer and the encoder.</p>
+<p>Each unified training run collected 12,288,000 agent-steps across the three agents. The archived mixed-training logs show that B&#x27;s freeze mask excluded 7.76–7.93% of collected actor terms and D&#x27;s excluded 7.73–7.87%. Training used equal environment frame budgets and optimizer update counts. The direct policy losses used different numbers and compositions of collected agent-steps. The batch-level logs and checkpoint identities are in evidence/mixed_training_counts.</p>
+<p>The experiment started with seeds 0-2, then added seeds 3-4 using the same fixed recipe. A seeds 1 and 2 reuse two audited baseline checkpoints that match the common recipe. The other 18 fits started from fresh weights. A seed 0 was trained again because the earlier archive had insufficient training metadata for an exact audit. All 20 fits were evaluated at the full frame budget. The five seeds are training replicates within each method. Matching the numerical training seeds across methods pairs the reported scores, while actor architectures can initialize different weights.</p>
+<p>The primary scene panel uses 100 scene seeds (3081743–3081842) with freeze seeds 500,000 higher. This panel differs from the development and tuned-comparison panels. Each checkpoint was evaluated on those same 100 paired draws at each of 0%, 5%, 10% and 20% freeze-start probability, with five-step freezes and a 450-step horizon. Evaluation uses the TanhNormal policy&#x27;s deterministic action rule and one simulator environment per episode. The 8,000 evaluations therefore repeat the same 100 scenario/freeze-seed pairs across test rates and policies. Checkpoint weights stay fixed throughout evaluation.</p>
+<table><tr><th>Test p</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tbody><tr><td>0%</td><td>75.2 ± 6.6</td><td>46.8 ± 7.6</td><td>61.8 ± 4.0</td><td>40.4 ± 8.0</td></tr><tr><td>5%</td><td>63.6 ± 7.4</td><td>47.0 ± 9.8</td><td>57.4 ± 1.9</td><td>41.8 ± 8.8</td></tr><tr><td>10%</td><td>46.6 ± 8.7</td><td>44.2 ± 9.9</td><td>43.8 ± 3.3</td><td>37.6 ± 8.6</td></tr><tr><td>20%</td><td>24.2 ± 6.1</td><td>30.0 ± 6.3</td><td>23.0 ± 5.3</td><td>24.8 ± 5.0</td></tr></tbody></table>
+<p>Table 4. Controlled comparison on the primary scene panel. Success (%) is the mean ± sample standard deviation across five training seeds. Each seed contributes 100 episodes per test probability.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 465" width="760" height="465" role="img">
+<title>Task success: shared training recipe</title>
+<desc>Results across five training seeds and 100 matched episodes per seed and test rate. Small points show individual seeds. Error bars show one sample standard deviation across seeds.</desc>
+<rect width="760" height="465" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#142338">
+<text x="104" y="38" font-weight="bold" font-size="23">Task success: shared training recipe</text>
+<text x="104" y="62" font-size="13" fill="#465565">Mean ± sample SD across five training seeds · 100 matched episodes per seed and rate</text>
+<path d="M104 355.0 H696" stroke="#dce3e9"/>
+<text x="92" y="359.0" text-anchor="end" font-size="13">0</text>
+<path d="M104 301.8 H696" stroke="#dce3e9"/>
+<text x="92" y="305.8" text-anchor="end" font-size="13">20</text>
+<path d="M104 248.6 H696" stroke="#dce3e9"/>
+<text x="92" y="252.6" text-anchor="end" font-size="13">40</text>
+<path d="M104 195.4 H696" stroke="#dce3e9"/>
+<text x="92" y="199.4" text-anchor="end" font-size="13">60</text>
+<path d="M104 142.2 H696" stroke="#dce3e9"/>
+<text x="92" y="146.2" text-anchor="end" font-size="13">80</text>
+<path d="M104 89.0 H696" stroke="#dce3e9"/>
+<text x="92" y="93.0" text-anchor="end" font-size="13">100</text>
+<path d="M129.0 355 v6" stroke="#33465a"/>
+<text x="129.0" y="379" text-anchor="middle" font-size="14">0%</text>
+<path d="M264.5 355 v6" stroke="#33465a"/>
+<text x="264.5" y="379" text-anchor="middle" font-size="14">5%</text>
+<path d="M400.0 355 v6" stroke="#33465a"/>
+<text x="400.0" y="379" text-anchor="middle" font-size="14">10%</text>
+<path d="M671.0 355 v6" stroke="#33465a"/>
+<text x="671.0" y="379" text-anchor="middle" font-size="14">20%</text>
+<path d="M104 89 V355 H696" fill="none" stroke="#33465a" stroke-width="1.3"/>
+<text x="400.0" y="402" text-anchor="middle" font-size="15">Freeze-start probability per eligible step</text>
+<text transform="translate(35 222.0) rotate(-90)" text-anchor="middle" font-size="15">Success (%)</text>
+<path d="M114.0 137.3 h6 M117.0 137.3 V172.7 M114.0 172.7 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="112.4" cy="134.2" r="2" fill="#196298" opacity=".55"/>
+<circle cx="114.7" cy="176.8" r="2" fill="#196298" opacity=".55"/>
+<circle cx="117.0" cy="139.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="119.3" cy="163.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="121.6" cy="160.8" r="2" fill="#196298" opacity=".55"/>
+<path d="M249.5 166.0 h6 M252.5 166.0 V205.6 M249.5 205.6 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="247.9" cy="152.8" r="2" fill="#196298" opacity=".55"/>
+<circle cx="250.2" cy="198.1" r="2" fill="#196298" opacity=".55"/>
+<circle cx="252.5" cy="184.8" r="2" fill="#196298" opacity=".55"/>
+<circle cx="254.8" cy="203.4" r="2" fill="#196298" opacity=".55"/>
+<circle cx="257.1" cy="190.1" r="2" fill="#196298" opacity=".55"/>
+<path d="M385.0 207.8 h6 M388.0 207.8 V254.3 M385.0 254.3 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="383.4" cy="198.1" r="2" fill="#196298" opacity=".55"/>
+<circle cx="385.7" cy="227.3" r="2" fill="#196298" opacity=".55"/>
+<circle cx="388.0" cy="224.7" r="2" fill="#196298" opacity=".55"/>
+<circle cx="390.3" cy="245.9" r="2" fill="#196298" opacity=".55"/>
+<circle cx="392.6" cy="259.2" r="2" fill="#196298" opacity=".55"/>
+<path d="M656.0 274.3 h6 M659.0 274.3 V307.0 M656.0 307.0 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="654.4" cy="269.9" r="2" fill="#196298" opacity=".55"/>
+<circle cx="656.7" cy="277.9" r="2" fill="#196298" opacity=".55"/>
+<circle cx="659.0" cy="296.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="661.3" cy="299.1" r="2" fill="#196298" opacity=".55"/>
+<circle cx="663.6" cy="309.8" r="2" fill="#196298" opacity=".55"/>
+<polyline points="117.0,155.0 252.5,185.8 388.0,231.0 659.0,290.6" fill="none" stroke="#196298" stroke-width="2.3"/>
+<circle cx="117.0" cy="155.0" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="252.5" cy="185.8" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="388.0" cy="231.0" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="659.0" cy="290.6" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<path d="M135 434 h30" stroke="#196298" stroke-width="2"/>
+<circle cx="150.0" cy="434.0" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<text x="172" y="439" font-size="14">Method A</text>
+<path d="M122.0 210.4 h6 M125.0 210.4 V250.6 M122.0 250.6 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="120.4" cy="235.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="122.7" cy="219.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="125.0" cy="208.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="127.3" cy="227.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="129.6" cy="261.9" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M257.5 203.8 h6 M260.5 203.8 V256.1 M257.5 256.1 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="255.9" cy="227.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="258.2" cy="224.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="260.5" cy="200.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="262.8" cy="224.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="265.1" cy="272.5" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M393.0 211.1 h6 M396.0 211.1 V263.7 M393.0 263.7 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="391.4" cy="230.0" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="393.7" cy="224.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="396.0" cy="216.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="398.3" cy="232.6" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="400.6" cy="283.2" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M664.0 258.4 h6 M667.0 258.4 V292.0 M664.0 292.0 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="662.4" cy="269.9" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="664.7" cy="261.9" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="667.0" cy="267.2" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="669.3" cy="272.5" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="671.6" cy="304.5" r="2" fill="#B64C24" opacity=".55"/>
+<polyline points="125.0,230.5 260.5,230.0 396.0,237.4 667.0,275.2" fill="none" stroke="#B64C24" stroke-width="2.3"/>
+<rect x="120.0" y="225.5" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="255.5" y="225.0" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="391.0" y="232.4" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="662.0" y="270.2" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<path d="M260 434 h30" stroke="#B64C24" stroke-width="2"/>
+<rect x="270.0" y="429.0" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<text x="297" y="439" font-size="14">Method B</text>
+<path d="M130.0 180.1 h6 M133.0 180.1 V201.2 M130.0 201.2 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="128.4" cy="206.0" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="130.7" cy="190.1" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="133.0" cy="192.7" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="135.3" cy="187.4" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="137.6" cy="176.8" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M265.5 197.1 h6 M268.5 197.1 V207.5 M265.5 207.5 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="263.9" cy="200.7" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="266.2" cy="206.0" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="268.5" cy="208.7" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="270.8" cy="195.4" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="273.1" cy="200.7" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M401.0 229.8 h6 M404.0 229.8 V247.2 M401.0 247.2 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="399.4" cy="253.9" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="401.7" cy="235.3" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="404.0" cy="235.3" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="406.3" cy="235.3" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="408.6" cy="232.6" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M672.0 279.6 h6 M675.0 279.6 V308.0 M672.0 308.0 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="670.4" cy="312.4" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="672.7" cy="304.5" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="675.0" cy="277.9" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="677.3" cy="288.5" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="679.6" cy="285.8" r="2" fill="#0C7C67" opacity=".55"/>
+<polyline points="133.0,190.6 268.5,202.3 404.0,238.5 675.0,293.8" fill="none" stroke="#0C7C67" stroke-width="2.3"/>
+<polygon points="133.0,184.6 139.0,190.6 133.0,196.6 127.0,190.6" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="268.5,196.3 274.5,202.3 268.5,208.3 262.5,202.3" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="404.0,232.5 410.0,238.5 404.0,244.5 398.0,238.5" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="675.0,287.8 681.0,293.8 675.0,299.8 669.0,293.8" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<path d="M385 434 h30" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="400.0,428.0 406.0,434.0 400.0,440.0 394.0,434.0" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<text x="422" y="439" font-size="14">Method C</text>
+<path d="M138.0 226.4 h6 M141.0 226.4 V268.7 M138.0 268.7 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="136.4" cy="222.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="138.7" cy="227.3" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="141.0" cy="259.2" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="143.3" cy="261.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="145.6" cy="267.2" r="2" fill="#77449E" opacity=".55"/>
+<path d="M273.5 220.5 h6 M276.5 220.5 V267.1 M273.5 267.1 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="271.9" cy="214.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="274.2" cy="227.3" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="276.5" cy="245.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="278.8" cy="269.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="281.1" cy="261.9" r="2" fill="#77449E" opacity=".55"/>
+<path d="M409.0 232.1 h6 M412.0 232.1 V277.9 M409.0 277.9 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="407.4" cy="224.7" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="409.7" cy="238.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="412.0" cy="267.2" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="414.3" cy="280.5" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="416.6" cy="264.6" r="2" fill="#77449E" opacity=".55"/>
+<path d="M680.0 275.7 h6 M683.0 275.7 V302.4 M680.0 302.4 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="678.4" cy="272.5" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="680.7" cy="277.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="683.0" cy="293.8" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="685.3" cy="304.5" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="687.6" cy="296.5" r="2" fill="#77449E" opacity=".55"/>
+<polyline points="141.0,247.5 276.5,243.8 412.0,255.0 683.0,289.0" fill="none" stroke="#77449E" stroke-width="2.3"/>
+<polygon points="141.0,241.5 147.0,252.5 135.0,252.5" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="276.5,237.8 282.5,248.8 270.5,248.8" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="412.0,249.0 418.0,260.0 406.0,260.0" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="683.0,283.0 689.0,294.0 677.0,294.0" fill="white" stroke="#77449E" stroke-width="2"/>
+<path d="M510 434 h30" stroke="#77449E" stroke-width="2"/>
+<polygon points="525.0,428.0 531.0,439.0 519.0,439.0" fill="white" stroke="#77449E" stroke-width="2"/>
+<text x="547" y="439" font-size="14">Method D</text>
+</g>
+</svg>
+</figure>
+<p>Figure 3. Success on the primary scene panel under the shared training recipe. Individual scores for all five training seeds are shown alongside the mean and ±1 sample standard deviation.</p>
+<table><tr><th>Test p</th><th>B − A</th><th>D − C</th><th>C − A</th><th>D − B</th><th>Interaction</th></tr><tbody><tr><td>0%</td><td>−28.4</td><td>−21.4</td><td>−13.4</td><td>−6.4</td><td>+7.0</td></tr><tr><td>5%</td><td>−16.6</td><td>−15.6</td><td>−6.2</td><td>−5.2</td><td>+1.0</td></tr><tr><td>10%</td><td>−2.4</td><td>−6.2</td><td>−2.8</td><td>−6.6</td><td>−3.8</td></tr><tr><td>20%</td><td>+5.8</td><td>+1.8</td><td>−1.2</td><td>−5.2</td><td>−4.0</td></tr></tbody></table>
+<p>Table 5. Mean paired success differences across five training seeds, in percentage points. Positive values favor the first method in each pairwise contrast. The interaction is the descriptive difference (D − C) − (B − A).</p>
+<p>Mixed training reduced success for every seed at 0% and 5%, both with and without the encoder. At 10%, the direction of each contrast varied across seeds. At 20%, B had the highest mean success at 30.0%, compared with 24.2% for A. Four seeds favored B and one tied. D averaged 24.8% versus 23.0% for C, with three of five seeds favoring C. The observed 20% contrast was most consistent for B versus A.</p>
+<p>Adding the teammate features and their encoder yielded no consistent success gain. For clean training, C trailed A by 13.4 points at 0% and by 1.2 points at 20%. At 20%, three seeds favored C. For mixed training, D trailed B by 5.2 points on average at 20%. The interaction at 20% averaged −4.0 points and ranged from −17 to +15 by seed. The experiment compares the feature-and-encoder package as implemented under this training recipe.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 465" width="760" height="465" role="img">
+<title>Team return: shared training recipe</title>
+<desc>Results across five training seeds and 100 matched episodes per seed and test rate. Small points show individual seeds. Error bars show one sample standard deviation across seeds.</desc>
+<rect width="760" height="465" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#142338">
+<text x="104" y="38" font-weight="bold" font-size="23">Team return: shared training recipe</text>
+<text x="104" y="62" font-size="13" fill="#465565">Mean ± sample SD across five training seeds · 100 matched episodes per seed and rate</text>
+<path d="M104 355.0 H696" stroke="#dce3e9"/>
+<text x="92" y="359.0" text-anchor="end" font-size="13">100</text>
+<path d="M104 266.3 H696" stroke="#dce3e9"/>
+<text x="92" y="270.3" text-anchor="end" font-size="13">120</text>
+<path d="M104 177.7 H696" stroke="#dce3e9"/>
+<text x="92" y="181.7" text-anchor="end" font-size="13">140</text>
+<path d="M104 89.0 H696" stroke="#dce3e9"/>
+<text x="92" y="93.0" text-anchor="end" font-size="13">160</text>
+<path d="M129.0 355 v6" stroke="#33465a"/>
+<text x="129.0" y="379" text-anchor="middle" font-size="14">0%</text>
+<path d="M264.5 355 v6" stroke="#33465a"/>
+<text x="264.5" y="379" text-anchor="middle" font-size="14">5%</text>
+<path d="M400.0 355 v6" stroke="#33465a"/>
+<text x="400.0" y="379" text-anchor="middle" font-size="14">10%</text>
+<path d="M671.0 355 v6" stroke="#33465a"/>
+<text x="671.0" y="379" text-anchor="middle" font-size="14">20%</text>
+<path d="M104 89 V355 H696" fill="none" stroke="#33465a" stroke-width="1.3"/>
+<text x="400.0" y="402" text-anchor="middle" font-size="15">Freeze-start probability per eligible step</text>
+<text transform="translate(35 222.0) rotate(-90)" text-anchor="middle" font-size="15">Undiscounted team return</text>
+<path d="M114.0 154.4 h6 M117.0 154.4 V203.5 M114.0 203.5 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="112.4" cy="168.8" r="2" fill="#196298" opacity=".55"/>
+<circle cx="114.7" cy="180.4" r="2" fill="#196298" opacity=".55"/>
+<circle cx="117.0" cy="164.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="119.3" cy="220.7" r="2" fill="#196298" opacity=".55"/>
+<circle cx="121.6" cy="160.2" r="2" fill="#196298" opacity=".55"/>
+<path d="M249.5 158.6 h6 M252.5 158.6 V222.2 M249.5 222.2 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="247.9" cy="179.9" r="2" fill="#196298" opacity=".55"/>
+<circle cx="250.2" cy="187.8" r="2" fill="#196298" opacity=".55"/>
+<circle cx="252.5" cy="172.0" r="2" fill="#196298" opacity=".55"/>
+<circle cx="254.8" cy="245.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="257.1" cy="166.8" r="2" fill="#196298" opacity=".55"/>
+<path d="M385.0 179.8 h6 M388.0 179.8 V248.7 M385.0 248.7 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="383.4" cy="203.7" r="2" fill="#196298" opacity=".55"/>
+<circle cx="385.7" cy="201.3" r="2" fill="#196298" opacity=".55"/>
+<circle cx="388.0" cy="197.6" r="2" fill="#196298" opacity=".55"/>
+<circle cx="390.3" cy="275.5" r="2" fill="#196298" opacity=".55"/>
+<circle cx="392.6" cy="193.3" r="2" fill="#196298" opacity=".55"/>
+<path d="M656.0 224.4 h6 M659.0 224.4 V298.8 M656.0 298.8 h6" stroke="#196298" opacity=".58" fill="none"/>
+<circle cx="654.4" cy="270.0" r="2" fill="#196298" opacity=".55"/>
+<circle cx="656.7" cy="240.9" r="2" fill="#196298" opacity=".55"/>
+<circle cx="659.0" cy="239.7" r="2" fill="#196298" opacity=".55"/>
+<circle cx="661.3" cy="323.3" r="2" fill="#196298" opacity=".55"/>
+<circle cx="663.6" cy="234.3" r="2" fill="#196298" opacity=".55"/>
+<polyline points="117.0,178.9 252.5,190.4 388.0,214.3 659.0,261.6" fill="none" stroke="#196298" stroke-width="2.3"/>
+<circle cx="117.0" cy="178.9" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="252.5" cy="190.4" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="388.0" cy="214.3" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<circle cx="659.0" cy="261.6" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<path d="M135 434 h30" stroke="#196298" stroke-width="2"/>
+<circle cx="150.0" cy="434.0" r="5" fill="white" stroke="#196298" stroke-width="2"/>
+<text x="172" y="439" font-size="14">Method A</text>
+<path d="M122.0 172.1 h6 M125.0 172.1 V192.7 M122.0 192.7 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="120.4" cy="182.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="122.7" cy="176.7" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="125.0" cy="168.6" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="127.3" cy="193.6" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="129.6" cy="190.8" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M257.5 176.1 h6 M260.5 176.1 V199.3 M257.5 199.3 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="255.9" cy="195.1" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="258.2" cy="183.9" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="260.5" cy="169.4" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="262.8" cy="198.9" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="265.1" cy="191.0" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M393.0 176.5 h6 M396.0 176.5 V220.3 M393.0 220.3 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="391.4" cy="198.5" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="393.7" cy="187.6" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="396.0" cy="176.2" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="398.3" cy="234.4" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="400.6" cy="195.4" r="2" fill="#B64C24" opacity=".55"/>
+<path d="M664.0 218.1 h6 M667.0 218.1 V254.1 M664.0 254.1 h6" stroke="#B64C24" opacity=".58" fill="none"/>
+<circle cx="662.4" cy="231.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="664.7" cy="229.5" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="667.0" cy="226.3" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="669.3" cy="268.0" r="2" fill="#B64C24" opacity=".55"/>
+<circle cx="671.6" cy="225.4" r="2" fill="#B64C24" opacity=".55"/>
+<polyline points="125.0,182.4 260.5,187.7 396.0,198.4 667.0,236.1" fill="none" stroke="#B64C24" stroke-width="2.3"/>
+<rect x="120.0" y="177.4" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="255.5" y="182.7" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="391.0" y="193.4" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<rect x="662.0" y="231.1" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<path d="M260 434 h30" stroke="#B64C24" stroke-width="2"/>
+<rect x="270.0" y="429.0" width="10" height="10" fill="white" stroke="#B64C24" stroke-width="2"/>
+<text x="297" y="439" font-size="14">Method B</text>
+<path d="M130.0 173.9 h6 M133.0 173.9 V212.4 M130.0 212.4 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="128.4" cy="186.7" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="130.7" cy="169.6" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="133.0" cy="222.9" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="135.3" cy="194.6" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="137.6" cy="192.0" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M265.5 185.6 h6 M268.5 185.6 V239.8 M265.5 239.8 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="263.9" cy="205.2" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="266.2" cy="171.4" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="268.5" cy="231.2" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="270.8" cy="241.6" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="273.1" cy="214.1" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M401.0 197.8 h6 M404.0 197.8 V263.9 M401.0 263.9 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="399.4" cy="212.8" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="401.7" cy="182.3" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="404.0" cy="260.9" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="406.3" cy="257.2" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="408.6" cy="241.0" r="2" fill="#0C7C67" opacity=".55"/>
+<path d="M672.0 245.8 h6 M675.0 245.8 V324.6 M672.0 324.6 h6" stroke="#0C7C67" opacity=".58" fill="none"/>
+<circle cx="670.4" cy="293.2" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="672.7" cy="218.4" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="675.0" cy="310.3" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="677.3" cy="317.7" r="2" fill="#0C7C67" opacity=".55"/>
+<circle cx="679.6" cy="286.2" r="2" fill="#0C7C67" opacity=".55"/>
+<polyline points="133.0,193.2 268.5,212.7 404.0,230.9 675.0,285.2" fill="none" stroke="#0C7C67" stroke-width="2.3"/>
+<polygon points="133.0,187.2 139.0,193.2 133.0,199.2 127.0,193.2" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="268.5,206.7 274.5,212.7 268.5,218.7 262.5,212.7" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="404.0,224.9 410.0,230.9 404.0,236.9 398.0,230.9" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="675.0,279.2 681.0,285.2 675.0,291.2 669.0,285.2" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<path d="M385 434 h30" stroke="#0C7C67" stroke-width="2"/>
+<polygon points="400.0,428.0 406.0,434.0 400.0,440.0 394.0,434.0" fill="white" stroke="#0C7C67" stroke-width="2"/>
+<text x="422" y="439" font-size="14">Method C</text>
+<path d="M138.0 188.9 h6 M141.0 188.9 V215.5 M138.0 215.5 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="136.4" cy="188.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="138.7" cy="202.1" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="141.0" cy="222.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="143.3" cy="206.5" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="145.6" cy="192.5" r="2" fill="#77449E" opacity=".55"/>
+<path d="M273.5 184.3 h6 M276.5 184.3 V217.4 M273.5 217.4 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="271.9" cy="189.0" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="274.2" cy="196.1" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="276.5" cy="226.8" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="278.8" cy="206.6" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="281.1" cy="185.7" r="2" fill="#77449E" opacity=".55"/>
+<path d="M409.0 192.4 h6 M412.0 192.4 V232.0 M409.0 232.0 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="407.4" cy="197.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="409.7" cy="203.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="412.0" cy="240.2" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="414.3" cy="225.4" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="416.6" cy="193.6" r="2" fill="#77449E" opacity=".55"/>
+<path d="M680.0 227.2 h6 M683.0 227.2 V270.9 M680.0 270.9 h6" stroke="#77449E" opacity=".58" fill="none"/>
+<circle cx="678.4" cy="235.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="680.7" cy="246.1" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="683.0" cy="284.7" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="685.3" cy="250.9" r="2" fill="#77449E" opacity=".55"/>
+<circle cx="687.6" cy="227.7" r="2" fill="#77449E" opacity=".55"/>
+<polyline points="141.0,202.2 276.5,200.8 412.0,212.2 683.0,249.1" fill="none" stroke="#77449E" stroke-width="2.3"/>
+<polygon points="141.0,196.2 147.0,207.2 135.0,207.2" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="276.5,194.8 282.5,205.8 270.5,205.8" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="412.0,206.2 418.0,217.2 406.0,217.2" fill="white" stroke="#77449E" stroke-width="2"/>
+<polygon points="683.0,243.1 689.0,254.1 677.0,254.1" fill="white" stroke="#77449E" stroke-width="2"/>
+<path d="M510 434 h30" stroke="#77449E" stroke-width="2"/>
+<polygon points="525.0,428.0 531.0,439.0 519.0,439.0" fill="white" stroke="#77449E" stroke-width="2"/>
+<text x="547" y="439" font-size="14">Method D</text>
+</g>
+</svg>
+</figure>
+<p>Figure 4. Undiscounted native team return on the primary scene panel across the same five seeds. Return credits physical progress even if the episode times out.</p>
+<p>A had the highest mean success at 0%, 5% and 10% in both comparisons. At 20%, tuned B and D tied on success, while unified B led on both success and return. The tuned comparison uses different optimization settings, a training reward change for D, and a separate test panel. Two baseline checkpoints (A seeds 1 and 2) are shared. This comparison supplies context for the controlled experiment.</p>
+<h3>4.5 What the episode and freeze logs explain</h3>
+<table><tr><th>Method</th><th>Success</th><th>Floor failure</th><th>Timeout</th><th>Mean return</th></tr><tbody><tr><td>A</td><td>121</td><td>33</td><td>346</td><td>121.1</td></tr><tr><td>B</td><td>150</td><td>20</td><td>330</td><td>126.8</td></tr><tr><td>C</td><td>115</td><td>60</td><td>325</td><td>115.7</td></tr><tr><td>D</td><td>124</td><td>26</td><td>350</td><td>123.9</td></tr></tbody></table>
+<p>Table 6. Controlled outcomes on the primary panel at 20% freeze-start probability, out of 500 evaluations per method across five training seeds.</p>
+<p>Across the primary panel, 4,082 of 4,459 unsuccessful episodes (91.5%) timed out. At 20%, B succeeded in 56 matched cases where A did not and missed 27 of A&#x27;s successes. D gained 60 successes relative to C and missed 51 of C&#x27;s successes. D had 34 fewer floor failures and 25 more timeouts than C, for a net gain of nine successes. Each method timed out in at least 325 of 500 evaluations at 20%.</p>
+<p>Of 3,541 successes in these 450-step runs, 24 occurred by step 200 and all 24 were in the clean condition. At 20%, B trailed A by 19 cumulative successes at step 350, led by 3 at step 400 (90 versus 87), and led by 29 at step 450 (150 versus 121). Most of its net advantage emerged in the last 50 steps. These thresholds describe existing trajectories and keep all episodes in the denominator. The full evaluation horizon matters when interpreting the final success difference.</p>
+<p>On the primary panel, the mean episode-level frozen-step fraction across methods ranged from 20.4% to 20.6%, 35.3% to 35.4%, and 55.1% to 55.4% at trigger probabilities of 5%, 10%, and 20%, respectively. The gap between the trigger probability and exposure arises because each event persists for five steps.</p>
+<p>We analyzed post-freeze support confirmation among events in which the frozen agent lacked geometric support during at least one frozen step, regardless of whether it supported the beam before the freeze. The tracker logs the first confirmation of three consecutive below-beam geometric contacts after release. A new freeze on any agent or episode termination ends follow-up for that event. The analysis applies a ten-step window to those timestamps, starting at scheduled release.</p>
+<p>On the primary panel, 20,042 of 30,367 eligible events (66.0%) at a 5% trigger probability met the confirmation criterion, compared with 20,397 of 81,336 (25.1%) at 20%. A new freeze preempted confirmation in 8,052 events (26.5%) at 5% and 58,449 (71.9%) at 20%, including events where the next freeze started immediately. Events are pooled across the five seeds, with multiple events per episode. These measurements describe the opportunity to confirm geometric support across recurring interruptions. They cannot isolate recovery speed following a single fault or measure load-bearing force.</p>
+<h3>4.6 Scope and reproducibility</h3>
+<p>The controlled comparison fixes the reward and optimizer and varies the two method components as implemented. Section 4.10 compares teammate motion with native-derived motion inputs at the same actor architecture and parameter count under the shared recipe. The four main test rates and the 1% follow-up are in the mixed-training distribution. Separate diagnostics test a single isolated fault and a recurring schedule that changes duration and frequency at equal nominal stationary exposure. The reported comparisons apply to the simulator, payload, robot count and fault conditions studied here.</p>
+<p>The implementation also had to separate the action the policy requests from the action applied to the simulator. Replacing the stored sampled action with the executed zero would mismatch the action and its PPO log probability. Keeping the request and masking its actor and entropy terms handles that transition without discarding the physical consequences from the critic. A second difficulty was attributing differences after tuning each method separately; the separate shared-recipe experiment controls the optimizer and reward instead of comparing the best numbers across incompatible recipes.</p>
+<p>The evidence package includes raw evaluation records, paired outcomes, training protocols, implementation tests and a checkpoint index. The five-seed primary tables and Figures 3-4 can be regenerated from the 8,000 controlled episode records. The unit of training replication is the seed. Means and standard deviations describe variation among these five fits per method. The uncertainty audit uses 40,000 seeded bootstrap draws to resample paired training seeds and matched evaluation cases. It also resamples the two dimensions separately. Within each panel, a sampled case keeps all of its paired outcomes together. A sampled training seed keeps the corresponding policies aligned across panels. The resulting percentile ranges are exploratory and describe sensitivity to the available fits and cases.</p>
+<h3>4.7 Independent training-seed follow-up</h3>
+<p>Seeds 3 and 4 were added after the initial comparison at seeds 0–2. All four configurations were trained from scratch with the same fixed budget and settings. The protocol fixed B−A and D−C at 20% as the primary contrasts before the extra fits. Evaluation used the primary scene panel and contributed 3,200 of its 8,000 episode evaluations.</p>
+<p>Paired success differences at 20% (percentage points; positive favors the first method).</p>
+<table><tr><th>Contrast</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th><th>Seed 3</th><th>Seed 4</th><th>Original mean</th><th>New mean</th><th>All five mean</th></tr><tbody><tr><td>B-A</td><td>+0.0</td><td>+6.0</td><td>+11.0</td><td>+10.0</td><td>+2.0</td><td>+5.7</td><td>+6.0</td><td>+5.8</td></tr><tr><td>D-C</td><td>+15.0</td><td>+10.0</td><td>-6.0</td><td>-6.0</td><td>-4.0</td><td>+6.3</td><td>-5.0</td><td>+1.8</td></tr><tr><td>C-A</td><td>-16.0</td><td>-10.0</td><td>+7.0</td><td>+4.0</td><td>+9.0</td><td>-6.3</td><td>+6.5</td><td>-1.2</td></tr><tr><td>D-B</td><td>-1.0</td><td>-6.0</td><td>-10.0</td><td>-12.0</td><td>+3.0</td><td>-5.7</td><td>-4.5</td><td>-5.2</td></tr></tbody></table>
+<p>Table 7. Paired success contrasts at 20% on the primary panel, grouped by the original and follow-up training seeds.</p>
+<p>B−A averaged +6.0 percentage points across the two new seeds, close to the original +5.7. D−C averaged −5.0 points across the new seeds, reversing the original +6.3. C−A also reversed between the two batches. All five training seeds contribute to the primary analysis.</p>
+<h3>4.8 Second scene-panel evaluation</h3>
+<p>We evaluated all 20 fixed unified checkpoints on a second panel to check how the two endpoint contrasts depend on the sampled scenes and freeze streams. The protocol fixed 50 paired draws per checkpoint and condition, with scene seeds 3093671–3093720 and freeze seeds 3567201–3567250. These ranges are disjoint from the primary and tuned evaluation panels. Evaluation used 0% and 20% freeze-start probabilities, the same five-step freeze and the same 450-step horizon. The 2,000 episodes come from the same five training seeds and simulator distribution as the primary comparison. We report the two panels separately.</p>
+<table><tr><th>Test p</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tbody><tr><td>0%</td><td>75.6 ± 10.9</td><td>51.6 ± 6.2</td><td>71.2 ± 2.7</td><td>44.8 ± 6.6</td></tr><tr><td>20%</td><td>21.2 ± 6.4</td><td>28.8 ± 4.4</td><td>18.0 ± 5.8</td><td>28.4 ± 4.3</td></tr></tbody></table>
+<p>Table 8. Second-panel success (%), mean ± sample standard deviation across five training seeds. Each seed contributes 50 episodes per method and test probability.</p>
+<table><tr><th>Test p</th><th>Contrast</th><th>Primary panel mean</th><th>Second panel mean</th><th>Second-panel differences, seeds 0–4</th></tr><tbody><tr><td>0%</td><td>B−A</td><td>−28.4</td><td>−24.0</td><td>−28, −12, −40, −6, −34</td></tr><tr><td>0%</td><td>D−C</td><td>−21.4</td><td>−26.4</td><td>−16, −20, −24, −36, −36</td></tr><tr><td>20%</td><td>B−A</td><td>+5.8</td><td>+7.6</td><td>+2, +8, +12, +16, 0</td></tr><tr><td>20%</td><td>D−C</td><td>+1.8</td><td>+10.4</td><td>+4, +22, +6, +8, +12</td></tr></tbody></table>
+<p>Table 9. Paired success contrasts in percentage points across the two evaluation panels.</p>
+<p>At 0%, mixed training reduced success at every seed in both actor configurations, as on the primary panel. At 20%, four seeds favored B and one tied on each panel. D−C was positive for all five seeds on the second panel, including seeds 3 and 4, which had been negative on the primary panel. The descriptive training-by-encoder interaction changed from −4.0 to +2.8 points. Both seed sources changed between the panels. Section 4.9 crosses those sources to quantify their contributions within the chosen samples.</p>
+<p>The teammate-feature comparison remained small at 20% on the second panel (C−A = −3.2 points and D−B = −0.4). B and D finished within one success of each other (72 versus 71 of 250). Their mean returns were 128.5 and 127.0, compared with 124.2 for A and 115.4 for C. Across both test rates on the second panel, 1,055 of 1,151 unsuccessful episodes (91.7%) timed out. The full outcome table and run records are in evidence/scene_followup/results.</p>
+<h3>4.9 Crossed scene and freeze-stream evaluation</h3>
+<p>We crossed the two scene-seed sources and two freeze-seed sources at a 20% freeze-start probability. The matched-source cells use the first 50 primary-panel cases and all 50 second-panel cases. At each of the 50 case indices, the two scene seeds and two freeze seeds produce four pairings. All four cells use the same 20 policies, five-step freezes and 450-step horizon. Each cell contains 1,000 episode evaluations. The four cells total 4,000 evaluations, including 2,000 new episodes. The reused primary cases form a 50-case subset, so their contrasts differ from the full primary-panel estimates in Table 9.</p>
+<table><tr><th>Scene source</th><th>Freeze-stream source</th><th>B − A (pp)</th><th>D − C (pp)</th></tr><tbody><tr><td>Primary</td><td>Primary</td><td>+5.2</td><td>+1.2</td></tr><tr><td>Primary</td><td>Second</td><td>+4.4</td><td>−1.6</td></tr><tr><td>Second</td><td>Primary</td><td>+9.2</td><td>+6.8</td></tr><tr><td>Second</td><td>Second</td><td>+7.6</td><td>+10.4</td></tr></tbody></table>
+<p>Table 10. Paired success differences at a 20% freeze-start probability. Values average the five training-seed differences, each measured on 50 paired cases.</p>
+<p>Mean B−A was positive in all four cells. Switching from primary to second scenes increased B−A by 3.6 points on average across the two freeze-stream sources. Switching from primary to second freeze streams changed it by −1.2 points on average. For D−C the corresponding shifts were +8.8 and +0.4 points. The D−C scene shift was +5.6 with primary streams and +12.0 with second streams. The stream shift changed sign across scene sets, from −2.8 on primary scenes to +3.6 on second scenes. These results describe the four paired combinations of these sampled seed sets and reuse the same five training seeds. Episode records, recovery provenance and seed-level contrasts are in experiment_supplement/evidence/crossed_scene_freeze/results. The logged freeze starts and agent identities matched for shared freeze streams up to each episode&#x27;s stopping time.</p>
+<h3>4.10 Parameter-matched observation control</h3>
+<p>We trained ten C and D controls using seeds 0-4, the shared recipe, four CPU threads and the full 4,096,000-frame budget. Each control retains the same encoder, actor head and 7,284 actor parameters as its real-teammate counterpart. The control encodes the ball and beam positions and velocities relative to the observing agent. Both vectors are reconstructed from its native observation. The common actor inputs, centralized critic, reward and training freeze condition are held fixed within each pair.</p>
+<p>We evaluated the ten control checkpoints on the first 50 primary cases and all 50 second-panel cases at 0% and 20% freeze-start probability. Each control uses the same scenario and freeze seed as its archived counterpart. The first six controls were designed after the original C/D results were available. Controls for seeds 3 and 4 were specified before training those controls, with the first six results available. The 2,000 control episodes and 2,000 reused original episodes provide five paired training replications per method. Both panels reuse the same fitted policy pairs.</p>
+<table><tr><th>Panel</th><th>Test p</th><th>Method</th><th>Real (%)</th><th>Control (%)</th><th>Difference (pp)</th><th>Seeds 0-4 (pp)</th></tr><tbody><tr><td>Primary</td><td>0%</td><td>C</td><td>67.2</td><td>67.2</td><td>0.0</td><td>-2/+12/0/-16/+6</td></tr><tr><td>Primary</td><td>20%</td><td>C</td><td>27.6</td><td>30.4</td><td>-2.8</td><td>-16/-12/+6/-4/+12</td></tr><tr><td>Primary</td><td>0%</td><td>D</td><td>40.0</td><td>34.0</td><td>+6.0</td><td>0/+12/+12/+14/-8</td></tr><tr><td>Primary</td><td>20%</td><td>D</td><td>28.8</td><td>22.0</td><td>+6.8</td><td>+4/+16/+8/0/+6</td></tr><tr><td>Second</td><td>0%</td><td>C</td><td>71.2</td><td>73.2</td><td>-2.0</td><td>+4/+14/-16/-12/0</td></tr><tr><td>Second</td><td>20%</td><td>C</td><td>18.0</td><td>21.2</td><td>-3.2</td><td>+2/-18/-4/-12/+16</td></tr><tr><td>Second</td><td>0%</td><td>D</td><td>44.8</td><td>38.0</td><td>+6.8</td><td>+2/+6/+26/+8/-8</td></tr><tr><td>Second</td><td>20%</td><td>D</td><td>28.4</td><td>23.6</td><td>+4.8</td><td>+4/+10/+4/0/+6</td></tr></tbody></table>
+<p>Table 11. Success in 450 steps. Each row covers 50 cases per training seed and 250 matched case-seed pairs per input design. Differences subtract native-derived control success from real-teammate success in the same seed and panel.</p>
+<p>At 20%, the input differences in the primary and second panels were -2.8 and -3.2 percentage points for C and +6.8 and +4.8 for D. In both panels, D improved at four seeds and tied at seed 3. Its two additional training seeds averaged +3.0 points in each panel. For C, the first three seeds averaged negative differences in both panels and the additional seeds averaged +4.0 and +2.0 points. At 0%, D&#x27;s panel differences were +6.0 and +6.8 points. At 20%, D with real teammate input recorded 8 floor failures to the control&#x27;s 4 on the primary panel and 10 to the control&#x27;s 2 on the second. Its mean native return was lower by 2.1 and 3.2 units, respectively.</p>
+<table><tr><th>Panel</th><th>Secondary comparison</th><th>Mean (pp)</th><th>SD (pp)</th><th>Seeds 0-4 (pp)</th></tr><tbody><tr><td>Primary</td><td>D minus C input contrast at 0%</td><td>+6.0</td><td>16.3</td><td>+2/0/+12/+30/-14</td></tr><tr><td>Primary</td><td>D minus C input contrast at 20%</td><td>+9.6</td><td>14.0</td><td>+20/+28/+2/+4/-6</td></tr><tr><td>Primary</td><td>20% minus 0% input contrast in C</td><td>-2.8</td><td>15.4</td><td>-14/-24/+6/+12/+6</td></tr><tr><td>Primary</td><td>20% minus 0% input contrast in D</td><td>+0.8</td><td>10.4</td><td>+4/+4/-4/-14/+14</td></tr><tr><td>Second</td><td>D minus C input contrast at 0%</td><td>+8.8</td><td>21.8</td><td>-2/-8/+42/+20/-8</td></tr><tr><td>Second</td><td>D minus C input contrast at 20%</td><td>+8.0</td><td>13.9</td><td>+2/+28/+8/+12/-10</td></tr><tr><td>Second</td><td>20% minus 0% input contrast in C</td><td>-1.2</td><td>18.8</td><td>-2/-32/+12/0/+16</td></tr><tr><td>Second</td><td>20% minus 0% input contrast in D</td><td>-2.0</td><td>13.6</td><td>+2/+4/-22/-8/+14</td></tr></tbody></table>
+<p>Table 11a. Secondary paired contrasts, computed within training seed and test panel. SD is the sample standard deviation of five seed differences. The row comparing 20% and 0% subtracts the clean-test input contrast from the 20% input contrast.</p>
+<p>At 20%, the D-minus-C input contrast averaged +9.6 and +8.0 points over five seeds. The two additional seeds averaged -1.0 and +1.0 points, respectively. D&#x27;s change in the input contrast between 0% and 20% was +0.8 points on the primary panel and -2.0 on the second, with substantially larger variation across seeds. These comparisons describe two specific input constructions under one training recipe. The ball, beam and teammate motion vectors have different feature distributions. The protocol, checkpoints, training records, raw evaluations, seed-level comparisons and freeze-sequence audit are in experiment_supplement/capacity_control.</p>
+<h3>4.11 Effect of extending the evaluation deadline</h3>
+<p>We reran the first 25 cases from each original panel at a 20% freeze-start probability using the same 20 checkpoints. Each rerun uses a 500-step deadline, the archived policy&#x27;s deterministic actions and the original scenario and freeze seeds. The 1,000 matched comparisons retain every prior success, floor failure and timeout in the denominator. We checked the outcome, return, frozen-step count and logged freeze sequence against the original records at their stopping time through step 450.</p>
+<table><tr><th>Method</th><th>Success by 450</th><th>Success by 500</th><th>Timeout at 450</th><th>Later success</th><th>Later floor failure</th><th>Still timed out at 500</th></tr><tbody><tr><td>A</td><td>62</td><td>94</td><td>175</td><td>32</td><td>0</td><td>143</td></tr><tr><td>B</td><td>73</td><td>120</td><td>168</td><td>47</td><td>1</td><td>120</td></tr><tr><td>C</td><td>55</td><td>86</td><td>170</td><td>31</td><td>1</td><td>138</td></tr><tr><td>D</td><td>69</td><td>102</td><td>177</td><td>33</td><td>2</td><td>142</td></tr></tbody></table>
+<p>Table 12. Outcomes across 250 matched episode evaluations per method. The final three columns partition the episodes timed out at 450 steps.</p>
+<p>Of the 690 original timeouts, 143 (20.7%) succeeded in the additional 50 steps, 4 ended in floor contact, and 543 (78.7%) still timed out at 500. Across all 1,000 evaluations, success increased from 25.9% to 40.2%. The B-A success gap increased from 4.4 to 10.4 percentage points in the pooled subset. Its increase came from the primary subset, where B gained 26 successes and A gained 11. In the second subset both gained 21, leaving the gap at 4.0 points. In that subset, the pooled D count led B 41 to 39 at step 450, and the pooled B count led D 60 to 57 at step 500. D led B on the same three seeds at both deadlines, and one tie at 450 became a B lead. These comparisons show that deadline sensitivity can differ by method and scene sample. Full outcome counts and prefix checks are in experiment_supplement/horizon_diagnostic/results.</p>
+<h3>4.12 Support following a single isolated freeze</h3>
+<p>We evaluated the fixed C and D policies with real-teammate and native-derived inputs at seeds 0-4. We replayed each policy on 51 fresh layouts, once with a fault and once with no fault. The layout index was used to assign the interrupted robot, with 17 assignments per robot. The fault used the standard observation flag and zero-action override on steps 41-45. The recorded prefix of each branch pair agreed through step 40 or an earlier terminal step. We verified all 1,020 paired prefixes, the identity and action of the frozen agent, and the action requested and executed by every active agent within each branch.</p>
+<p>We measured whether the assigned robot showed three consecutive supporting geometric states during steps 46-70. Floor contact and reaching the goal before confirmation were separate terminal outcomes. Early terminal episodes remain in the raw records. Four C pairs ended before the assigned event. One initiated fault was cut short by floor contact. For the between-input comparison, the table uses layouts that were active at step 41 for both input policies within the same method and seed.</p>
+<table><tr><th>Method</th><th>Actor input</th><th>Layout-seed pairs</th><th>Confirmed with fault</th><th>Confirmed with no fault</th></tr><tbody><tr><td>C</td><td>Real teammate</td><td>252</td><td>245</td><td>245</td></tr><tr><td>C</td><td>Native-derived</td><td>252</td><td>234</td><td>242</td></tr><tr><td>D</td><td>Real teammate</td><td>255</td><td>249</td><td>249</td></tr><tr><td>D</td><td>Native-derived</td><td>255</td><td>250</td><td>250</td></tr></tbody></table>
+<p>Table 13. Geometric support confirmation within 25 post-release steps on the shared eligible layouts. The 2,040 raw branches also include the early terminations and the within-policy comparisons.</p>
+<p>Taking the fault-minus-no-fault change within each input and then subtracting the native-derived change from the real-teammate change gave an equal-seed mean of +3.2 percentage points for C and 0.0 for D. For both D inputs, the 25-step confirmation status agreed within every eligible fault and no-fault pair. In the within-policy risk sets, fault and no-fault floor failures by step 70 were 3 and 2 for real C, 5 and 5 for control C, and 0 in both branches for both D inputs. Confirmation was common at 25 steps. An exploratory analysis at 10 post-release steps gave input differences in the fault change of +10.6 points for C and +9.4 for D, with variation across training seeds.</p>
+<p>Among D case-seed pairs where both branches confirmed support within 25 steps after scheduled release, confirmation after the fault took longer in 247 of 249 real-input pairs and 245 of 250 native-derived pairs. The remaining pairs tied. The median post-release confirmation times were 5 and 6 steps after the fault, respectively, and 3 steps in both sham groups. These latency summaries condition on confirmation in both branches. The 10- and 25-step rates retain the eligible cases without confirmation.</p>
+<p>The within-policy replay controls the pre-fault state, and both input policies use the same test layouts. Their learned actions can produce different states before the event. The endpoint includes agents that were already supporting and measures geometric contact. Counts conditional on having lost support are available in experiment_supplement/isolated_freeze along with the raw paired records, timing and provenance checks.</p>
+<h3>4.13 Longer freezes at matched nominal exposure</h3>
+<p>We tested the fixed 20 unified checkpoints on 50 fresh layout and freeze-seed pairs shared by both schedules. The reference uses a five-step freeze with a 20% start probability. The longer schedule uses ten steps with a start probability of 1/9 and lies outside the training schedule distribution. The nominal stationary frozen fraction is L p / [1 + (L - 1) p] for duration L and eligible-step trigger probability p, giving 5/9 in both schedules. The longer schedule changes how often episodes enter and leave a freeze. Measured exposure uses each rollout&#x27;s actual stopping time. The test retains deterministic actions and a 450-step deadline.</p>
+<table><tr><th>Test schedule</th><th>Method</th><th>Success % (mean ± SD)</th><th>Success / floor / timeout</th><th>Mean return</th><th>Mean frozen-step fraction (%)</th></tr><tbody><tr><td>5 steps, 20%</td><td>A</td><td>24.8 ± 6.4</td><td>62 / 19 / 169</td><td>119.5</td><td>54.96</td></tr><tr><td>5 steps, 20%</td><td>B</td><td>30.0 ± 8.0</td><td>75 / 14 / 161</td><td>124.2</td><td>55.19</td></tr><tr><td>5 steps, 20%</td><td>C</td><td>28.0 ± 9.1</td><td>70 / 33 / 147</td><td>112.9</td><td>55.20</td></tr><tr><td>5 steps, 20%</td><td>D</td><td>22.8 ± 5.0</td><td>57 / 13 / 180</td><td>123.6</td><td>55.11</td></tr><tr><td>10 steps, 11.11%</td><td>A</td><td>28.0 ± 6.3</td><td>70 / 17 / 163</td><td>120.3</td><td>55.24</td></tr><tr><td>10 steps, 11.11%</td><td>B</td><td>32.0 ± 8.5</td><td>80 / 12 / 158</td><td>125.0</td><td>55.17</td></tr><tr><td>10 steps, 11.11%</td><td>C</td><td>28.0 ± 9.1</td><td>70 / 29 / 151</td><td>115.8</td><td>55.44</td></tr><tr><td>10 steps, 11.11%</td><td>D</td><td>21.6 ± 4.3</td><td>54 / 13 / 183</td><td>122.8</td><td>55.20</td></tr></tbody></table>
+<p>Table 14. Duration-stress results. Each row covers 250 case-seed pairs across five training seeds. The success standard deviations describe variation among those five seeds. The frozen-step fraction averages episode fractions.</p>
+<p>The B-A contrast changed from +5.2 to +4.0 percentage points (-1.2 points). D-C changed from -5.2 to -6.4 points (-1.2 points). An independent replay matched the starts and assigned robots for all 67,467 logged freeze events and reconciled frozen steps to the episode endpoints. The paired contrasts describe a change of both duration and trigger probability on this fixed scene panel. The archived summary also gives the step-weighted frozen fraction and the seed-level contrasts. The protocol and episode records are in experiment_supplement/duration_stress.</p>
+<h3>4.14 Primary-panel evaluation at 1% freeze-start probability</h3>
+<p>We added the 1% trigger condition specified in the project plan. All 20 fixed unified checkpoints used the same 100 primary scene and freeze-seed pairs as in Section 4.4, with five-step freezes, deterministic actions and a 450-step deadline. The 2,000 evaluations use the same fitted policies and scene panel as the main comparison. The rate and pairing were fixed before these runs.</p>
+<table><tr><th>Method</th><th>Success % (mean ± SD)</th><th>Native return (mean ± SD)</th><th>Mean frozen-step fraction (%)</th><th>Success / floor / timeout</th></tr><tbody><tr><td>A</td><td>75.2 ± 6.8</td><td>139.1 ± 6.4</td><td>4.63</td><td>376 / 17 / 107</td></tr><tr><td>B</td><td>46.6 ± 7.0</td><td>139.4 ± 2.1</td><td>4.62</td><td>233 / 7 / 260</td></tr><tr><td>C</td><td>63.0 ± 3.7</td><td>135.9 ± 4.2</td><td>4.49</td><td>315 / 24 / 161</td></tr><tr><td>D</td><td>42.0 ± 9.1</td><td>135.1 ± 3.0</td><td>4.63</td><td>210 / 12 / 278</td></tr></tbody></table>
+<p>Table 15. Unified primary-panel results at 1%. Means and sample standard deviations summarize five training-seed scores. The outcome counts total 500 episodes per method.</p>
+<p>The mixed-training success differences were -28.6 percentage points for B minus A and -21.0 for D minus C. Each difference was negative for all five seed pairs. Actual mean frozen exposure ranged from 4.49% to 4.63% across methods. The approximately 4.8% theoretical stationary fraction reflects five frozen steps for each initiated event. The implementation audit reconciled 7,101 freeze events and verified matching event prefixes for 1,900 comparisons over the shared streams. The episode records and per-seed contrasts are in experiment_supplement/unified_primary_p001.</p>
+<h3>4.15 Targeted replication and paired uncertainty</h3>
+<p>We prespecified two additional training seeds, 5 and 6, for the A/B training contrast and the D real-teammate versus native-derived input contrast. The eight new policies were trained from fresh weights to 4,096,000 environment frames with the original CPU recipe and four threads. Evaluation reused the exact paired cases and used 100 primary cases for A/B, 50 primary cases for the D input contrast, and 50 second-panel cases for both. The 2,000 new trajectories were evaluated at 0% and 20%. The primary endpoints use 20%. The protocol and raw records are in experiment_supplement/independent_replication.</p>
+<table><tr><th>Contrast</th><th>Panel</th><th>Test p</th><th>Seeds 0–4</th><th>Seed 5</th><th>Seed 6</th><th>All 7</th><th>Joint 95% range</th></tr><tbody><tr><td>B-A</td><td>Primary</td><td>0%</td><td>-28.4</td><td>-8.0</td><td>-15.0</td><td>-23.6</td><td>[-34.6, -13.0]</td></tr><tr><td>B-A</td><td>Primary</td><td>20%</td><td>+5.8</td><td>+15.0</td><td>+4.0</td><td>+6.9</td><td>[+0.7, +13.7]</td></tr><tr><td>B-A</td><td>Second</td><td>0%</td><td>-24.0</td><td>-4.0</td><td>-20.0</td><td>-20.6</td><td>[-34.0, -6.6]</td></tr><tr><td>B-A</td><td>Second</td><td>20%</td><td>+7.6</td><td>+16.0</td><td>+8.0</td><td>+8.9</td><td>[-0.6, +19.1]</td></tr><tr><td>D real-native</td><td>Primary</td><td>0%</td><td>+6.0</td><td>-22.0</td><td>+2.0</td><td>+1.4</td><td>[-10.3, +12.6]</td></tr><tr><td>D real-native</td><td>Primary</td><td>20%</td><td>+6.8</td><td>+14.0</td><td>-2.0</td><td>+6.6</td><td>[-1.1, +14.9]</td></tr><tr><td>D real-native</td><td>Second</td><td>0%</td><td>+6.8</td><td>-20.0</td><td>-8.0</td><td>+0.9</td><td>[-11.1, +13.7]</td></tr><tr><td>D real-native</td><td>Second</td><td>20%</td><td>+4.8</td><td>+22.0</td><td>-2.0</td><td>+6.3</td><td>[-0.6, +15.1]</td></tr></tbody></table>
+<p>Table 16. Paired success differences in percentage points. Joint ranges resample training seeds and matched evaluation cases. The earlier factorial and C/D input results use five seeds. The targeted rows in this table use seven. Section 4.18 completes the matched seven-seed endpoints.</p>
+<p>Both additional A/B seeds favored A in clean operation and B at 20% on each panel. The increase in the B-A contrast from 0% to 20% was +30.4 and +29.4 points across seven seeds, with joint ranges of +20.0 to +41.0 and +14.3 to +44.6. For the D input comparison at 20%, the two additional seeds had opposite signs on both panels. The combined estimate was +6.4 points across the 100 cases on the two panels, with a joint range of +0.4 to +13.3 and the same seven fitted seed pairs. At 0%, both combined D input effects were close to zero. At 20%, D recorded 10 versus 7 floor failures with real and control inputs on the primary subset and 11 versus 9 on the second, out of 350 episodes per input in each panel. Mean native return differed by -0.82 and +0.22 units, respectively.</p>
+<p>With the original five fits, the primary-panel B-A effect at 20% was +5.8 percentage points. The joint exploratory interval was -0.6 to +12.6 points. Holding cases fixed and resampling only seeds gave +2.0 to +9.6 points. The larger joint range reflects additional scenario uncertainty. By comparison, the five-seed primary clean B-A difference was -28.4 points with a joint interval of -39.4 to -17.2. Case-weighted across the three original five-step test panels at 20%, B-A averaged +6.1 points, with a joint range of +0.6 to +11.9 and the same five trained seed pairs. In the targeted seven-seed comparison, the change in D&#x27;s input contrast from 0% to 20% was +5.1 [-9.1, +20.3] and +5.4 [-10.3, +22.0] points by panel, with the joint ranges in brackets. Seed values, focused follow-up comparisons, panel-pooling rules and the full set of exploratory intervals are in experiment_supplement/uncertainty_audit.</p>
+<h3>4.16 Clean training with matched actor-term counts</h3>
+<p>We trained three additional native-observation policies at seeds 0–2 in the clean A simulator. For each 4,096-frame rollout batch, the number of masked actor terms matched the original B fit at the same seed and batch index. A separate random stream chose the terms to mask. The stored mask was reused unchanged across all 15 PPO epochs. The intervention left executed actions and observations untouched and retained every transition for GAE and critic training. It matched the 4,096,000-frame budget and optimizer update counts.</p>
+<table><tr><th>Panel</th><th>Test p</th><th>A success %</th><th>A-thin success %</th><th>B success %</th><th>A-thin − A (pp)</th><th>B − A-thin (pp)</th></tr><tbody><tr><td>Primary</td><td>0%</td><td>80.0</td><td>82.0</td><td>51.3</td><td>+2.0</td><td>-30.7</td></tr><tr><td>Primary</td><td>20%</td><td>36.0</td><td>30.7</td><td>40.7</td><td>-5.3</td><td>+10.0</td></tr><tr><td>Second</td><td>0%</td><td>78.7</td><td>75.3</td><td>52.0</td><td>-3.3</td><td>-23.3</td></tr><tr><td>Second</td><td>20%</td><td>24.0</td><td>17.3</td><td>31.3</td><td>-6.7</td><td>+14.0</td></tr></tbody></table>
+<p>Table 17. Three-seed clean actor-count control. Each cell uses 50 matched episodes per training seed. Differences are means of the paired training-seed differences.</p>
+<p>Averaging the two panels at 0%, random thinning changed clean-trained success by -0.7 percentage points. B differed from this clean count-matched control by -27.0 points. At 20% the respective contrasts were -6.0 and +12.0 points. At 0%, B scored below A-thin for all three seed pairs on both panels. The clean control tests reducing the actor-term count by this amount. Physical freezes also change the states visited and which agent-steps are excluded. The B versus A-thin comparison retains those differences. Results and exact matching audits are in experiment_supplement/actor_mask_count.</p>
+<h3>4.17 Held-out isolated-fault timing</h3>
+<p>We fixed a ten-post-release-step confirmation endpoint and two later intervention steps before running on 36 previously unused layouts. The step-101 and step-201 onsets each use a separate 18-layout set. For each of the 20 fixed C and D policies spanning both input designs, we replayed each case with a scheduled five-step freeze and without a freeze, for 1,440 branches. Early terminal branches were retained in the raw records. Each paired branch uses the same recorded pre-fault prefix as its sham. The input contrast includes cases still active at the scheduled onset for both input policies within the same method and seed.</p>
+<table><tr><th>Method</th><th>Onset</th><th>Shared cases</th><th>Seeds</th><th>Real fault − sham (pp)</th><th>Native fault − sham (pp)</th><th>Difference (pp)</th></tr><tbody><tr><td>C</td><td>101</td><td>80</td><td>5</td><td>-1.1</td><td>-3.9</td><td>+2.8</td></tr><tr><td>C</td><td>201</td><td>85</td><td>5</td><td>-3.5</td><td>-9.3</td><td>+5.8</td></tr><tr><td>D</td><td>101</td><td>90</td><td>5</td><td>-5.6</td><td>-11.1</td><td>+5.6</td></tr><tr><td>D</td><td>201</td><td>88</td><td>5</td><td>-5.9</td><td>-16.0</td><td>+10.1</td></tr></tbody></table>
+<p>Table 18. Percentage-point effects on confirming three consecutive geometric support states within ten steps after scheduled release. Shared cases count layout-seed pairs. The last column subtracts the native-derived fault effect from the real-input fault effect. Each effect gives equal weight to the training seeds with shared eligible cases. Floor and goal events before confirmation remain in the denominator.</p>
+<p>At both onsets the mean ten-step input contrast favored the real input for both C and D. Each contrast had three positive seed values, one negative value and one tie. At the secondary 25-step endpoint, the input contrasts for C were 0.0 and +1.2 points and those for D were -1.1 and +1.2 points at steps 101 and 201, respectively. Each fitted policy follows the same trajectory in its fault and sham replays until the scheduled onset. Across input designs, the learned policies can reach different pre-fault physical states even on the same layout. The two onsets also have distinct layout sets and risk sets. The results describe geometric confirmation among the scheduled cases for the fixed original fits. Per-seed results, competing terminal outcomes and the conditional summaries after observed support loss are in experiment_supplement/isolated_timing_holdout.</p>
+<h3>4.18 Completed factorial endpoints and a fresh layout panel</h3>
+<p>We completed the seven-seed design by fitting C and its native-derived control CN at seeds 5 and 6. These four fits used the same 4,096,000-frame CPU recipe as the archived policies. The A, B and D fits at these seeds already existed and their earlier results were known when the completion protocol was fixed. The completed factorial uses the original 100 primary cases at 0% and 20%, including D&#x27;s newly evaluated primary cases 50 through 99, and the 50 second-panel cases. The matched-input design uses the 50-case primary prefix and all 50 second-panel cases. All six variants were also evaluated at 20% on a locked set of 30 layouts with case seed pairs disjoint from the archived evaluations. These comparisons use the original payload mass and five-step freeze duration. All endpoint estimates use the same seven fitted seeds.</p>
+<table><tr><th>Panel</th><th>Trigger p</th><th>Cases per fit</th><th>A %</th><th>B %</th><th>C %</th><th>D %</th><th>B-A</th><th>D-C</th></tr><tbody><tr><td>Primary</td><td>0%</td><td>100</td><td>72.4</td><td>48.9</td><td>64.3</td><td>42.1</td><td>-23.6</td><td>-22.1</td></tr><tr><td>Primary</td><td>20%</td><td>100</td><td>24.3</td><td>31.1</td><td>21.4</td><td>25.9</td><td>+6.9</td><td>+4.4</td></tr><tr><td>Second</td><td>0%</td><td>50</td><td>75.1</td><td>54.6</td><td>73.7</td><td>45.4</td><td>-20.6</td><td>-28.3</td></tr><tr><td>Second</td><td>20%</td><td>50</td><td>21.1</td><td>30.0</td><td>18.3</td><td>29.1</td><td>+8.9</td><td>+10.9</td></tr><tr><td>Fresh</td><td>20%</td><td>30</td><td>28.1</td><td>33.3</td><td>23.8</td><td>23.8</td><td>+5.2</td><td>0.0</td></tr></tbody></table>
+<p>Table 19. Mean success across the completed seven-seed factorial. Differences are percentage points. The primary factorial uses 100 cases. The primary input comparison uses the first 50.</p>
+<p>At 20%, the B-A contrasts on the primary, second and fresh panels were +6.9 [+0.7, +13.7], +8.9 [-0.6, +19.1], +5.2 [-3.8, +14.8] percentage points with joint exploratory 95% bootstrap ranges. D-C was +4.4 [-4.3, +12.9], +10.9 [+1.7, +20.6], 0.0 [-14.3, +13.3]. The training-by-observation-package interaction, (D-C)-(B-A), was -2.4 [-12.9, +8.1], +2.0 [-8.9, +12.6], -5.2 [-22.4, +11.0]. On the fresh panel, C and D each succeeded on 50 of 210 episodes. D had 14 fewer floor failures and 14 more timeouts.</p>
+<table><tr><th>Panel</th><th>Trigger p</th><th>Cases per fit</th><th>C-CN</th><th>D-DN</th><th>Input interaction</th></tr><tbody><tr><td>Primary</td><td>0%</td><td>50</td><td>+2.0 [-8.9, +11.7]</td><td>+1.4 [-10.3, +12.6]</td><td>-0.6 [-16.9, +16.6]</td></tr><tr><td>Primary</td><td>20%</td><td>50</td><td>-7.4 [-18.3, +3.4]</td><td>+6.6 [-1.1, +14.9]</td><td>+14.0 [+0.3, +29.1]</td></tr><tr><td>Second</td><td>0%</td><td>50</td><td>-0.6 [-10.6, +8.9]</td><td>+0.9 [-11.1, +13.7]</td><td>+1.4 [-14.6, +20.3]</td></tr><tr><td>Second</td><td>20%</td><td>50</td><td>-6.6 [-17.4, +3.7]</td><td>+6.3 [-0.6, +15.1]</td><td>+12.9 [0.0, +27.7]</td></tr><tr><td>Fresh</td><td>20%</td><td>30</td><td>-4.3 [-17.1, +8.6]</td><td>+1.0 [-7.6, +9.0]</td><td>+5.2 [-8.6, +19.5]</td></tr></tbody></table>
+<p>Table 20. Matched-input differences in success in percentage points, with joint exploratory 95% ranges resampling matched cases and training seeds. CN and DN receive native-derived input at the same actor size as C and D, respectively. The input interaction is (D-DN)-(C-CN). The model&#x27;s learned policy and its state visitation both contribute to these differences. Each range is marginal to its contrast and unadjusted for multiple comparisons. The same fits appear on all three panels, so the panels share training-level variability.</p>
+<p>At 20%, the change in floor-failure probability for D-DN was +0.9 [-3.1, +5.1], +0.6 [-4.9, +6.3], +1.0 [-4.8, +7.6] points across the primary prefix, second and fresh panels, in that order. A positive floor difference means more floor-failure outcomes with the real teammate input. The raw assembly separately preserves success, floor failure, timeout and native return, including original and added seed estimates. Full contrasts, per-seed values and the audit of matched episode identities and freeze records are in experiment_supplement/factorial_completion.</p>
+<h3>4.19 Fixed-policy sensitivity to payload mass</h3>
+<p>We evaluated the seven existing D/DN fitted pairs at package mass 6.25, 25% above the training mass. We fixed the new mass and selected the first 20 indexed cases from the second panel before running the heavy arm. For each fit, these cases share the original layouts and freeze streams across masses. Both masses use the 450-step deadline and five-step freezes at a 20% trigger probability. The package inertia increases with its mass. Other bodies retain their original masses and inertias. For each layout, initial positions, velocities, orientations and angular velocities matched bit for bit across both masses, both input designs and all fitted seeds. Initial actor observations matched across masses and seeds within each input design. For each fixed policy and layout, freeze-start steps and selected agents matched between masses through the earlier stopping step of the two episodes. The first two reference episodes from each fit were replayed to check their outcomes, lengths, returns and complete event logs.</p>
+<table><tr><th>Payload mass</th><th>Actor input</th><th>Success</th><th>Floor contact</th><th>Timeout</th><th>Mean return</th></tr><tbody><tr><td>5</td><td>Real teammate (D)</td><td>41</td><td>0</td><td>99</td><td>133.1</td></tr><tr><td>5</td><td>Native-derived (DN)</td><td>30</td><td>4</td><td>106</td><td>131.3</td></tr><tr><td>6.25</td><td>Real teammate (D)</td><td>12</td><td>1</td><td>127</td><td>119.5</td></tr><tr><td>6.25</td><td>Native-derived (DN)</td><td>5</td><td>3</td><td>132</td><td>118.0</td></tr></tbody></table>
+<p>Table 21. Terminal outcomes for 140 episodes per input design and mass, with 20 matched cases per training seed. Mass 5 uses the archived reference records. Mass 6.25 contributes 280 new episodes.</p>
+<p>The real-minus-native-derived difference in success was +7.9 points at mass 5 and +5.0 at mass 6.25. The floor-contact difference was -2.9 and -1.4 points, and the mean return difference was +1.8 and +1.5. The change in the success contrast between masses ranged from -15.0 to +15.0 points across the seven seeds. Of the original successes, 35 real-input episodes and 26 native-derived-input episodes ended in timeout at the heavier mass. These are descriptive paired comparisons on one indexed subset. Floor contact competes with success and timeout within the deadline. The archived paired episodes, outcome transitions and mass and event audits are in experiment_supplement/payload_stress.</p>
+<h2>5. Conclusion</h2>
+<p>Under the shared recipe, mixed-freeze training reduced clean success for all seven native-input seed pairs on each original panel. The mean clean B-A differences were -23.6 and -20.6 percentage points, and the corresponding D-C differences were -22.1 and -28.3 points. At a 20% trigger probability, the B-A means were +6.9, +8.9 and +5.2 points on the primary, second and fresh panels. The second and fresh ranges span zero. The corresponding D-C means were +4.4, +10.9 and 0.0 points, with exploratory joint ranges reported in Section 4.18. The crossed and longer-duration tests likewise produced different training contrasts across input designs and test conditions.</p>
+<p>With three native-observation seed pairs, count-matched random thinning changed clean-trained success by +2.0 and -3.3 points on the two panels. B scored 30.7 and 23.3 points below the thinned clean control at 0%. The control estimates the effect of random count reduction in clean training. The comparison with B also retains differences in state visitation and in which steps are masked.</p>
+<p>At matched actor size and a 20% trigger probability, the real-input contrasts were -7.4, -6.6 and -4.3 points for C and +6.6, +6.3 and +1.0 for D. The real-input contrast in D is small on the fresh panel (+1.0 [-7.6, +9.0] percentage points), and each panel&#x27;s exploratory range includes zero. The input interaction was +14.0, +12.9 and +5.2 points. On the two added seeds, the fresh-panel interaction came from lower success with real inputs in C, with ties between the D input designs. The floor outcome varies across case collections and competes with success and timeout. In scheduled single-fault tests, the real teammate input had a smaller mean deficit in ten-step geometric support confirmation after later faults for both C and D. The input designs can visit different physical states before the fault, and 25-step differences were small.</p>
+<p>Timeouts dominated unsuccessful outcomes. In the paired 500-step diagnostic, 143 of 690 original timeouts completed and 543 still timed out. With the heavier payload, 35 originally successful real-input episodes and 26 originally successful native-derived-input episodes instead reached the deadline. The results characterize the three-agent VMAS task, the tested payloads and the specified fault schedules.</p>
+<h2>References</h2>
+<p>[1] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov. <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>. 2017.</p>
+<p>[2] C. Yu, A. Velu, E. Vinitsky, J. Gao, Y. Wang, A. Bayen, and Y. Wu. <a href="https://proceedings.neurips.cc/paper/2022/hash/9c1535a02f0ce079433344e14d910597-Abstract-Datasets_and_Benchmarks.html">The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games</a>. NeurIPS, 2022.</p>
+<p>[3] J. Schulman, P. Moritz, S. Levine, M. I. Jordan, and P. Abbeel. <a href="https://arxiv.org/abs/1506.02438">High-Dimensional Continuous Control Using Generalized Advantage Estimation</a>. ICLR, 2016.</p>
+<p>[4] M. Bettini, A. Prorok, and V. Moens. <a href="https://www.jmlr.org/papers/v25/23-1612.html">BenchMARL: Benchmarking Multi-Agent Reinforcement Learning</a>. JMLR, 25(217):1-10, 2024.</p>
+<p>[5] M. Bettini, R. Kortvelesy, J. Blumenkamp, and A. Prorok. <a href="https://arxiv.org/abs/2207.03530">VMAS: A Vectorized Multi-Agent Simulator for Collective Robot Learning</a>. 2022.</p>
+<p>[6] M. Zaheer et al. <a href="https://papers.nips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html">Deep Sets</a>. NeurIPS, 2017.</p>
+<p>[7] Y. Findik, H. Hasenfus, and R. Azadeh. <a href="https://ieeexplore.ieee.org/document/10885831/">Collaborative Adaptation for Recovery from Unforeseen Malfunctions in Discrete and Continuous MARL Domains</a>. IEEE Conference on Decision and Control, pp. 394–400, 2024. DOI: 10.1109/CDC56724.2024.10885831.</p>
+<p>[8] S. Li et al. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/3e8d9bf1dd1eb9d3d9d500fb3543c87b-Abstract-Conference.html">Empirical Study on Robustness and Resilience in Cooperative Multi-Agent Reinforcement Learning</a>. NeurIPS, 2025.</p>
+<h2>Appendix. Checkpoints used in the report</h2>
+<p>The names below match the checkpoint filenames (add the .pt extension). Native means no extra teammate observations; it still includes the common own-status flag. Team adds teammate motion and its encoder. Clean and Mixed describe training exposure. All files are at 4,096,000 frames. The model index lists relative paths and SHA-256 hashes for the weights and configuration. All trained checkpoints and their matching configurations are bundled. The ten parameter-matched controls and their own SHA-256 audit are in experiment_supplement/capacity_control.</p>
+<table><tr><th>Experiment</th><th>Label</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th></tr><tbody><tr><td>Unified</td><td>A</td><td>Unified-Native-Clean-s0</td><td>Unified-Native-Clean-s1</td><td>Unified-Native-Clean-s2</td></tr><tr><td>Unified</td><td>B</td><td>Unified-Native-Mixed-s0</td><td>Unified-Native-Mixed-s1</td><td>Unified-Native-Mixed-s2</td></tr><tr><td>Unified</td><td>C</td><td>Unified-Team-Clean-s0</td><td>Unified-Team-Clean-s1</td><td>Unified-Team-Clean-s2</td></tr><tr><td>Unified</td><td>D</td><td>Unified-Team-Mixed-s0</td><td>Unified-Team-Mixed-s1</td><td>Unified-Team-Mixed-s2</td></tr><tr><td>Tuned</td><td>A</td><td>Tuned-Native-Clean-s0</td><td>Unified-Native-Clean-s1</td><td>Unified-Native-Clean-s2</td></tr><tr><td>Tuned</td><td>B</td><td>Tuned-Native-Mixed-s0</td><td>Tuned-Native-Mixed-s1</td><td>Tuned-Native-Mixed-s2</td></tr><tr><td>Tuned</td><td>C</td><td>Tuned-Team-Clean-s0</td><td>Tuned-Team-Clean-s1</td><td>Tuned-Team-Clean-s2</td></tr><tr><td>Tuned</td><td>D</td><td>Tuned-Team-Mixed-s0</td><td>Tuned-Team-Mixed-s1</td><td>Tuned-Team-Mixed-s2</td></tr></tbody></table>
+<p>The tuned and unified A1 and A2 entries reference the same two audited files, so the folder stores them once. The 500-step pilot in Section 4.3 uses Tuned-Native-Clean-s0 (also tuned A0) and Pilot-Native-Clean-WideCritic-s0. The wide-critic checkpoint is not part of either formal comparison. No other exploratory checkpoint is needed for this report.</p>
+<p>The complete archive also includes the eight checkpoint/configuration pairs for training seeds 3 and 4.</p>
+<table><tr><th>Method</th><th>Seed 3</th><th>Seed 4</th></tr><tbody><tr><td>A</td><td>Unified-Native-Clean-s3</td><td>Unified-Native-Clean-s4</td></tr><tr><td>B</td><td>Unified-Native-Mixed-s3</td><td>Unified-Native-Mixed-s4</td></tr><tr><td>C</td><td>Unified-Team-Clean-s3</td><td>Unified-Team-Clean-s4</td></tr><tr><td>D</td><td>Unified-Team-Mixed-s3</td><td>Unified-Team-Mixed-s4</td></tr></tbody></table>
+<p>For seeds 5 and 6, the A, B, D and DN checkpoints are in experiment_supplement/independent_replication/models. The C and CN checkpoints and their training logs are in experiment_supplement/factorial_completion/models. The training and evaluation provenance records there identify the exact checkpoint and configuration hashes used by the seven-seed analysis. The payload sensitivity test reuses the same seven D/DN pairs.</p>
+<h2>Appendix. Baseline learning curves</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="t">
+<title id="t">Unified A: success during training for seeds 0, 1, and 2</title>
+<rect width="760" height="420" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#182438" font-size="13">
+<text x="89" y="26" font-size="19" font-weight="bold">Unified A: baseline learning curves</text>
+<text x="89" y="47">Completed training episodes, grouped by terminal frame</text>
+<line x1="89" x2="694" y1="334.0" y2="334.0" stroke="#dce3eb"/>
+<text x="80" y="338.0" text-anchor="end">0</text>
+<line x1="89" x2="694" y1="279.0" y2="279.0" stroke="#dce3eb"/>
+<text x="80" y="283.0" text-anchor="end">20</text>
+<line x1="89" x2="694" y1="224.0" y2="224.0" stroke="#dce3eb"/>
+<text x="80" y="228.0" text-anchor="end">40</text>
+<line x1="89" x2="694" y1="169.0" y2="169.0" stroke="#dce3eb"/>
+<text x="80" y="173.0" text-anchor="end">60</text>
+<line x1="89" x2="694" y1="114.0" y2="114.0" stroke="#dce3eb"/>
+<text x="80" y="118.0" text-anchor="end">80</text>
+<line x1="89" x2="694" y1="59.0" y2="59.0" stroke="#dce3eb"/>
+<text x="80" y="63.0" text-anchor="end">100</text>
+<path d="M89 59 V334 H694" fill="none" stroke="#58718d"/>
+<text x="24" y="200" transform="rotate(-90 24 200)" text-anchor="middle">Training success (%)</text>
+<text x="392" y="381" text-anchor="middle">Environment frames (millions), at end of window</text>
+<text x="89.0" y="355" text-anchor="middle">0.00</text>
+<text x="210.0" y="355" text-anchor="middle">0.82</text>
+<text x="331.0" y="355" text-anchor="middle">1.64</text>
+<text x="452.0" y="355" text-anchor="middle">2.46</text>
+<text x="573.0" y="355" text-anchor="middle">3.28</text>
+<text x="694.0" y="355" text-anchor="middle">4.10</text>
+<polyline points="149.5,322.64 210.0,310.02 270.5,242.42 331.0,204.03 391.5,183.68 452.0,179.01 512.5,156.65 573.0,130.77 633.5,127.64 694.0,128.77" stroke="#196298" stroke-width="2.6" stroke-dasharray="" fill="none"/>
+<circle cx="149.5" cy="322.64" r="3.5" fill="#196298"/>
+<circle cx="210.0" cy="310.02" r="3.5" fill="#196298"/>
+<circle cx="270.5" cy="242.42" r="3.5" fill="#196298"/>
+<circle cx="331.0" cy="204.03" r="3.5" fill="#196298"/>
+<circle cx="391.5" cy="183.68" r="3.5" fill="#196298"/>
+<circle cx="452.0" cy="179.01" r="3.5" fill="#196298"/>
+<circle cx="512.5" cy="156.65" r="3.5" fill="#196298"/>
+<circle cx="573.0" cy="130.77" r="3.5" fill="#196298"/>
+<circle cx="633.5" cy="127.64" r="3.5" fill="#196298"/>
+<circle cx="694.0" cy="128.77" r="3.5" fill="#196298"/>
+<line x1="438" x2="456" y1="26" y2="26" stroke="#196298" stroke-width="3" stroke-dasharray=""/><text x="461" y="30">Seed 0</text>
+<polyline points="149.5,316.36 210.0,277.47 270.5,228.76 331.0,174.31 391.5,173.31 452.0,155.90 512.5,131.43 573.0,130.74 633.5,141.59 694.0,125.02" stroke="#9f3e18" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/>
+<circle cx="149.5" cy="316.36" r="3.5" fill="#9f3e18"/>
+<circle cx="210.0" cy="277.47" r="3.5" fill="#9f3e18"/>
+<circle cx="270.5" cy="228.76" r="3.5" fill="#9f3e18"/>
+<circle cx="331.0" cy="174.31" r="3.5" fill="#9f3e18"/>
+<circle cx="391.5" cy="173.31" r="3.5" fill="#9f3e18"/>
+<circle cx="452.0" cy="155.90" r="3.5" fill="#9f3e18"/>
+<circle cx="512.5" cy="131.43" r="3.5" fill="#9f3e18"/>
+<circle cx="573.0" cy="130.74" r="3.5" fill="#9f3e18"/>
+<circle cx="633.5" cy="141.59" r="3.5" fill="#9f3e18"/>
+<circle cx="694.0" cy="125.02" r="3.5" fill="#9f3e18"/>
+<line x1="523" x2="541" y1="26" y2="26" stroke="#9f3e18" stroke-width="3" stroke-dasharray="5 3"/><text x="546" y="30">Seed 1</text>
+<polyline points="149.5,322.41 210.0,298.52 270.5,213.33 331.0,185.83 391.5,178.47 452.0,160.72 512.5,151.80 573.0,149.26 633.5,144.06 694.0,119.93" stroke="#694286" stroke-width="2.6" stroke-dasharray="9 4" fill="none"/>
+<circle cx="149.5" cy="322.41" r="3.5" fill="#694286"/>
+<circle cx="210.0" cy="298.52" r="3.5" fill="#694286"/>
+<circle cx="270.5" cy="213.33" r="3.5" fill="#694286"/>
+<circle cx="331.0" cy="185.83" r="3.5" fill="#694286"/>
+<circle cx="391.5" cy="178.47" r="3.5" fill="#694286"/>
+<circle cx="452.0" cy="160.72" r="3.5" fill="#694286"/>
+<circle cx="512.5" cy="151.80" r="3.5" fill="#694286"/>
+<circle cx="573.0" cy="149.26" r="3.5" fill="#694286"/>
+<circle cx="633.5" cy="144.06" r="3.5" fill="#694286"/>
+<circle cx="694.0" cy="119.93" r="3.5" fill="#694286"/>
+<line x1="608" x2="626" y1="26" y2="26" stroke="#694286" stroke-width="3" stroke-dasharray="9 4"/><text x="631" y="30">Seed 2</text>
+</g></svg></figure>
+<p>Figure 5. On-policy clean-training success for Unified A seeds 0–2, for which the archive contains training logs. Each point divides successes by the number of completed episodes in a non-overlapping 409,600-frame window, assigning episodes to windows by their terminal frame. These training curves use sampled actions.</p>
+<p>Observed success across seeds rose from 4.1–6.4% in the first window (1,185–1,307 completions per seed) to 74.6–77.8% in the final window (1,205–1,233 completions per seed). This supports the baseline learning check using already-recorded training logs rather than selecting a different checkpoint. The window counts and original logs are in the evidence folder.</p></main></body></html>

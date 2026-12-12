@@ -1,0 +1,243 @@
+{
+  "status": "training",
+  "started_utc": "2026-12-01T22:36:37.188998+00:00",
+  "run": "G:\\Documents\\ChatGPT\\4900 Project\\output\\models\\A_critic128x128_seed0_local_20261201\\training\\maskedmappo_balance_anonymousactormodel__d30262f1_26_12_01-17_36_37",
+  "task": {
+    "method": "A",
+    "num_envs": 64,
+    "device": "cpu",
+    "seed": 0,
+    "freeze_seed": 10000,
+    "freeze_duration": 5,
+    "evaluation_probability": null,
+    "n_agents": 3,
+    "package_mass": 5.0,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3
+  },
+  "experiment": {
+    "sampling_device": "cpu",
+    "train_device": "cpu",
+    "buffer_device": "cpu",
+    "share_policy_params": true,
+    "prefer_continuous_actions": true,
+    "collect_with_grad": false,
+    "parallel_collection": false,
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "adam_eps": 1e-06,
+    "adam_extra_kwargs": {},
+    "clip_grad_norm": true,
+    "clip_grad_val": 5,
+    "soft_target_update": true,
+    "polyak_tau": 0.005,
+    "hard_target_update_frequency": 5,
+    "exploration_eps_init": 0.8,
+    "exploration_eps_end": 0.01,
+    "exploration_anneal_frames": null,
+    "max_n_iters": null,
+    "max_n_frames": 4096000,
+    "on_policy_collected_frames_per_batch": 4096,
+    "on_policy_n_envs_per_worker": 64,
+    "on_policy_n_minibatch_iters": 15,
+    "on_policy_minibatch_size": 1024,
+    "off_policy_collected_frames_per_batch": 6000,
+    "off_policy_n_envs_per_worker": 10,
+    "off_policy_n_optimizer_steps": 1000,
+    "off_policy_train_batch_size": 128,
+    "off_policy_memory_size": 1000000,
+    "off_policy_init_random_frames": 0,
+    "off_policy_use_prioritized_replay_buffer": false,
+    "off_policy_prb_alpha": 0.6,
+    "off_policy_prb_beta": 0.4,
+    "evaluation": false,
+    "render": false,
+    "evaluation_interval": 120000,
+    "evaluation_episodes": 10,
+    "evaluation_deterministic_actions": true,
+    "evaluation_static": false,
+    "loggers": [
+      "csv"
+    ],
+    "project_name": "benchmarl",
+    "wandb_extra_kwargs": {},
+    "create_json": false,
+    "save_folder": "G:\\Documents\\ChatGPT\\4900 Project\\output\\models\\A_critic128x128_seed0_local_20261201\\training",
+    "restore_file": null,
+    "restore_map_location": null,
+    "checkpoint_interval": 512000,
+    "checkpoint_at_end": true,
+    "keep_checkpoints_num": null,
+    "exclude_buffer_from_checkpoint": true
+  },
+  "algorithm": {
+    "share_param_critic": true,
+    "clip_epsilon": 0.2,
+    "entropy_coef": 0.005,
+    "critic_coef": 1.0,
+    "loss_critic_type": "l2",
+    "lmbda": 0.95,
+    "scale_mapping": "biased_softplus_1.0",
+    "use_tanh_normal": true,
+    "minibatch_advantage": false
+  },
+  "initial_weights": {
+    "agents/actor/module.0.module.0.backbone.head.0.weight": {
+      "shape": [
+        64,
+        17
+      ],
+      "dtype": "torch.float32",
+      "sha256": "5d47aaef3890eab53e0b371877c11732071d782be0ec303e7ba82ba79d549645"
+    },
+    "agents/actor/module.0.module.0.backbone.head.0.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "0800b32bf7f844256d3f7308186fd9850b395581d4c3b63afa49d74827776a2e"
+    },
+    "agents/actor/module.0.module.0.backbone.head.2.weight": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "1c543171a8d872ed2385955035522a1bc6bddf9d68ded6f5616d5a9422a1f7ef"
+    },
+    "agents/actor/module.0.module.0.backbone.head.2.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "0441523d7ab4e17c6d8e6e0956cb10ebf604984fd46d571e8a8072a757a3af66"
+    },
+    "agents/actor/module.0.module.0.backbone.head.4.weight": {
+      "shape": [
+        4,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "5d66a04d3ce826c7484e77a00c78b4ab9141de68427ce53328a263b624e907e9"
+    },
+    "agents/actor/module.0.module.0.backbone.head.4.bias": {
+      "shape": [
+        4
+      ],
+      "dtype": "torch.float32",
+      "sha256": "8329772371d42f30bc6a1083d8980da25b4cb44539546ff3d56db2bf67f0b198"
+    },
+    "agents/critic/module.0.mlp.0.0.weight": {
+      "shape": [
+        128,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "edca0a1ad22cb07499925c1ef7f3877ecdae89117da26ee8637f55935546adf3"
+    },
+    "agents/critic/module.0.mlp.0.0.bias": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "04999eb0e554e78eeffde4166f25f2e3a7f90933b3784175fcec8c653fb82fff"
+    },
+    "agents/critic/module.0.mlp.0.2.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "36f3471f98de689d96240f879ba8268dbb566b04cc74e90d6754fddf448f3343"
+    },
+    "agents/critic/module.0.mlp.0.2.bias": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "fd63030543c98d4698cdfcfbfa3ceb450f58ab648348905e9bbe65f2cf4c384d"
+    },
+    "agents/critic/module.0.mlp.0.4.weight": {
+      "shape": [
+        1,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "16087394bc6d10f146750447028edd0f8271477aa95ece78dd4e71d5e0c7782b"
+    },
+    "agents/critic/module.0.mlp.0.4.bias": {
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "8410d7f12c7340f98932204c2da7e5efb7d8244ba47c81074cd897d39eb928b8"
+    }
+  },
+  "initialization": "fresh seed=0; actor initialization verified identical to A81; critic initialized from scratch",
+  "critic_change": {
+    "hidden_widths_before": [
+      64,
+      64
+    ],
+    "hidden_widths_after": [
+      128,
+      128
+    ],
+    "activation": "Tanh",
+    "input_dim": 48,
+    "output_dim": 1,
+    "parameter_count_before": 7361,
+    "parameter_count_after": 22913
+  },
+  "exact_training_command": [
+    "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\code-venv\\Scripts\\python.exe",
+    "-B",
+    "-u",
+    "train_A.py"
+  ],
+  "task_differences_from_A81": {},
+  "settings_differences_from_A81": {
+    "save_folder": [
+      "G:\\Documents\\ChatGPT\\4900 Project\\output\\code\\COMP4900_balance_implementation\\runs\\A450_4m_gamma_099_cpu_20261130",
+      "G:\\Documents\\ChatGPT\\4900 Project\\output\\models\\A_critic128x128_seed0_local_20261201\\training"
+    ]
+  },
+  "actor_advantage_normalization": false,
+  "gae_frequency": "once_per_collection",
+  "rollout_shape": [
+    64,
+    64
+  ],
+  "expected_optimizer_steps_per_network": 60000,
+  "source_sha256": {
+    "robust_balance/__init__.py": "48a9ccfe20c36dd754fd968c4c5139719cb1757a2aa4d5d97680adb267dcec71",
+    "robust_balance/behavior.py": "bfe4ea0cb661208c2f8b2556270d0c95aaa76fc8f2d9e01d0dad825821e28a83",
+    "robust_balance/benchmarl_adapter.py": "51e820f9bbe8f3d9542b89db9ac8d9c4ba86ec06d4f69eaa7295d2de6120ef9e",
+    "robust_balance/config.py": "dc2ca2ae9874f10269faae2bb678e14796691518bc89075803181923183f7b30",
+    "robust_balance/environment.py": "97c29c10e679c4d233f08634c2e89d5c41df67a34ad18f108c869dd3347cb29a",
+    "robust_balance/evaluate.py": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+    "robust_balance/freeze.py": "f1dfe7d3adbf7d237870e7721f5f2357cdb374ca8dcef113e9d3f493c6ccfcd4",
+    "robust_balance/logging.py": "948b43d21ad15cbebc208800ed44b283e5b1ea37ae8f17dbbd032a588931b5ad",
+    "robust_balance/masking.py": "7b8455b4d41230d0782ccd810d151c019cb4a38b98535930a57bb2e60597e354",
+    "robust_balance/models.py": "d27ab9c3c07099680f8fc3f4c55a8e5356b2881200b2be79fa1a96b9fa6e2c73",
+    "robust_balance/observations.py": "f3a8dea33e08d6b12a2231755bad812ac8f9b4c2764d4abb8a9e4178f268e96e",
+    "robust_balance/physics_rng.py": "6b0d3a005042b666a4c88b0b6b89fdfe682b59325b6993df847a7776517711ae",
+    "robust_balance/plot.py": "849c36442c6f23effce0fbc8201a0e99c719bab0cc0d9c55d79ce4ef3753436d",
+    "robust_balance/smoke.py": "49d9cbb62eb68351a925db6f649073d94479f1a3d7af02cbf4f8cb6bc5534158",
+    "robust_balance/torchrl_env.py": "a2d323a264547292979f03b9ab7721ad61786754ff8587f92140eac61f4c518d",
+    "robust_balance/train.py": "0de90a83e3abcc29c809eecb56c780e350320e007d8d8575e38dbcdbd8b8431b"
+  },
+  "reference_A81_checkpoint_sha256": "a7cf0834cd8f8077fb50ceb0c4e42faac136bf91c4390f880a74adf19f749f7e",
+  "torch_threads": 4,
+  "python_executable": "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\code-venv\\Scripts\\python.exe",
+  "evaluation_plan": {
+    "split": "validation",
+    "episodes_per_probability": 100,
+    "probabilities": [
+      0.0
+    ],
+    "episode_seed_offset": 20000,
+    "freeze_seed_offset": 20000
+  }
+}

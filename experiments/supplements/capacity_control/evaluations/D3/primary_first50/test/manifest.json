@@ -1,0 +1,269 @@
+{
+  "status": "complete",
+  "split": "test",
+  "episodes_per_condition": 50,
+  "evaluation_freeze_rng_scheme": "sha256-run-row-domain-v1",
+  "probabilities": [
+    0.0,
+    0.2
+  ],
+  "seeds": [
+    {
+      "episode_seed": 3081743,
+      "freeze_seed": 3581743
+    },
+    {
+      "episode_seed": 3081744,
+      "freeze_seed": 3581744
+    },
+    {
+      "episode_seed": 3081745,
+      "freeze_seed": 3581745
+    },
+    {
+      "episode_seed": 3081746,
+      "freeze_seed": 3581746
+    },
+    {
+      "episode_seed": 3081747,
+      "freeze_seed": 3581747
+    },
+    {
+      "episode_seed": 3081748,
+      "freeze_seed": 3581748
+    },
+    {
+      "episode_seed": 3081749,
+      "freeze_seed": 3581749
+    },
+    {
+      "episode_seed": 3081750,
+      "freeze_seed": 3581750
+    },
+    {
+      "episode_seed": 3081751,
+      "freeze_seed": 3581751
+    },
+    {
+      "episode_seed": 3081752,
+      "freeze_seed": 3581752
+    },
+    {
+      "episode_seed": 3081753,
+      "freeze_seed": 3581753
+    },
+    {
+      "episode_seed": 3081754,
+      "freeze_seed": 3581754
+    },
+    {
+      "episode_seed": 3081755,
+      "freeze_seed": 3581755
+    },
+    {
+      "episode_seed": 3081756,
+      "freeze_seed": 3581756
+    },
+    {
+      "episode_seed": 3081757,
+      "freeze_seed": 3581757
+    },
+    {
+      "episode_seed": 3081758,
+      "freeze_seed": 3581758
+    },
+    {
+      "episode_seed": 3081759,
+      "freeze_seed": 3581759
+    },
+    {
+      "episode_seed": 3081760,
+      "freeze_seed": 3581760
+    },
+    {
+      "episode_seed": 3081761,
+      "freeze_seed": 3581761
+    },
+    {
+      "episode_seed": 3081762,
+      "freeze_seed": 3581762
+    },
+    {
+      "episode_seed": 3081763,
+      "freeze_seed": 3581763
+    },
+    {
+      "episode_seed": 3081764,
+      "freeze_seed": 3581764
+    },
+    {
+      "episode_seed": 3081765,
+      "freeze_seed": 3581765
+    },
+    {
+      "episode_seed": 3081766,
+      "freeze_seed": 3581766
+    },
+    {
+      "episode_seed": 3081767,
+      "freeze_seed": 3581767
+    },
+    {
+      "episode_seed": 3081768,
+      "freeze_seed": 3581768
+    },
+    {
+      "episode_seed": 3081769,
+      "freeze_seed": 3581769
+    },
+    {
+      "episode_seed": 3081770,
+      "freeze_seed": 3581770
+    },
+    {
+      "episode_seed": 3081771,
+      "freeze_seed": 3581771
+    },
+    {
+      "episode_seed": 3081772,
+      "freeze_seed": 3581772
+    },
+    {
+      "episode_seed": 3081773,
+      "freeze_seed": 3581773
+    },
+    {
+      "episode_seed": 3081774,
+      "freeze_seed": 3581774
+    },
+    {
+      "episode_seed": 3081775,
+      "freeze_seed": 3581775
+    },
+    {
+      "episode_seed": 3081776,
+      "freeze_seed": 3581776
+    },
+    {
+      "episode_seed": 3081777,
+      "freeze_seed": 3581777
+    },
+    {
+      "episode_seed": 3081778,
+      "freeze_seed": 3581778
+    },
+    {
+      "episode_seed": 3081779,
+      "freeze_seed": 3581779
+    },
+    {
+      "episode_seed": 3081780,
+      "freeze_seed": 3581780
+    },
+    {
+      "episode_seed": 3081781,
+      "freeze_seed": 3581781
+    },
+    {
+      "episode_seed": 3081782,
+      "freeze_seed": 3581782
+    },
+    {
+      "episode_seed": 3081783,
+      "freeze_seed": 3581783
+    },
+    {
+      "episode_seed": 3081784,
+      "freeze_seed": 3581784
+    },
+    {
+      "episode_seed": 3081785,
+      "freeze_seed": 3581785
+    },
+    {
+      "episode_seed": 3081786,
+      "freeze_seed": 3581786
+    },
+    {
+      "episode_seed": 3081787,
+      "freeze_seed": 3581787
+    },
+    {
+      "episode_seed": 3081788,
+      "freeze_seed": 3581788
+    },
+    {
+      "episode_seed": 3081789,
+      "freeze_seed": 3581789
+    },
+    {
+      "episode_seed": 3081790,
+      "freeze_seed": 3581790
+    },
+    {
+      "episode_seed": 3081791,
+      "freeze_seed": 3581791
+    },
+    {
+      "episode_seed": 3081792,
+      "freeze_seed": 3581792
+    }
+  ],
+  "policies": [
+    {
+      "checkpoint": "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\COMP4900_followup_five\\D3\\maskedmappo_balance_anonymousactormodel__426420c8_26_12_04-22_48_09\\checkpoints\\checkpoint_4096000.pt",
+      "training_seed": 3,
+      "method": "D",
+      "policy_type": "trained",
+      "training_signature": {
+        "frames": 4096000,
+        "algorithm": {
+          "share_param_critic": true,
+          "clip_epsilon": 0.2,
+          "entropy_coef": 0.005,
+          "critic_coef": 1.0,
+          "loss_critic_type": "l2",
+          "lmbda": 0.95,
+          "scale_mapping": "biased_softplus_1.0",
+          "use_tanh_normal": true,
+          "minibatch_advantage": false
+        },
+        "critic": "MlpConfig(num_cells=[64, 64], layer_class=<class 'torch.nn.modules.linear.Linear'>, activation_class=<class 'torch.nn.modules.activation.Tanh'>, activation_kwargs=None, norm_class=None, norm_kwargs=None, num_feature_dims=1)",
+        "training_settings": {
+          "gamma": 0.99,
+          "lr": 0.0003,
+          "adam_eps": 1e-06,
+          "adam_extra_kwargs": {},
+          "clip_grad_norm": true,
+          "clip_grad_val": 5,
+          "on_policy_collected_frames_per_batch": 4096,
+          "on_policy_n_envs_per_worker": 64,
+          "on_policy_n_minibatch_iters": 15,
+          "on_policy_minibatch_size": 1024
+        },
+        "freeze_duration": 5,
+        "package_mass": 5.0,
+        "n_agents": 3,
+        "max_steps": 450,
+        "contact_tolerance": 0.01,
+        "support_persistence": 3,
+        "actor_common": {
+          "hidden_dim": 64,
+          "embedding_dim": 16
+        }
+      }
+    }
+  ],
+  "deterministic_action": "TanhNormal.deterministic_sample",
+  "learning": false,
+  "freeze_duration_override": null,
+  "recovery_definition": "consecutive geometric supporting contacts after control resumes",
+  "support_settings": [
+    {
+      "method": "D",
+      "contact_tolerance": 0.01,
+      "support_persistence": 3
+    }
+  ],
+  "completed_episodes": 100
+}

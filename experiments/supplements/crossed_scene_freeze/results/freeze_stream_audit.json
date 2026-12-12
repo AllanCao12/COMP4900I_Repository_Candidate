@@ -1,0 +1,6 @@
+{
+  "episodes": 4000,
+  "freeze_streams": 100,
+  "freeze_events": 181429,
+  "check": "Event start steps and robot identities match the shared freeze stream until each episode ends."
+}

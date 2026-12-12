@@ -1,0 +1,9 @@
+method,onset,post_release_window,eligible_training_seeds,shared_risk_layout_seed_pairs,real_fault_confirmation,real_fault_floor,real_fault_goal,real_fault_unconfirmed,real_sham_confirmation,real_sham_floor,real_sham_goal,real_sham_unconfirmed,native_derived_fault_confirmation,native_derived_fault_floor,native_derived_fault_goal,native_derived_fault_unconfirmed,native_derived_sham_confirmation,native_derived_sham_floor,native_derived_sham_goal,native_derived_sham_unconfirmed,real_fault_minus_sham_confirmation_pp,native_derived_fault_minus_sham_confirmation_pp,real_minus_native_perturbation_pp
+C,101,10,5,80,75,0,0,5,76,0,0,4,73,0,0,7,76,0,0,4,-1.1111111111111112,-3.873015873015873,2.761904761904762
+C,101,25,5,80,76,0,0,4,76,0,0,4,76,0,0,4,76,0,0,4,0.0,0.0,0.0
+C,201,10,5,85,81,0,1,3,84,0,1,0,77,0,0,8,85,0,0,0,-3.5294117647058827,-9.34640522875817,5.816993464052288
+C,201,25,5,85,83,0,1,1,84,0,1,0,83,0,0,2,85,0,0,0,-1.1764705882352942,-2.3529411764705883,1.1764705882352942
+D,101,10,5,90,82,0,0,8,87,0,0,3,77,0,0,13,87,0,0,3,-5.555555555555555,-11.11111111111111,5.555555555555555
+D,101,25,5,90,86,0,0,4,87,0,0,3,87,0,0,3,87,0,0,3,-1.1111111111111112,0.0,-1.1111111111111112
+D,201,10,5,88,82,0,0,6,87,0,0,1,74,0,0,14,88,0,0,0,-5.88235294117647,-16.013071895424837,10.130718954248367
+D,201,25,5,88,87,0,0,1,87,0,0,1,87,0,0,1,88,0,0,0,0.0,-1.1764705882352942,1.1764705882352942

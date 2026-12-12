@@ -1,0 +1,35 @@
+{
+  "method": "D",
+  "seed": 0,
+  "frames": 16384,
+  "input": "original_teammate_motion",
+  "cpu_threads": [
+    2,
+    4
+  ],
+  "checkpoint_sha256": {
+    "2": "012cf3dc6edc01f5d8b6106e96280790a4d62bd31db6b5220ae0f3542b01f466",
+    "4": "a3b73b0cb59baf6739a03486a62f53db0e532ac61b7d3ec5cf1c5508dcbfb0e9"
+  },
+  "loss_state_fields": 25,
+  "nonmatching_tensors": 15,
+  "max_abs_difference": 6.109476089477539e-06,
+  "differences_by_tensor": {
+    "actor_network_params.module.0.module.0.backbone.encoder.network.0.weight": 6.109476089477539e-06,
+    "actor_network_params.module.0.module.0.backbone.encoder.network.0.bias": 3.5762786865234375e-07,
+    "actor_network_params.module.0.module.0.backbone.encoder.network.2.weight": 1.9818544387817383e-06,
+    "actor_network_params.module.0.module.0.backbone.encoder.network.2.bias": 1.9371509552001953e-07,
+    "actor_network_params.module.0.module.0.backbone.head.0.weight": 5.010515451431274e-06,
+    "actor_network_params.module.0.module.0.backbone.head.0.bias": 1.9371509552001953e-07,
+    "actor_network_params.module.0.module.0.backbone.head.2.weight": 7.599592208862305e-07,
+    "actor_network_params.module.0.module.0.backbone.head.2.bias": 1.1920928955078125e-07,
+    "actor_network_params.module.0.module.0.backbone.head.4.weight": 4.470348358154297e-07,
+    "actor_network_params.module.0.module.0.backbone.head.4.bias": 6.705522537231445e-08,
+    "critic_network_params.module.0.mlp.0.0.weight": 2.1122395992279053e-06,
+    "critic_network_params.module.0.mlp.0.0.bias": 7.450580596923828e-08,
+    "critic_network_params.module.0.mlp.0.2.weight": 2.086162567138672e-07,
+    "critic_network_params.module.0.mlp.0.2.bias": 2.2351741790771484e-08,
+    "critic_network_params.module.0.mlp.0.4.weight": 1.1920928955078125e-07
+  },
+  "disposition": "Restarted all follow-up fits at four threads before any full-budget comparison."
+}

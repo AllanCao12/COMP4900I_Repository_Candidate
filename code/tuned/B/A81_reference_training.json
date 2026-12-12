@@ -1,0 +1,305 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-30T05:44:48.139271+00:00",
+  "task": {
+    "method": "A",
+    "num_envs": 64,
+    "device": "cpu",
+    "seed": 0,
+    "freeze_seed": 10000,
+    "freeze_duration": 5,
+    "evaluation_probability": null,
+    "n_agents": 3,
+    "package_mass": 5.0,
+    "max_steps": 450,
+    "contact_tolerance": 0.01,
+    "support_persistence": 3
+  },
+  "experiment": {
+    "sampling_device": "cpu",
+    "train_device": "cpu",
+    "buffer_device": "cpu",
+    "share_policy_params": true,
+    "prefer_continuous_actions": true,
+    "collect_with_grad": false,
+    "parallel_collection": false,
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "adam_eps": 1e-06,
+    "adam_extra_kwargs": {},
+    "clip_grad_norm": true,
+    "clip_grad_val": 5,
+    "soft_target_update": true,
+    "polyak_tau": 0.005,
+    "hard_target_update_frequency": 5,
+    "exploration_eps_init": 0.8,
+    "exploration_eps_end": 0.01,
+    "exploration_anneal_frames": null,
+    "max_n_iters": null,
+    "max_n_frames": 4096000,
+    "on_policy_collected_frames_per_batch": 4096,
+    "on_policy_n_envs_per_worker": 64,
+    "on_policy_n_minibatch_iters": 15,
+    "on_policy_minibatch_size": 1024,
+    "off_policy_collected_frames_per_batch": 6000,
+    "off_policy_n_envs_per_worker": 10,
+    "off_policy_n_optimizer_steps": 1000,
+    "off_policy_train_batch_size": 128,
+    "off_policy_memory_size": 1000000,
+    "off_policy_init_random_frames": 0,
+    "off_policy_use_prioritized_replay_buffer": false,
+    "off_policy_prb_alpha": 0.6,
+    "off_policy_prb_beta": 0.4,
+    "evaluation": false,
+    "render": false,
+    "evaluation_interval": 120000,
+    "evaluation_episodes": 10,
+    "evaluation_deterministic_actions": true,
+    "evaluation_static": false,
+    "loggers": [
+      "csv"
+    ],
+    "project_name": "benchmarl",
+    "wandb_extra_kwargs": {},
+    "create_json": false,
+    "save_folder": "G:\\Documents\\ChatGPT\\4900 Project\\output\\code\\COMP4900_balance_implementation\\runs\\A450_4m_gamma_099_cpu_20261130",
+    "restore_file": null,
+    "restore_map_location": null,
+    "checkpoint_interval": 512000,
+    "checkpoint_at_end": true,
+    "keep_checkpoints_num": null,
+    "exclude_buffer_from_checkpoint": true
+  },
+  "algorithm": {
+    "share_param_critic": true,
+    "clip_epsilon": 0.2,
+    "entropy_coef": 0.005,
+    "critic_coef": 1.0,
+    "loss_critic_type": "l2",
+    "lmbda": 0.95,
+    "scale_mapping": "biased_softplus_1.0",
+    "use_tanh_normal": true,
+    "minibatch_advantage": false
+  },
+  "torch_threads": 4,
+  "python_executable": "G:\\Documents\\ChatGPT\\4900 Project\\tmp\\code-venv\\Scripts\\python.exe",
+  "source_sha256": {
+    "COMPLIANCE.md": "d00f415de3e2d2d6053f844aa13e3887eadd34553682221c63d76d942fc7b2e9",
+    "FIXES.md": "dc95dde3f2b0627247321284f7ca9c32b4b7b6e245ef05a1a43b1e13c03d8be7",
+    "pyproject.toml": "b348963651becb42b7405991b364cfc74dac72208195b4203465998df12f1992",
+    "README.md": "f5bb2e166247ad80725d5bfdcfbbef8b9eb80e89192d027e07051e0c2212a5c1",
+    "robust_balance/__init__.py": "48a9ccfe20c36dd754fd968c4c5139719cb1757a2aa4d5d97680adb267dcec71",
+    "robust_balance/behavior.py": "bfe4ea0cb661208c2f8b2556270d0c95aaa76fc8f2d9e01d0dad825821e28a83",
+    "robust_balance/benchmarl_adapter.py": "51e820f9bbe8f3d9542b89db9ac8d9c4ba86ec06d4f69eaa7295d2de6120ef9e",
+    "robust_balance/config.py": "dc2ca2ae9874f10269faae2bb678e14796691518bc89075803181923183f7b30",
+    "robust_balance/environment.py": "97c29c10e679c4d233f08634c2e89d5c41df67a34ad18f108c869dd3347cb29a",
+    "robust_balance/evaluate.py": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+    "robust_balance/freeze.py": "f1dfe7d3adbf7d237870e7721f5f2357cdb374ca8dcef113e9d3f493c6ccfcd4",
+    "robust_balance/logging.py": "948b43d21ad15cbebc208800ed44b283e5b1ea37ae8f17dbbd032a588931b5ad",
+    "robust_balance/masking.py": "7b8455b4d41230d0782ccd810d151c019cb4a38b98535930a57bb2e60597e354",
+    "robust_balance/models.py": "d27ab9c3c07099680f8fc3f4c55a8e5356b2881200b2be79fa1a96b9fa6e2c73",
+    "robust_balance/observations.py": "f3a8dea33e08d6b12a2231755bad812ac8f9b4c2764d4abb8a9e4178f268e96e",
+    "robust_balance/physics_rng.py": "6b0d3a005042b666a4c88b0b6b89fdfe682b59325b6993df847a7776517711ae",
+    "robust_balance/plot.py": "849c36442c6f23effce0fbc8201a0e99c719bab0cc0d9c55d79ce4ef3753436d",
+    "robust_balance/smoke.py": "49d9cbb62eb68351a925db6f649073d94479f1a3d7af02cbf4f8cb6bc5534158",
+    "robust_balance/torchrl_env.py": "a2d323a264547292979f03b9ab7721ad61786754ff8587f92140eac61f4c518d",
+    "robust_balance/train.py": "0de90a83e3abcc29c809eecb56c780e350320e007d8d8575e38dbcdbd8b8431b",
+    "specifications/COMP4900.txt": "19bbd1d36b27ed96cb2eb0c2e665250ba73b6f75e40cd853de4e1418e1a31c8f",
+    "specifications/speaker-notes.md": "440b0cbd7298a65c06b11abcdc6838c45e64d0184b7a094228f4a953d97d8a83",
+    "tests/test_benchmarl.py": "7657530fe586193ea711741df928435be06a865fd102669052feb8e79fa31774",
+    "tests/test_components.py": "0b3b69396b18a01fdaaee70d7e4ee74700338c2b394cd3b6ed7ee32e12f2db59",
+    "tests/test_deep_review.py": "166b790d2b5b586d8efc1dcb344e1062c131d38213d61809a8bd104a955a14b2",
+    "tests/test_environment.py": "9b48ab67735b76a62688a4b95889980b47f54502b2ea5cffea0872c034be59c1",
+    "tests/test_physics_rng.py": "6d4f5f203b56d5fd90834b027e354643f82db79a6104d0b74ed7d4cbebacec2e",
+    "tests/test_random_streams.py": "5f8387bcbb5960b23e5b34a9fe22691130fd636049faa61e00efde8be6835d09",
+    "tests/test_regressions.py": "40549e4a4589d3cf7338a7d54f7b88b353e735570f2c64f33c5622dda629bdf2",
+    "verification-results.xml": "ab4156e01c564fdff41957dfeef818b0203046b9f4a1eddbecb9985388b9fbb5",
+    "verification-summary.json": "19e64f7ea604b7edbb705a51a02c585e07392721c2fdd56016ed78eb01dc6ebf"
+  },
+  "run": "G:\\Documents\\ChatGPT\\4900 Project\\output\\code\\COMP4900_balance_implementation\\runs\\A450_4m_gamma_099_cpu_20261130\\maskedmappo_balance_anonymousactormodel__f64524aa_26_11_30-00_44_47",
+  "initialization": "fresh seed=0; no weight or optimizer resume",
+  "initial_weights": {
+    "agents/actor/module.0.module.0.backbone.head.0.weight": {
+      "shape": [
+        64,
+        17
+      ],
+      "dtype": "torch.float32",
+      "sha256": "5d47aaef3890eab53e0b371877c11732071d782be0ec303e7ba82ba79d549645"
+    },
+    "agents/actor/module.0.module.0.backbone.head.0.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "0800b32bf7f844256d3f7308186fd9850b395581d4c3b63afa49d74827776a2e"
+    },
+    "agents/actor/module.0.module.0.backbone.head.2.weight": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "1c543171a8d872ed2385955035522a1bc6bddf9d68ded6f5616d5a9422a1f7ef"
+    },
+    "agents/actor/module.0.module.0.backbone.head.2.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "0441523d7ab4e17c6d8e6e0956cb10ebf604984fd46d571e8a8072a757a3af66"
+    },
+    "agents/actor/module.0.module.0.backbone.head.4.weight": {
+      "shape": [
+        4,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "5d66a04d3ce826c7484e77a00c78b4ab9141de68427ce53328a263b624e907e9"
+    },
+    "agents/actor/module.0.module.0.backbone.head.4.bias": {
+      "shape": [
+        4
+      ],
+      "dtype": "torch.float32",
+      "sha256": "8329772371d42f30bc6a1083d8980da25b4cb44539546ff3d56db2bf67f0b198"
+    },
+    "agents/critic/module.0.mlp.0.0.weight": {
+      "shape": [
+        64,
+        48
+      ],
+      "dtype": "torch.float32",
+      "sha256": "31a9d04c4fc84e7dd10a0b04753ed60c01a47cc28abe8da8a4827d7ec43b946b"
+    },
+    "agents/critic/module.0.mlp.0.0.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "8679df6bc970032b3bf2a21d74d9878ab44ee4fcae82aabf46e8f27d2f5832a4"
+    },
+    "agents/critic/module.0.mlp.0.2.weight": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "5ba812d22e896fa32035ef5ac5307adb317f2d5d8a882a25d7a7661083d56c2e"
+    },
+    "agents/critic/module.0.mlp.0.2.bias": {
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "a9e7bdae3b7b4577765f9369936e3b52d6532042b71077626eb70b07282ab2c8"
+    },
+    "agents/critic/module.0.mlp.0.4.weight": {
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "torch.float32",
+      "sha256": "ce7a9b2b06e022b813f6b63bec4cfaf2915ea0c88c947bbcca921ee160f0a7d4"
+    },
+    "agents/critic/module.0.mlp.0.4.bias": {
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "sha256": "d8ef0cf1e40320f9030e34c828bf3cd602bac16208580ff2397bb1d9be32f3b5"
+    }
+  },
+  "trial_setting": {
+    "gamma": 0.99,
+    "gamma_key": "099",
+    "gae_lambda": 0.95,
+    "ppo_epochs": 15,
+    "minibatch_size": 1024,
+    "entropy_coef": 0.005
+  },
+  "invariants": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coef": 0.005,
+    "learning_rate": 0.0003
+  },
+  "initial_actual_loss_settings": [
+    {
+      "group": "agents",
+      "estimator": "GAE",
+      "gamma": 0.9900000095367432,
+      "gae_lambda": 0.949999988079071,
+      "entropy_coef": 0.004999999888241291,
+      "gamma_state_key": "_value_estimator.gamma",
+      "lambda_state_key": "_value_estimator.lmbda"
+    }
+  ],
+  "saved_checkpoint_frames": [
+    512000,
+    1024000,
+    1536000,
+    2048000,
+    2560000,
+    3072000,
+    3584000,
+    4096000
+  ],
+  "runner_sha256": {
+    "train_a.py": "5e0e4ede478ff7dbd0afaec2e259583b740fa85a0a865a0bcee09601c3a52651",
+    "training_checks.py": "f483a69a7301dbdf9457584fcfa275d700f75b96eb8b5e57ff5c50691917f5ef"
+  },
+  "changes_from_previous_run": {},
+  "parallel_training_jobs": 2,
+  "baseline_model_directory": "G:\\Documents\\ChatGPT\\4900 Project\\output\\models\\A_cpu_450steps_4096000_entropy_fixed_20261129",
+  "baseline_summary": {
+    "method": "A",
+    "training_seed": "0",
+    "probability": "0.0",
+    "episodes": "100",
+    "mean_return": "138.3186054992676",
+    "success_rate": "0.81",
+    "failure_rate": "0.02",
+    "timeout_rate": "0.17",
+    "mean_frozen_fraction": "0.0",
+    "weighted_frozen_fraction": "0.0",
+    "completion_steps": "315.5925925925926",
+    "mean_abs_beam_tilt": "0.24182521872298168",
+    "mean_spacing_imbalance": "0.008598226258443302",
+    "mean_support_package_offset": "0.08931947143352412",
+    "mean_recovery_steps": "",
+    "recovery_events": "0",
+    "recovery_recovered": "0",
+    "recovery_new_freeze": "0",
+    "recovery_failure": "0",
+    "recovery_episode_end": "0"
+  },
+  "config_differences_verified": {
+    "task": {},
+    "algorithm": {},
+    "experiment": {
+      "save_folder": [
+        "G:\\Documents\\ChatGPT\\4900 Project\\output\\code\\COMP4900_balance_implementation\\runs\\A450_4m_entropy_fixed_cpu_20261129",
+        "G:\\Documents\\ChatGPT\\4900 Project\\output\\code\\COMP4900_balance_implementation\\runs\\A450_4m_gamma_099_cpu_20261130"
+      ]
+    }
+  },
+  "expected_minibatch_updates": 60000,
+  "validation_plan": {
+    "candidate_frames": [
+      2048000,
+      2560000,
+      3072000,
+      3584000,
+      4096000
+    ],
+    "candidate_episodes": 50,
+    "candidate_seed_offset": 0,
+    "confirmation_episodes": 100,
+    "confirmation_seed_offset": 20000
+  },
+  "comparison_note": "Both fresh seed-0 trials complete 4096000 frames. Only gamma differs (.99 versus .995). Entropy .005 and actor/critic LR .0003 stay fixed. Both use five matched 50-episode selection candidates. Selected and last checkpoints each use matched 100-episode development confirmation. Development seeds are reused; the final test set is unused. Two parallel CPU jobs each use four threads.",
+  "wall_seconds": 1965.5159999998286,
+  "finished_utc": "2026-11-30T06:17:33.696797+00:00",
+  "completed_frames": 4096000
+}

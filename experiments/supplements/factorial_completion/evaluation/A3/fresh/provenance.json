@@ -1,0 +1,20 @@
+{
+  "variant": "A",
+  "seed": 3,
+  "panel": "fresh",
+  "threads": 1,
+  "input": "native",
+  "checkpoint": "models/unified/Unified-Native-Clean-s3/checkpoints/Unified-Native-Clean-s3.pt",
+  "config": "models/unified/Unified-Native-Clean-s3/config.pkl",
+  "checkpoint_sha256": "bf3ef29c7ff3351754f2881b013504828077a998215e699ce768e5d0db6da463",
+  "config_sha256": "08a614217fcd7641aad0e794431c233b152b2aec07b296f7415b42c3da98ac09",
+  "protocol_sha256": "0d11a2c061d7583b2dba8fb01193824908aa671f8df18bfbc066385ed5911207",
+  "driver_sha256": "dfba7a57e69f556cfb06b01be56741e1a640af71e63626d3d534b091a376ea04",
+  "evaluator_sha256": "8f5179f18cecacb428735e41b062c61f54b781a303571172bb86aebfe05fed36",
+  "control_source_sha256": "389fed788ec78a2f0306c4d37b8498a6d12fa6dd2021b7e9d8cddab05cb876dd",
+  "raw_sha256": {
+    "episodes.csv": "2259678daeb88b1815ffef7f7b362c3c3eb198542975f86d02bb91cc6f13174d",
+    "recoveries.csv": "6677187f01660a854739f275cacc5007f6ba040adfcb2611b36a0dce67bc0626",
+    "manifest.json": "fbdef4f2d9422e5a89e888a69e8094995ddea019061f6a1f1ef20f0efd885105"
+  }
+}
