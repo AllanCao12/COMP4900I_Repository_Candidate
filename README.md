@@ -120,6 +120,8 @@ Recompute the 450- and 500-step outcomes on [1,000 matched episodes](experiments
 "%PY%" -B %SUP%\horizon_diagnostic\run_horizon_diagnostic.py --archive . summarize %SUP%\horizon_diagnostic\results
 ```
 
+Note: The requested implementation details are in IMPLEMENTATION_DETAILS.md
+
 #### §4.8 Changing the payload and checking the evidence
 
 Recompute [Table A5 by mass and input design](analysis/supplements/payload_stress/tables/by_mass.csv) from the [paired payload episodes](experiments/supplements/payload_stress/results/paired_episodes.csv). For the implementation tests and evidence audit, use §§3 and 4.4.
